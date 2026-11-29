@@ -14,28 +14,35 @@ HOJE_STR = datetime.now().strftime("%d/%m/%Y")
 CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu"]
 ANOS_EXPIRADOS = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
 
-TERMOS_ENCERRADOS = [
-    "resultado final", "resultado preliminar", "homologacao", "homologação",
-    "inscricoes encerradas", "inscrições encerradas", "gabarito", "convocacao",
-    "convocação", "classificacao final", "classificação final", "errata",
-    "evento passado", "faturou", "venceu", "conquistou", "encerrou"
+# Bloqueia notícias, premiações, resultados e eventos já realizados
+TERMOS_LIXO_NOTICIA = [
+    "resultado final", "resultado preliminar", "lista preliminar", "homologacao",
+    "inscricoes encerradas", "gabarito", "convocacao", "classificacao final", "errata",
+    "evento passado", "faturou", "venceu", "vencedores", "premiados", "premio",
+    "conquistou", "encerrou", "anuncia os", "contemplada", "contemplado",
+    "reune jovens", "mobiliza talentos", "divulga trabalhos", "divulga lista",
+    "empresas aprovadas", "centelha", "proposta aprovada"
 ]
 
+# Bloqueia pós-graduação e áreas fora da Engenharia Mecânica / Energia
 BLOQUEAR_PERFIL = [
-    "mestrado", "doutorado", "pos-graduacao", "pós-graduação", "nota 10",
-    "pesquisador visitante", "cientista do nosso estado", "jovem cientista do nosso estado",
-    "hospital", "hospitais", "saude", "saúde", "medicina", "enfermagem", "biomedicina",
-    "agro", "agritech", "foodtech", "alimentos", "agricultura", "veterinaria", "pesca",
-    "odontologia", "farmacia", "humanidades", "letras", "artes", "cultura", "turismo",
-    "educacao basica", "ensino medio", "escola publica", "direito", "psicologia"
+    "mestrado", "doutorado", "pos-graduacao", "postgraduate", "nota 10",
+    "ppgep", "ppgenf", "proppg", "pesquisador visitante", "cientista do nosso estado",
+    "maes cientistas", "programa aurora", "hospital", "hospitais", "saude",
+    "medicina", "enfermagem", "biomedicina", "agro", "agritech", "foodtech",
+    "alimentos", "agricultura", "veterinaria", "pesca", "odontologia", "farmacia",
+    "humanidades", "letras", "artes", "cultura", "turismo", "educacao basica",
+    "ensino medio", "escola publica", "direito", "psicologia"
 ]
 
-OUTRAS_CIDADES_ESTADOS = [
+# Bloqueia outros estados/cidades/universidades fora do eixo RJ / SP
+OUTROS_LOCAIS = [
+    "rondonia", "vilhena", "amazonia", "ufpa", "ufsm", "puc-campinas", "campinas",
     "lajeado", "uberlandia", "campina", "rio verde", "minas gerais", "belo horizonte",
     "bahia", "salvador", "parana", "curitiba", "rio grande do sul", "porto alegre",
     "santa catarina", "florianopolis", "pernambuco", "recife", "ceara", "fortaleza",
     "goias", "goiania", "amazonas", "manaus", "brasilia", "paraiba", "espirito santo",
-    "vitoria", "maringa", "londrina", "joinville", "blumenau", "sorocaba", "campinas"
+    "vitoria", "maringa", "londrina", "joinville", "blumenau", "sorocaba", "uva integra"
 ]
 
 TERMOS_AREA = [
@@ -50,7 +57,8 @@ IGNORAR_LINKS = [
     "facebook", "instagram", "youtube", "bluesky", "twitter", "x.com",
     "linkedin.com/company", "socioambiental", "cultural", "investidor",
     "logo", "imprensa", "ouvidoria", "fale conosco", "politica de privacidade",
-    "acessibilidade", "mapa do site", "login", "entrar", "esqueci minha senha"
+    "acessibilidade", "mapa do site", "login", "entrar", "esqueci minha senha",
+    "universo-ciee", "premio-ciee"
 ]
 
 FONTES_ORGAOS_PUBLICOS = [
@@ -72,8 +80,7 @@ FONTES_BOLSAS = [
     {"nome": "CEFET/RJ (UFCIRJ) — Editais & SRI Intercâmbio", "url": "https://www.cefet-rj.br/index.php/editais-e-processos-seletivos", "cidade": "CEFET/RJ / Portugal"},
     {"nome": "DIPPG CEFET/RJ — PIBIC & Pesquisa", "url": "https://dippg.cefet-rj.br/", "cidade": "CEFET/RJ (UFCIRJ)"},
     {"nome": "FAPERJ — Editais IC & Inovação (ITI)", "url": "https://www.faperj.br/?id=28.5.7", "cidade": "Estado do Rio de Janeiro"},
-    {"nome": "CNPq — Bolsas & Chamadas Públicas", "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict", "cidade": "Governo Federal / RJ"},
-    {"nome": "CAPES — Mobilidade & Editais Internacionais", "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais", "cidade": "Exterior / Portugal"}
+    {"nome": "CNPq — Bolsas & Chamadas Públicas", "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict", "cidade": "Governo Federal / RJ"}
 ]
 
 EMPRESAS_GUPY = [
@@ -105,16 +112,13 @@ def eh_valido_basico(titulo, texto_extra="", link=""):
     comb = normalizar(f"{titulo} {texto_extra[:1500]} {link}")
     if any(a in comb for a in ANOS_EXPIRADOS):
         return False
-    if any(t in comb for t in TERMOS_ENCERRADOS):
+    if any(t in comb for t in TERMOS_LIXO_NOTICIA):
         return False
     if any(b in comb for b in BLOQUEAR_PERFIL):
         return False
+    if any(loc in comb for loc in OUTROS_LOCAIS):
+        return False
     return True
-
-
-def regiao_permitida_desafio(texto):
-    norm = normalizar(texto)
-    return not any(cid in norm for cid in OUTRAS_CIDADES_ESTADOS)
 
 
 def formatar_cidade(texto_local):
@@ -147,37 +151,6 @@ def extrair_metadados(texto_completo):
     )
 
 
-def chave_evento_unico(titulo):
-    norm = normalizar(titulo)
-    if "nasa" in norm and any(k in norm for k in ["space apps", "hackathon", "maratona", "desafio"]):
-        return "evento_nasa_space_apps"
-    if "schneider" in norm and "go green" in norm:
-        return "evento_schneider_go_green"
-    if "shell" in norm and ("eco-marathon" in norm or "eco marathon" in norm):
-        return "evento_shell_ecomarathon"
-    if "red bull" in norm and "basement" in norm:
-        return "evento_redbull_basement"
-    if "edp" in norm and "challenge" in norm:
-        return "evento_edp_challenge"
-    return None
-
-
-def eh_titulo_semelhante(titulo_novo, existentes, chaves_vistas):
-    chave = chave_evento_unico(titulo_novo)
-    if chave:
-        if chave in chaves_vistas:
-            return True
-        chaves_vistas.add(chave)
-        return False
-    limpo_novo = normalizar(titulo_novo.split(" - ")[0])
-    p_novo = {p for p in re.findall(r"\w+", limpo_novo) if len(p) > 3}
-    for ex in existentes:
-        p_ex = {p for p in re.findall(r"\w+", normalizar(ex.split(" - ")[0])) if len(p) > 3}
-        if p_novo and p_ex and (len(p_novo & p_ex) / len(p_novo | p_ex)) >= 0.48:
-            return True
-    return False
-
-
 def ler_conteudo_pagina(url):
     try:
         resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10, allow_redirects=True)
@@ -192,23 +165,19 @@ def ler_conteudo_pagina(url):
 
 
 def auditar_lote_com_ia(candidatos):
-    """Envia todos os candidatos (estágios, editais, bolsas e desafios) em lotes de 8 para o Gemini 2.5 Flash"""
+    """Auditoria rigorosa via Gemini: modo Fail-Closed (só publica se a IA confirmar que é acionável)"""
     api_key = os.environ.get("GEMINI_API_KEY")
     aprovados = []
-
     if not candidatos:
         return []
 
-    # 1. Lê o texto real de cada link (quando ainda não veio preenchido pela API da Gupy)
     preparados = []
-    for c in candidatos[:32]:
+    for c in candidatos[:28]:
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
         if not texto_real:
             texto_real, url_final = ler_conteudo_pagina(c["link"])
         if not eh_valido_basico(c["titulo"], texto_real, url_final):
-            continue
-        if c["aba"] == "desafios" and not regiao_permitida_desafio(f"{c['titulo']} {texto_real[:1200]}"):
             continue
         sal_rx, per_rx, per_num, prz_rx = extrair_metadados(f"{c['titulo']} {texto_real[:1800]}")
         if c["aba"] == "estagios" and per_num >= 6:
@@ -219,45 +188,35 @@ def auditar_lote_com_ia(candidatos):
         preparados.append(c)
 
     if not api_key:
-        print("Aviso: GEMINI_API_KEY não configurada. Aplicando filtro padrão.")
-        for c in preparados:
-            sal_rx, per_rx, prz_rx = c["fallback"]
-            aprovados.append({
-                "aba": c["aba"], "categoria": c["categoria"], "titulo": c["titulo"],
-                "empresa": c["empresa"], "local": c["local"], "periodo": per_rx,
-                "salario": sal_rx, "prazo": prz_rx, "link": c["link"], "data": HOJE_STR
-            })
-        return aprovados
+        print("ERRO: GEMINI_API_KEY não encontrada nos Secrets do GitHub.")
+        return []
 
     url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
 
-    # 2. Envia em lotes de 8 itens para evitar limite de requisições por minuto
-    for inicio in range(0, len(preparados), 8):
-        lote = preparados[inicio:inicio + 8]
-        bloco_itens = ""
+    for inicio in range(0, len(preparados), 7):
+        lote = preparados[inicio:inicio + 7]
+        bloco = ""
         for idx, item in enumerate(lote):
-            bloco_itens += (
+            bloco += (
                 f"\n--- ITEM {idx} ---\n"
                 f"ABA: {item['aba']} | CATEGORIA: {item['categoria']} | LOCAL: {item['local']}\n"
                 f"TÍTULO: {item['titulo']}\n"
-                f"CONTEÚDO DA PÁGINA: {item['texto_bruto']}\n"
+                f"CONTEÚDO: {item['texto_bruto']}\n"
             )
 
         prompt = (
-            f"Hoje é {HOJE_STR}. Você é o auditor pessoal de oportunidades de Vinicius Rocha da Silva.\n"
-            f"PERFIL:\n"
-            f"- Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (Nova Iguaçu).\n"
-            f"- Estágios presenciais permitidos APENAS em: Rio de Janeiro (Capital), Duque de Caxias (incl. Xerém), Nova Iguaçu e Belford Roxo.\n"
-            f"- Áreas: Engenharia Mecânica, Energias Renováveis (Solar/Eólica), Termofluidos, CFD, Manutenção/Projetos, Metrologia, Python/MATLAB.\n"
-            f"- Bolsas de interesse: Graduação (PIBIC, FAPERJ IC/ITI, CNPq, Extensão, Mobilidade/Subsistência Santander/CAPES/Portugal).\n\n"
-            f"REGRAS DE REPROVAÇÃO (marque aprovado=false se QUALQUER uma ocorrer):\n"
-            f"1. Prazo vencido antes de {HOJE_STR}, artigo antigo (2018-2025) ou evento passado ('Evento passado', 'venceu', 'faturou', 'encerrou').\n"
-            f"2. Exige pós-graduação (mestrado/doutorado), diploma concluído ou estágio que exige a partir do 6º/7º/8º período.\n"
-            f"3. Área totalmente fora de Engenharia/Energia/Tecnologia (saúde, hospitais, direito, agro, letras, cultura).\n"
-            f"4. Estágio presencial fora das 4 cidades do RJ, ou desafio presencial fora do eixo RJ/SP sem modalidade online.\n\n"
-            f"Analise todos os itens abaixo e retorne EXCLUSIVAMENTE um JSON array no formato:\n"
+            f"Hoje é {HOJE_STR}. Você é um auditor ULTRA-RIGOROSO de oportunidades para Vinicius Rocha da Silva.\n"
+            f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (Nova Iguaçu). "
+            f"Foco: estágios em RJ/Duque de Caxias/Nova Iguaçu/Belford Roxo, Energias Renováveis (Solar/Eólica), Termofluidos, Iniciação Científica/Tecnológica (graduação) e Mobilidade Internacional.\n\n"
+            f"REGRA DE OURO: SÓ marque aprovado=true se o estudante puder EFETIVAMENTE SE INSCREVER / SE CANDIDATAR hoje ({HOJE_STR}) ou em breve.\n"
+            f"MARQUE aprovado=false IMEDIATAMENTE se:\n"
+            f"1. For notícia jornalística, anúncio de vencedores/prêmio, balanço de evento que já aconteceu ou resultado de edital.\n"
+            f"2. Prazo já encerrou antes de {HOJE_STR} ou for de 2018-2025.\n"
+            f"3. For para pós-graduação (mestrado/doutorado), professores, empresas/startups ou área fora de Engenharia/Energia.\n"
+            f"4. For em outro estado/cidade fora do RJ/SP (ex: Rondônia, Pará, RS) sem participação 100% online.\n\n"
+            f"Retorne APENAS um JSON array válido:\n"
             f'[{{"idx": 0, "aprovado": true, "prazo": "data ou Inscrições Abertas", "requisito": "ex: 4º período / Graduação", "bolsa_premio": "valor ou Consultar", "local": "cidade/modalidade", "motivo": "motivo curto"}}]\n'
-            f"{bloco_itens}"
+            f"{bloco}"
         )
 
         try:
@@ -265,7 +224,7 @@ def auditar_lote_com_ia(candidatos):
                 url_gemini,
                 json={
                     "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1}
+                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0}
                 },
                 timeout=30
             )
@@ -274,13 +233,12 @@ def auditar_lote_com_ia(candidatos):
                 vereditos = {v["idx"]: v for v in json.loads(raw) if isinstance(v, dict) and "idx" in v}
                 for idx, item in enumerate(lote):
                     v = vereditos.get(idx)
+                    if not v or not v.get("aprovado", False):
+                        motivo = v.get("motivo") if v else "Sem veredito"
+                        print(f"[REPROVADO] {item['titulo'][:55]} -> {motivo}")
+                        continue
+                    print(f"[APROVADO]  {item['titulo'][:55]} -> {v.get('motivo')}")
                     sal_rx, per_rx, prz_rx = item["fallback"]
-                    if v is None:
-                        continue
-                    if not v.get("aprovado", False):
-                        print(f"[IA REPROVOU] {item['titulo'][:55]} -> {v.get('motivo')}")
-                        continue
-                    print(f"[IA APROVOU]  {item['titulo'][:55]} -> {v.get('motivo')}")
                     aprovados.append({
                         "aba": item["aba"],
                         "categoria": item["categoria"],
@@ -294,18 +252,11 @@ def auditar_lote_com_ia(candidatos):
                         "data": HOJE_STR
                     })
             else:
-                print(f"Aviso Gemini HTTP {resp.status_code}: {resp.text[:160]}")
-                for item in lote:
-                    sal_rx, per_rx, prz_rx = item["fallback"]
-                    aprovados.append({
-                        "aba": item["aba"], "categoria": item["categoria"], "titulo": item["titulo"],
-                        "empresa": item["empresa"], "local": item["local"], "periodo": per_rx,
-                        "salario": sal_rx, "prazo": prz_rx, "link": item["link"], "data": HOJE_STR
-                    })
+                print(f"Erro Gemini HTTP {resp.status_code} (lote descartado por segurança): {resp.text[:160]}")
         except Exception as e:
-            print(f"Erro no lote IA: {e}")
+            print(f"Erro no lote IA (descartado por segurança): {e}")
 
-        time.sleep(2)
+        time.sleep(3)
 
     return aprovados
 
@@ -341,7 +292,7 @@ def coletar_candidatos():
                 if 12 <= len(txt) <= 180 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and any(t in norm for t in ["estagio", "edital", "processo seletivo", "selecao", "engenharia", "mecanica", "inscricoes"]) and eh_valido_basico(txt, "", href):
                     candidatos.append({"aba": "estagios", "categoria": "Órgãos Públicos & Estatais", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
                     achados += 1
-                    if achados >= 3:
+                    if achados >= 2:
                         break
         except Exception as e:
             print(f"Aviso ({f['nome']}): {e}")
@@ -362,7 +313,7 @@ def coletar_candidatos():
         except Exception as e:
             print(f"Aviso Gupy ({emp}): {e}")
 
-    # 4. Bolsas Graduação & Mobilidade (CEFET/UFCIRJ, FAPERJ, CNPq, CAPES)
+    # 4. Bolsas Graduação & Mobilidade (Apenas páginas oficiais de editais: CEFET/UFCIRJ, FAPERJ, CNPq)
     for f in FONTES_BOLSAS:
         try:
             resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
@@ -373,10 +324,9 @@ def coletar_candidatos():
                 norm = normalizar(txt)
                 href = a["href"] if a["href"].startswith("http") else "/".join(f["url"].split("/")[:3]) + a["href"]
                 eh_grad = any(p in norm for p in ["pibic", "pibiti", "iniciacao cientifica", "iniciacao tecnologica", "graduacao", "intercambio", "dupla diplomacao", "mobilidade", "portugal", "assistencia estudantil"])
-                eh_eng = any(k in norm for k in ["engenharia", "energia", "renovavel", "solar", "eolica", "fluidos", "sustentabilidade"])
                 tem_ab = any(k in norm for k in ["edital", "chamada", "abertura", "inscricoes", "selecao", "2026", "2027"])
-                if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and (eh_grad or eh_eng) and tem_ab and eh_valido_basico(txt, "", href):
-                    eh_mob = any(m in norm for m in ["intercambio", "dupla diplomacao", "mobilidade", "portugal", "capes", "exterior"])
+                if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and eh_grad and tem_ab and eh_valido_basico(txt, "", href):
+                    eh_mob = any(m in norm for m in ["intercambio", "dupla diplomacao", "mobilidade", "portugal", "exterior"])
                     candidatos.append({"aba": "bolsas", "categoria": "Mobilidade & Subsistência Exterior" if eh_mob else "PIBIC / FAPERJ / CNPq", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
                     achados += 1
                     if achados >= 3:
@@ -384,12 +334,10 @@ def coletar_candidatos():
         except Exception as e:
             print(f"Aviso Bolsas ({f['nome']}): {e}")
 
-    # 5. Radar RSS Recente (Santander, Bolsas Governo, Desafios de Energia Limpa)
+    # 5. Radar Restrito de Abertura (exigindo "inscrições abertas" no título)
     consultas_rss = [
-        ('("Santander Universidades" OR "Santander Open Academy" OR "IAESTE" OR "CAPES") ("graduação" OR "intercâmbio" OR "mobilidade") ("inscrições abertas" OR "edital") when:14d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Portugal / Europa"),
-        ('("PIBIC" OR "iniciação científica" OR "iniciação tecnológica") ("FAPERJ" OR "CNPq" OR "CEFET") ("inscrições abertas" OR "edital") when:14d', "bolsas", "PIBIC / FAPERJ / CNPq", "Fomento Graduação RJ", "Rio de Janeiro - RJ"),
-        ('("Schneider Go Green" OR "NASA Space Apps" OR "Shell Eco-marathon" OR "Red Bull Basement" OR "EDP University Challenge" OR "EXPIN") ("inscrições abertas" OR "abertas") when:14d', "desafios", "Desafios & Hackathons", "Competição / Inovação Aberta", "Online / Global"),
-        ('("hackathon" OR "desafio de inovação") ("energia limpa" OR "energia renovável" OR "energia solar" OR "energia eólica") ("inscrições abertas" OR "online" OR "Rio de Janeiro" OR "São Paulo") when:14d', "desafios", "Desafios & Hackathons", "Inovação em Energia", "Online / RJ / SP")
+        ('intitle:"inscrições abertas" ("Santander" OR "IAESTE" OR "intercâmbio" OR "mobilidade") "graduação" when:14d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Portugal / Europa"),
+        ('intitle:"inscrições abertas" ("hackathon" OR "desafio") ("energia" OR "engenharia" OR "inovação") ("online" OR "Rio de Janeiro" OR "São Paulo") when:14d', "desafios", "Desafios & Hackathons", "Competição / Inovação Aberta", "Online / RJ / SP")
     ]
     for q, aba, cat, org, loc in consultas_rss:
         try:
@@ -398,17 +346,15 @@ def coletar_candidatos():
                 for item in ET.fromstring(resp.content).findall(".//item")[:4]:
                     t = item.findtext("title", "").split(" - ")[0]
                     l = item.findtext("link", "")
-                    if eh_valido_basico(t, "", l) and (aba != "desafios" or regiao_permitida_desafio(t)):
+                    if eh_valido_basico(t, "", l):
                         candidatos.append({"aba": aba, "categoria": cat, "titulo": t, "empresa": org, "local": loc, "link": l})
         except Exception as e:
             print(f"Aviso RSS: {e}")
 
-    # Deduplicação prévia antes de enviar para a IA
-    vistos, titulos, chaves, filtrados = set(), [], set(), []
+    vistos, filtrados = set(), []
     for c in candidatos:
-        if c["link"] not in vistos and not eh_titulo_semelhante(c["titulo"], titulos, chaves):
+        if c["link"] not in vistos:
             vistos.add(c["link"])
-            titulos.append(c["titulo"])
             filtrados.append(c)
 
     return filtrados
@@ -446,7 +392,7 @@ def gerar_html(itens):
         f'<a href="{v["link"]}" target="_blank" rel="noopener" class="btn">Abrir Edital / Inscrição ↗</a></article>'
         for v in itens
     ]
-    html_op = "\n".join(cards_op) if cards_op else '<div class="glass-card vazio">Nenhuma oportunidade aprovada pela auditoria IA nesta rodada (itens vencidos ou fora do 4º período foram descartados). Use os portais acima.</div>'
+    html_op = "\n".join(cards_op) if cards_op else '<div class="glass-card vazio">Nenhuma oportunidade com inscrição aberta aprovada pela IA nesta rodada (notícias e editais encerrados foram bloqueados).</div>'
 
     cards_cur = [
         f'<article class="glass-card card-cur" data-area="{c["area"]}">'
@@ -461,6 +407,7 @@ def gerar_html(itens):
     html = f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radar Engenharia Mecânica • Auditoria IA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
 <style>
 :root{{--bg:#070b14;--tx:rgba(255,255,255,.94);--tx2:rgba(255,255,255,.62);--gl:rgba(255,255,255,.06);--glh:rgba(255,255,255,.1);--bd:rgba(255,255,255,.15);--hi:rgba(255,255,255,.3);--sp:rgba(0,0,0,.3);--ac:#0a84ff;--o1:rgba(10,132,255,.35);--o2:rgba(94,92,230,.28);--o3:rgba(48,209,88,.2)}}
 body.light{{--bg:#eef2f8;--tx:rgba(15,23,42,.92);--tx2:rgba(15,23,42,.64);--gl:rgba(255,255,255,.65);--glh:rgba(255,255,255,.85);--bd:rgba(255,255,255,.8);--hi:#fff;--sp:rgba(241,245,249,.75);--ac:#007aff;--o1:rgba(0,122,255,.22);--o2:rgba(88,86,214,.18);--o3:rgba(52,199,89,.18)}}
@@ -501,7 +448,7 @@ body.light .p-amb{{color:#9a6700}}body.light .p-grn{{color:#1a7f37}}body.light .
 <body>
 <div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="wrap">
-<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • {atualizacao}</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">100% Auditado por IA • Estágios RJ/Baixada • Bolsas Graduação &amp; Mobilidade • Certificações Credly/Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
+<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • {atualizacao}</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Somente Aberturas Acionáveis • Estágios RJ/Baixada • Bolsas Graduação • Certificações Credly/Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
 <nav class="seg">
 <button class="tab active" onclick="setAba('todas',this)">Aprovadas ({len(itens)})</button>
 <button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Baixada</button>
@@ -581,7 +528,7 @@ def main():
 
     gerar_html(aprovados)
     enviar_telegram(ineditas)
-    print(f"Concluído! {len(aprovados)} oportunidades aprovadas pela IA ({len(ineditas)} novas).")
+    print(f"Concluído! {len(aprovados)} oportunidades acionáveis aprovadas ({len(ineditas)} novas).")
 
 
 if __name__ == "__main__":
