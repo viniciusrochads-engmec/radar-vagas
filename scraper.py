@@ -552,4 +552,37 @@ function toggleTheme(){{document.body.classList.toggle('light');document.getElem
 function setAba(a,b){{aba=a;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('p-op').classList.toggle('hidden',a==='cursos');document.getElementById('p-cur').classList.toggle('hidden',a!=='cursos');document.getElementById('c-est').style.display=(a==='estagios'||a==='todas')?'block':'none';document.getElementById('c-bol').classList.toggle('hidden',a!=='bolsas');filtrar()}}
 function setCity(c,b){{city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}}
 function setBolsa(bl,b){{bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}}
-function filtrar(){{document.querySelectorAll('.item-din').forEach(x=>{{const okAba=(aba==='todas'||x.dataset.aba===aba);const okCity=(city==='todas'||
+function filtrar(){{document.querySelectorAll('.item-din').forEach(x=>{{const okAba=(aba==='todas'||x.dataset.aba===aba);const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);x.style.display=(okAba&&okCity&&okBol)?'flex':'none'}})}}
+function setArea(ar,b){{document.querySelectorAll('#fcur .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.card-cur').forEach(x=>{{x.style.display=(ar==='todas'||x.dataset.area===ar)?'flex':'none'}})}}
+</script></body></html>"""
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(html)
+
+
+def main():
+    antigas = []
+    if os.path.exists(ARQUIVO_DADOS):
+        try:
+            with open(ARQUIVO_DADOS, "r", encoding="utf-8") as f:
+                antigas = json.load(f)
+        except Exception:
+            antigas = []
+
+    links_antigos = {v["link"] for v in antigas}
+    candidatos = coletar_candidatos()
+    print(f"Candidatos coletados antes da IA: {len(candidatos)}")
+
+    aprovados = auditar_lote_com_ia(candidatos)
+    ineditas = [v for v in aprovados if v["link"] not in links_antigos]
+
+    with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
+        json.dump(aprovados, f, ensure_ascii=False, indent=2)
+
+    gerar_html(aprovados)
+    enviar_telegram(ineditas)
+    print(f"Concluído! {len(aprovados)} oportunidades aprovadas pela IA ({len(ineditas)} novas).")
+
+
+if __name__ == "__main__":
+    main()
