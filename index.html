@@ -42,33 +42,34 @@ body.light .p-amb{color:#9a6700}body.light .p-grn{color:#1a7f37}body.light .p-pu
 <body>
 <div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="wrap">
-<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • 30/11/2026 às 11:58</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Somente Aberturas Acionáveis • Estágios RJ/Baixada • Bolsas Graduação • Certificações Credly/Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
+<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • 30/11/2026 às 20:09</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Estágios Energia Renovável &amp; Órgãos Públicos (RJ/Baixada) • VETRio • Bolsas Graduação • Certificações Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
 <nav class="seg">
 <button class="tab active" onclick="setAba('todas',this)">Aprovadas (0)</button>
-<button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Baixada</button>
+<button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Energia</button>
 <button class="tab" onclick="setAba('bolsas',this)">Bolsas Graduação &amp; Exterior</button>
 <button class="tab" onclick="setAba('desafios',this)">Desafios &amp; Hackathons</button>
 <button class="tab" onclick="setAba('cursos',this)">Certificações &amp; Credly (Lattes)</button>
 </nav>
 <div id="p-op">
-<div class="lbl">Portais Oficiais — Mobilidade, Bolsas Graduação &amp; Estágios</div>
+<div class="lbl">Portais Oficiais — Energia, Órgãos Federais &amp; Mobilidade</div>
 <div class="dock">
 <a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander Open Academy</a>
 <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais" target="_blank">✈️ CAPES Internacional</a>
 <a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ &amp; SRI</a>
 <a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ (IC / ITI)</a>
+<a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO Xerém</a>
 <a href="https://www.trf2.jus.br/trf2/institucional/estagio" target="_blank">⚖️ TRF2 Estágios</a>
 <a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube Mecânica</a>
-<a href="https://www.mudes.org.br/" target="_blank">📋 MUDES RJ</a>
-<a href="https://portal.ciee.org.br/processos-seletivos-especiais/" target="_blank">📋 CIEE Editais</a>
-<a href="https://iaeste.org.br/" target="_blank">🇪🇺 IAESTE Brasil</a>
+<a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ / FIRJAN</a>
+<a href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 VETRio</a>
 </div>
-<div id="c-est"><div class="lbl">Filtrar Cidade (Estágios)</div><div class="frow" id="fcity">
+<div id="c-est"><div class="lbl">Filtrar Localidade (Estágios)</div><div class="frow" id="fcity">
 <button class="fpill active" onclick="setCity('todas',this)">Todas</button>
 <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio de Janeiro</button>
 <button class="fpill" onclick="setCity('Duque de Caxias',this)">Duque de Caxias</button>
 <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
 <button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
+<button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
 </div></div>
 <div id="c-bol" class="hidden"><div class="lbl">Filtrar Tipo de Bolsa</div><div class="frow" id="fbol">
 <button class="fpill active" onclick="setBolsa('todas',this)">Todas as Bolsas</button>
