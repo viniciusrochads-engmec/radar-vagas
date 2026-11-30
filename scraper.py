@@ -260,6 +260,35 @@ def auditar_lote_com_ia(candidatos):
 
     return aprovados
 
+def buscar_canal_telegram(canal_slug):
+    """Lê um canal público do Telegram, filtra legendas de Engenharia e segue o link da vaga"""
+    resultados = []
+    try:
+        url = f"https://t.me/s/{canal_slug}"
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        if resp.status_code != 200:
+            return resultados
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for msg in soup.find_all("div", class_="tgme_widget_message_text"):
+            texto = msg.get_text(" ", strip=True)
+            norm = normalizar(texto)
+
+            # Só pega postagens de Engenharia / Mecânica / Energia
+            if any(k in norm for k in ["engenharia", "mecanica", "energia", "industrial", "producao"]):
+                link_tag = msg.find("a", href=True)
+                if link_tag and link_tag["href"].startswith("http"):
+                    resultados.append({
+                        "aba": "estagios",
+                        "categoria": "Agentes (Nube/MUDES/CIEE)",
+                        "titulo": texto[:110],
+                        "empresa": "VETRio (Telegram)",
+                        "local": "Rio de Janeiro - RJ",
+                        "link": link_tag["href"]
+                    })
+    except Exception as e:
+        print(f"Aviso Telegram ({canal_slug}): {e}")
+    return resultados
 
 def coletar_candidatos():
     candidatos = []
