@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import re
@@ -11,10 +12,9 @@ from bs4 import BeautifulSoup
 ARQUIVO_DADOS = "vagas.json"
 HOJE_STR = datetime.now().strftime("%d/%m/%Y")
 
-CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu"]
+CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu", "remoto", "home office"]
 ANOS_EXPIRADOS = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"]
 
-# Bloqueia notícias, premiações, resultados e eventos já realizados
 TERMOS_LIXO_NOTICIA = [
     "resultado final", "resultado preliminar", "lista preliminar", "homologacao",
     "inscricoes encerradas", "gabarito", "convocacao", "classificacao final", "errata",
@@ -24,7 +24,6 @@ TERMOS_LIXO_NOTICIA = [
     "empresas aprovadas", "centelha", "proposta aprovada"
 ]
 
-# Bloqueia pós-graduação e áreas fora da Engenharia Mecânica / Energia
 BLOQUEAR_PERFIL = [
     "mestrado", "doutorado", "pos-graduacao", "postgraduate", "nota 10",
     "ppgep", "ppgenf", "proppg", "pesquisador visitante", "cientista do nosso estado",
@@ -35,7 +34,6 @@ BLOQUEAR_PERFIL = [
     "ensino medio", "escola publica", "direito", "psicologia"
 ]
 
-# Bloqueia outros estados/cidades/universidades fora do eixo RJ / SP
 OUTROS_LOCAIS = [
     "rondonia", "vilhena", "amazonia", "ufpa", "ufsm", "puc-campinas", "campinas",
     "lajeado", "uberlandia", "campina", "rio verde", "minas gerais", "belo horizonte",
@@ -47,10 +45,14 @@ OUTROS_LOCAIS = [
 
 TERMOS_AREA = [
     "engenharia mecanica", "eng. mecanica", "mecanica", "mechanical",
-    "energia solar", "fotovoltaica", "energia eolica", "eolica", "wind",
-    "energias renovaveis", "energia renovavel", "eficiencia energetica",
-    "termofluidos", "climatizacao", "refrigeracao", "hvac", "ar condicionado",
-    "manutencao mecanica", "projetos mecanicos", "metrologia", "cfd", "hidrogenio"
+    "energia solar", "fotovoltaica", "usinas fotovoltaicas", "energia eolica",
+    "eolica", "parques eolicos", "wind", "energias renovaveis", "energia renovavel",
+    "eficiencia energetica", "transicao energetica", "hidrogenio", "hidrogenio verde",
+    "termofluidos", "cfd", "climatizacao", "refrigeracao", "hvac",
+    "manutencao mecanica", "engenharia de manutencao", "projetos mecanicos",
+    "confiabilidade", "gestao de ativos", "equipamentos rotativos", "vibracao",
+    "integridade mecanica", "tubulacoes", "dutos", "comissionamento",
+    "o&m", "operacao e manutencao", "subestacoes", "metrologia"
 ]
 
 IGNORAR_LINKS = [
@@ -62,6 +64,16 @@ IGNORAR_LINKS = [
 ]
 
 FONTES_ORGAOS_PUBLICOS = [
+    {"nome": "INMETRO (Campus Xerém)", "url": "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Duque de Caxias - RJ (Xerém)"},
+    {"nome": "INT (Inst. Nacional de Tecnologia - MCTI)", "url": "https://www.gov.br/int/pt-br/assuntos/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "IEN / CNEN (Engenharia Nuclear - Fundão)", "url": "https://www.gov.br/ien/pt-br", "cidade": "Rio de Janeiro - RJ (Fundão)"},
+    {"nome": "ANP (Petróleo, Gás e Biocombustíveis)", "url": "https://www.gov.br/anp/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "Finep (Inovação e Pesquisa - MCTI)", "url": "http://www.finep.gov.br/a-finep-externo/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "BNDES (Programa de Estágio)", "url": "https://www.bndes.gov.br/wps/portal/site/home/quem-somos/trabalhe-conosco/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "Eletronuclear (Setor Elétrico)", "url": "https://www.eletronuclear.gov.br/Quem-Somos/Paginas/Estagio.aspx", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "CEPEL (Pesquisa de Energia Elétrica)", "url": "https://www.cepel.br/trabalhe-conosco/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
+    {"nome": "EPE (Empresa de Pesquisa Energética)", "url": "https://www.epe.gov.br/pt/a-epe/trabalhe-na-epe", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "CEDAE (Sistemas Fluidomecânicos)", "url": "https://cedae.com.br/", "cidade": "Rio de Janeiro - RJ"},
     {"nome": "TRF2 (Tribunal Regional Federal 2ª Região)", "url": "https://www.trf2.jus.br/trf2/institucional/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
     {"nome": "TJRJ (Tribunal de Justiça RJ)", "url": "https://www.tjrj.jus.br/web/guest/institucional/estagio", "cidade": "Rio de Janeiro - RJ"},
     {"nome": "TRT-1 (Tribunal Regional do Trabalho RJ)", "url": "https://www.trt1.jus.br/web/guest/estagio", "cidade": "Rio de Janeiro - RJ"},
@@ -69,9 +81,8 @@ FONTES_ORGAOS_PUBLICOS = [
     {"nome": "CGE-RJ (Controladoria Geral do Estado)", "url": "https://cge.rj.gov.br/programa-de-estagio/", "cidade": "Rio de Janeiro - RJ (Centro)"},
     {"nome": "Prefeitura do Rio (IplanRio)", "url": "https://iplanrio.prefeitura.rio/", "cidade": "Rio de Janeiro - RJ"},
     {"nome": "Prefeitura de Duque de Caxias", "url": "https://portal.duquedecaxias.rj.gov.br/", "cidade": "Duque de Caxias - RJ"},
-    {"nome": "INMETRO (Campus Xerém)", "url": "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Duque de Caxias - RJ (Xerém)"},
-    {"nome": "CEPEL (Pesquisa de Energia Elétrica)", "url": "https://www.cepel.br/trabalhe-conosco/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "EPE (Empresa de Pesquisa Energética)", "url": "https://www.epe.gov.br/pt/a-epe/trabalhe-na-epe", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "Prefeitura de Nova Iguaçu", "url": "https://www.novaiguacu.rj.gov.br/", "cidade": "Nova Iguaçu - RJ"},
+    {"nome": "IEL-RJ / FIRJAN (Estágios Industriais)", "url": "https://www.firjan.com.br/iel/", "cidade": "Rio de Janeiro / Baixada"},
     {"nome": "CIEE (Processos Seletivos Públicos)", "url": "https://portal.ciee.org.br/processos-seletivos-especiais/", "cidade": "Rio de Janeiro - RJ"},
     {"nome": "MUDES (Estágios RJ)", "url": "https://www.mudes.org.br/", "cidade": "Rio de Janeiro / Baixada"}
 ]
@@ -84,9 +95,15 @@ FONTES_BOLSAS = [
 ]
 
 EMPRESAS_GUPY = [
-    "braskem", "vibraenergia", "raizen", "engiebrasil", "enel",
-    "edf-renewables", "equinor", "ternium", "whitemartins",
-    "eletrobras", "light", "naturgy", "subsea7", "technipfmc", "modec"
+    "rioenergy", "engiebrasil", "tag", "edpbrasil", "edp", "enel",
+    "edf-renewables", "edf", "casadosventos", "elecnor", "elecnordobrasil",
+    "mdcenergia", "axiaenergia", "statkraft", "aurenenergia", "voltalia",
+    "neoenergia", "serenaenergia", "omegaenergia", "atlasrenewableenergy",
+    "elera", "comerc", "matrixenergia", "origoenergia", "2wecobank",
+    "alupar", "qairbrasil", "solatio", "echoenergia", "eneva", "copel",
+    "cemig", "taesa", "isaenergia", "weg", "aeris", "equinor", "totalenergies",
+    "prio", "braskem", "vibraenergia", "raizen", "ternium", "whitemartins",
+    "eletrobras", "light", "naturgy", "subsea7", "technipfmc", "modec", "sbm-offshore"
 ]
 
 CERTIFICACOES_LATTES = [
@@ -123,6 +140,8 @@ def eh_valido_basico(titulo, texto_extra="", link=""):
 
 def formatar_cidade(texto_local):
     norm = normalizar(texto_local)
+    if "remoto" in norm or "home office" in norm:
+        return "Remoto"
     if "duque de caxias" in norm or "xerem" in norm:
         return "Duque de Caxias - RJ"
     if "nova iguacu" in norm:
@@ -164,32 +183,90 @@ def ler_conteudo_pagina(url):
         return "", url
 
 
+async def _ler_vetrio_async(api_id, api_hash, session_str):
+    from telethon import TelegramClient
+    from telethon.sessions import StringSession
+    achados = []
+    async with TelegramClient(StringSession(session_str), int(api_id), api_hash) as client:
+        alvo = None
+        async for d in client.iter_dialogs(limit=150):
+            if not d.is_channel:
+                continue
+            nome = normalizar(d.name or "")
+            if "vetrio" in nome or ("vagas" in nome and "estagio" in nome) or ("vagas" in nome and "trainee" in nome):
+                alvo = d.entity
+                print(f"Canal Telegram conectado: {d.name}")
+                break
+        if not alvo:
+            print("Aviso Telethon: canal VETRio não encontrado nos diálogos da conta.")
+            return achados
+        async for msg in client.iter_messages(alvo, limit=40):
+            txt = msg.message or ""
+            if not txt:
+                continue
+            norm = normalizar(txt)
+            if any(k in norm for k in ["engenharia", "mecanica", "energia", "industrial", "manutencao", "projetos"]):
+                urls = re.findall(r"https?://[^\s\)\]]+", txt)
+                if not urls and msg.entities:
+                    for ent in msg.entities:
+                        u = getattr(ent, "url", None)
+                        if u and u.startswith("http"):
+                            urls.append(u)
+                if urls:
+                    limpo = txt.replace("\n", " ").strip()
+                    achados.append({
+                        "aba": "estagios",
+                        "categoria": "Agentes (Nube/MUDES/CIEE)",
+                        "titulo": limpo[:120],
+                        "empresa": "VETRio (Telegram)",
+                        "local": "Rio de Janeiro / Remoto",
+                        "link": urls[0],
+                        "legenda_extra": limpo
+                    })
+    return achados
+
+
+def buscar_vetrio_telegram():
+    api_id = os.environ.get("TG_API_ID")
+    api_hash = os.environ.get("TG_API_HASH")
+    session_str = os.environ.get("TG_SESSION")
+    if not (api_id and api_hash and session_str):
+        print("Aviso: Chaves Telethon não configuradas, pulando VETRio.")
+        return []
+    try:
+        return asyncio.run(_ler_vetrio_async(api_id, api_hash, session_str))
+    except Exception as e:
+        print(f"Aviso Telethon VETRio: {e}")
+        return []
+
+
 def auditar_lote_com_ia(candidatos):
-    """Auditoria rigorosa via Gemini: modo Fail-Closed (só publica se a IA confirmar que é acionável)"""
+    """Auditoria Fail-Closed via Gemini 2.5 Flash: só publica se for acionável hoje para 4º período"""
     api_key = os.environ.get("GEMINI_API_KEY")
     aprovados = []
     if not candidatos:
         return []
+    if not api_key:
+        print("ERRO: GEMINI_API_KEY não encontrada nos Secrets.")
+        return []
 
     preparados = []
-    for c in candidatos[:28]:
+    for c in candidatos[:42]:
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
         if not texto_real:
             texto_real, url_final = ler_conteudo_pagina(c["link"])
+        if c.get("legenda_extra"):
+            texto_real = f"Postagem VETRio: {c['legenda_extra']} | Página da vaga: {texto_real}"
         if not eh_valido_basico(c["titulo"], texto_real, url_final):
             continue
         sal_rx, per_rx, per_num, prz_rx = extrair_metadados(f"{c['titulo']} {texto_real[:1800]}")
         if c["aba"] == "estagios" and per_num >= 6:
             continue
         c["link"] = url_final
-        c["texto_bruto"] = texto_real[:1500] if texto_real else f"Título: {c['titulo']} | Local: {c['local']}"
+        c["texto_bruto"] = texto_real[:1600] if texto_real else f"Título: {c['titulo']} | Local: {c['local']}"
         c["fallback"] = (sal_rx, per_rx, prz_rx)
         preparados.append(c)
-
-    if not api_key:
-        print("ERRO: GEMINI_API_KEY não encontrada nos Secrets do GitHub.")
-        return []
 
     url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
 
@@ -207,15 +284,16 @@ def auditar_lote_com_ia(candidatos):
         prompt = (
             f"Hoje é {HOJE_STR}. Você é um auditor ULTRA-RIGOROSO de oportunidades para Vinicius Rocha da Silva.\n"
             f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (Nova Iguaçu). "
-            f"Foco: estágios em RJ/Duque de Caxias/Nova Iguaçu/Belford Roxo, Energias Renováveis (Solar/Eólica), Termofluidos, Iniciação Científica/Tecnológica (graduação) e Mobilidade Internacional.\n\n"
-            f"REGRA DE OURO: SÓ marque aprovado=true se o estudante puder EFETIVAMENTE SE INSCREVER / SE CANDIDATAR hoje ({HOJE_STR}) ou em breve.\n"
+            f"Foco: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto; Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Iniciação Científica/Tecnológica (graduação) e Mobilidade Internacional.\n\n"
+            f"REGRA DE OURO: SÓ marque aprovado=true se o estudante puder EFETIVAMENTE SE INSCREVER / CANDIDATAR hoje ({HOJE_STR}) ou em breve.\n"
             f"MARQUE aprovado=false IMEDIATAMENTE se:\n"
-            f"1. For notícia jornalística, anúncio de vencedores/prêmio, balanço de evento que já aconteceu ou resultado de edital.\n"
+            f"1. For notícia jornalística, anúncio de vencedores/prêmio, balanço de evento passado ou resultado de edital.\n"
             f"2. Prazo já encerrou antes de {HOJE_STR} ou for de 2018-2025.\n"
-            f"3. For para pós-graduação (mestrado/doutorado), professores, empresas/startups ou área fora de Engenharia/Energia.\n"
-            f"4. For em outro estado/cidade fora do RJ/SP (ex: Rondônia, Pará, RS) sem participação 100% online.\n\n"
+            f"3. For para pós-graduação (mestrado/doutorado), professores, empresas/startups ou área fora de Engenharia Mecânica/Energia (ex: Engenharia Civil pura, Elétrica exclusiva, Direito, Saúde, Agro).\n"
+            f"4. Exigir a partir do 6º, 7º ou 8º período.\n"
+            f"5. Estágio presencial fora de RJ/Duque de Caxias/Nova Iguaçu/Belford Roxo (exceto Remoto); ou desafio presencial fora de RJ/SP sem opção online.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
-            f'[{{"idx": 0, "aprovado": true, "prazo": "data ou Inscrições Abertas", "requisito": "ex: 4º período / Graduação", "bolsa_premio": "valor ou Consultar", "local": "cidade/modalidade", "motivo": "motivo curto"}}]\n'
+            f'[{{"idx": 0, "aprovado": true, "prazo": "data ou Inscrições Abertas", "requisito": "ex: 4º período / Graduação", "bolsa_premio": "valor ou Consultar", "local": "cidade/Remoto", "motivo": "motivo curto"}}]\n'
             f"{bloco}"
         )
 
@@ -234,8 +312,7 @@ def auditar_lote_com_ia(candidatos):
                 for idx, item in enumerate(lote):
                     v = vereditos.get(idx)
                     if not v or not v.get("aprovado", False):
-                        motivo = v.get("motivo") if v else "Sem veredito"
-                        print(f"[REPROVADO] {item['titulo'][:55]} -> {motivo}")
+                        print(f"[REPROVADO] {item['titulo'][:55]} -> {v.get('motivo') if v else 'Sem veredito'}")
                         continue
                     print(f"[APROVADO]  {item['titulo'][:55]} -> {v.get('motivo')}")
                     sal_rx, per_rx, prz_rx = item["fallback"]
@@ -252,50 +329,40 @@ def auditar_lote_com_ia(candidatos):
                         "data": HOJE_STR
                     })
             else:
-                print(f"Erro Gemini HTTP {resp.status_code} (lote descartado por segurança): {resp.text[:160]}")
+                print(f"Erro Gemini HTTP {resp.status_code} (lote descartado): {resp.text[:160]}")
         except Exception as e:
-            print(f"Erro no lote IA (descartado por segurança): {e}")
+            print(f"Erro no lote IA (descartado): {e}")
 
         time.sleep(3)
 
     return aprovados
 
-def buscar_canal_telegram(canal_slug):
-    """Lê um canal público do Telegram, filtra legendas de Engenharia e segue o link da vaga"""
-    resultados = []
-    try:
-        url = f"https://t.me/s/{canal_slug}"
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
-        if resp.status_code != 200:
-            return resultados
-
-        soup = BeautifulSoup(resp.text, "html.parser")
-        for msg in soup.find_all("div", class_="tgme_widget_message_text"):
-            texto = msg.get_text(" ", strip=True)
-            norm = normalizar(texto)
-
-            # Só pega postagens de Engenharia / Mecânica / Energia
-            if any(k in norm for k in ["engenharia", "mecanica", "energia", "industrial", "producao"]):
-                link_tag = msg.find("a", href=True)
-                if link_tag and link_tag["href"].startswith("http"):
-                    resultados.append({
-                        "aba": "estagios",
-                        "categoria": "Agentes (Nube/MUDES/CIEE)",
-                        "titulo": texto[:110],
-                        "empresa": "VETRio (Telegram)",
-                        "local": "Rio de Janeiro - RJ",
-                        "link": link_tag["href"]
-                    })
-    except Exception as e:
-        print(f"Aviso Telegram ({canal_slug}): {e}")
-    return resultados
 
 def coletar_candidatos():
     candidatos = []
 
-    # 1. Nube (Eng. Mecânica RJ & Baixada)
+    # 1. Empresas de Energia Renovável & Indústria na Gupy (Prioridade Máxima)
+    for emp in EMPRESAS_GUPY:
+        try:
+            resp = requests.get(f"https://portal.api.gupy.io/api/job?jobName=estagio&subdomain={emp}&limit=25", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
+            if resp.status_code == 200:
+                for v in resp.json().get("data", []):
+                    titulo, desc = v.get("name", ""), v.get("description", "")
+                    cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
+                    busca = normalizar(f"{titulo} {desc}")
+                    if "estagio" in normalizar(titulo) and any(c in normalizar(cid) for c in CIDADES_ESTAGIO) and any(t in busca for t in TERMOS_AREA) and eh_valido_basico(titulo):
+                        eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica", "rioenergy", "statkraft", "engie", "edp", "edf", "casadosventos"])
+                        desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
+                        candidatos.append({"aba": "estagios", "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia", "titulo": titulo, "empresa": emp.upper(), "local": formatar_cidade(cid), "link": v.get("jobUrl", f"https://{emp}.gupy.io/"), "texto_bruto": desc_limpa})
+        except Exception:
+            pass
+
+    # 2. Canal Privado VETRio no Telegram (via Telethon)
+    candidatos += buscar_vetrio_telegram()
+
+    # 3. Nube (Eng. Mecânica RJ & Baixada)
     try:
-        resp = requests.get("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)
+        resp = requests.get("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             for a in soup.find_all("a", href=True):
@@ -308,10 +375,10 @@ def coletar_candidatos():
     except Exception as e:
         print(f"Aviso Nube: {e}")
 
-    # 2. Órgãos Públicos (TRF2, Governo RJ, Prefeituras, INMETRO, CEPEL, EPE, CIEE, MUDES)
+    # 4. Órgãos Federais, Estaduais, Municipais e Institutos (INMETRO, INT, IEN, ANP, BNDES, TRF2...)
     for f in FONTES_ORGAOS_PUBLICOS:
         try:
-            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
             soup = BeautifulSoup(resp.text, "html.parser")
             achados = 0
             for a in soup.find_all("a", href=True):
@@ -323,29 +390,13 @@ def coletar_candidatos():
                     achados += 1
                     if achados >= 2:
                         break
-        except Exception as e:
-            print(f"Aviso ({f['nome']}): {e}")
+        except Exception:
+            pass
 
-    # 3. Empresas de Energia & Indústria na Gupy (RJ & Baixada)
-    for emp in EMPRESAS_GUPY:
-        try:
-            resp = requests.get(f"https://portal.api.gupy.io/api/job?jobName=estagio&subdomain={emp}&limit=30", headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
-            if resp.status_code == 200:
-                for v in resp.json().get("data", []):
-                    titulo, desc = v.get("name", ""), v.get("description", "")
-                    cid = f"{v.get('city', '')} {v.get('state', '')}"
-                    busca = normalizar(f"{titulo} {desc}")
-                    if "estagio" in normalizar(titulo) and any(c in normalizar(cid) for c in CIDADES_ESTAGIO) and any(t in busca for t in TERMOS_AREA) and eh_valido_basico(titulo):
-                        eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio"])
-                        desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
-                        candidatos.append({"aba": "estagios", "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia", "titulo": titulo, "empresa": emp.upper(), "local": formatar_cidade(cid), "link": v.get("jobUrl", f"https://{emp}.gupy.io/"), "texto_bruto": desc_limpa})
-        except Exception as e:
-            print(f"Aviso Gupy ({emp}): {e}")
-
-    # 4. Bolsas Graduação & Mobilidade (Apenas páginas oficiais de editais: CEFET/UFCIRJ, FAPERJ, CNPq)
+    # 5. Bolsas Graduação & Mobilidade (Editais Oficiais CEFET/UFCIRJ, FAPERJ, CNPq)
     for f in FONTES_BOLSAS:
         try:
-            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
             soup = BeautifulSoup(resp.text, "html.parser")
             achados = 0
             for a in soup.find_all("a", href=True):
@@ -360,25 +411,27 @@ def coletar_candidatos():
                     achados += 1
                     if achados >= 3:
                         break
-        except Exception as e:
-            print(f"Aviso Bolsas ({f['nome']}): {e}")
+        except Exception:
+            pass
 
-    # 5. Radar Restrito de Abertura (exigindo "inscrições abertas" no título)
+    # 6. Radar Restrito (Energia fora da Gupy + Santander/Bolsas + Desafios de Energia Limpa)
     consultas_rss = [
+        ('("Rio Energy" OR "ENGIE" OR "TAG" OR "EDP Renewables" OR "EDF Power Solutions" OR "Lightsource bp" OR "Statkraft" OR "Vestas" OR "Siemens Energy" OR "GE Vernova") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Renováveis", "Rio de Janeiro / Remoto"),
+        ('("Elecnor" OR "MDC Energia" OR "AXIA Energia" OR "Casa dos Ventos" OR "Green Solar" OR "BYD Energy" OR "Huawei Digital Power" OR "Canadian Solar") "estágio" ("engenharia" OR "mecânica" OR "solar") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Integradores", "Rio de Janeiro / Baixada"),
         ('intitle:"inscrições abertas" ("Santander" OR "IAESTE" OR "intercâmbio" OR "mobilidade") "graduação" when:14d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Portugal / Europa"),
-        ('intitle:"inscrições abertas" ("hackathon" OR "desafio") ("energia" OR "engenharia" OR "inovação") ("online" OR "Rio de Janeiro" OR "São Paulo") when:14d', "desafios", "Desafios & Hackathons", "Competição / Inovação Aberta", "Online / RJ / SP")
+        ('intitle:"inscrições abertas" ("hackathon" OR "desafio" OR "Schneider Go Green" OR "NASA Space Apps" OR "Shell" OR "Red Bull Basement" OR "EXPIN") ("energia" OR "engenharia" OR "inovação") ("online" OR "Rio de Janeiro" OR "São Paulo") when:14d', "desafios", "Desafios & Hackathons", "Competição / Inovação Aberta", "Online / RJ / SP")
     ]
     for q, aba, cat, org, loc in consultas_rss:
         try:
-            resp = requests.get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419", timeout=12)
+            resp = requests.get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419", timeout=10)
             if resp.status_code == 200:
-                for item in ET.fromstring(resp.content).findall(".//item")[:4]:
+                for item in ET.fromstring(resp.content).findall(".//item")[:3]:
                     t = item.findtext("title", "").split(" - ")[0]
                     l = item.findtext("link", "")
                     if eh_valido_basico(t, "", l):
                         candidatos.append({"aba": aba, "categoria": cat, "titulo": t, "empresa": org, "local": loc, "link": l})
-        except Exception as e:
-            print(f"Aviso RSS: {e}")
+        except Exception:
+            pass
 
     vistos, filtrados = set(), []
     for c in candidatos:
@@ -477,33 +530,34 @@ body.light .p-amb{{color:#9a6700}}body.light .p-grn{{color:#1a7f37}}body.light .
 <body>
 <div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
 <div class="wrap">
-<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • {atualizacao}</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Somente Aberturas Acionáveis • Estágios RJ/Baixada • Bolsas Graduação • Certificações Credly/Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
+<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • {atualizacao}</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Estágios Energia Renovável &amp; Órgãos Públicos (RJ/Baixada) • VETRio • Bolsas Graduação • Certificações Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
 <nav class="seg">
 <button class="tab active" onclick="setAba('todas',this)">Aprovadas ({len(itens)})</button>
-<button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Baixada</button>
+<button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Energia</button>
 <button class="tab" onclick="setAba('bolsas',this)">Bolsas Graduação &amp; Exterior</button>
 <button class="tab" onclick="setAba('desafios',this)">Desafios &amp; Hackathons</button>
 <button class="tab" onclick="setAba('cursos',this)">Certificações &amp; Credly (Lattes)</button>
 </nav>
 <div id="p-op">
-<div class="lbl">Portais Oficiais — Mobilidade, Bolsas Graduação &amp; Estágios</div>
+<div class="lbl">Portais Oficiais — Energia, Órgãos Federais &amp; Mobilidade</div>
 <div class="dock">
 <a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander Open Academy</a>
 <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais" target="_blank">✈️ CAPES Internacional</a>
 <a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ &amp; SRI</a>
 <a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ (IC / ITI)</a>
+<a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO Xerém</a>
 <a href="https://www.trf2.jus.br/trf2/institucional/estagio" target="_blank">⚖️ TRF2 Estágios</a>
 <a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube Mecânica</a>
-<a href="https://www.mudes.org.br/" target="_blank">📋 MUDES RJ</a>
-<a href="https://portal.ciee.org.br/processos-seletivos-especiais/" target="_blank">📋 CIEE Editais</a>
-<a href="https://iaeste.org.br/" target="_blank">🇪🇺 IAESTE Brasil</a>
+<a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ / FIRJAN</a>
+<a href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 VETRio</a>
 </div>
-<div id="c-est"><div class="lbl">Filtrar Cidade (Estágios)</div><div class="frow" id="fcity">
+<div id="c-est"><div class="lbl">Filtrar Localidade (Estágios)</div><div class="frow" id="fcity">
 <button class="fpill active" onclick="setCity('todas',this)">Todas</button>
 <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio de Janeiro</button>
 <button class="fpill" onclick="setCity('Duque de Caxias',this)">Duque de Caxias</button>
 <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
 <button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
+<button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
 </div></div>
 <div id="c-bol" class="hidden"><div class="lbl">Filtrar Tipo de Bolsa</div><div class="frow" id="fbol">
 <button class="fpill active" onclick="setBolsa('todas',this)">Todas as Bolsas</button>
