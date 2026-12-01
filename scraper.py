@@ -1,4 +1,5 @@
 import asyncio
+import html
 import json
 import os
 import re
@@ -10,6 +11,8 @@ import requests
 from bs4 import BeautifulSoup
 
 ARQUIVO_DADOS = "vagas.json"
+ARQUIVO_FEEDBACK = "feedback.json"
+REPO_GITHUB = "viniciusrochads-engmec/radar-vagas"
 HOJE_STR = datetime.now().strftime("%d/%m/%Y")
 
 CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu", "remoto", "home office"]
@@ -107,14 +110,14 @@ EMPRESAS_GUPY = [
 ]
 
 CERTIFICACOES_LATTES = [
-    {"area": "Credly & Fabricantes", "selo": "Badge Oficial ANSYS", "titulo": "ANSYS Innovation Courses — CFD (Fluent), Heat Transfer & FEA", "inst": "ANSYS Inc. (Oficial)", "mod": "EAD • Gratuito com Badge Verificado", "desc": "Física computacional de fluidos, transferência de calor e elementos finitos — base direta para pesquisa e Europa.", "link": "https://courses.ansys.com/"},
-    {"area": "Credly & Fabricantes", "selo": "Credly Badge", "titulo": "Autodesk Learn & Certification — Inventor / Fusion (CAD/CAE)", "inst": "Autodesk (Oficial)", "mod": "EAD • Gratuito (Trilhas + Badge Credly)", "desc": "Modelagem paramétrica 3D, montagens mecânicas e preparação para credenciais oficiais Autodesk.", "link": "https://www.autodesk.com/learn"},
-    {"area": "Credly & Fabricantes", "selo": "Certificado Oficial", "titulo": "MATLAB & Simulink Onramp + Métodos Numéricos", "inst": "MathWorks (Oficial)", "mod": "EAD • Gratuito com Certificado Verificável", "desc": "Aplicação direta em Cálculo Numérico, matrizes, EDOs e modelagem de sistemas térmicos/dinâmicos.", "link": "https://matlabacademy.mathworks.com/"},
-    {"area": "Credly & Fabricantes", "selo": "Credencial CSWA", "titulo": "MySolidWorks — Trilha Oficial de CAD 3D & Preparação CSWA", "inst": "Dassault Systèmes / SolidWorks", "mod": "EAD • Conta Estudante", "desc": "Projeto de peças, chapas, montagens e certificação industrial globalmente reconhecida (CSWA).", "link": "https://my.solidworks.com/training"},
-    {"area": "Programação (Credly)", "selo": "Credly Badge", "titulo": "Python Essentials 1 & 2 (Python Institute / Cisco NetAcad)", "inst": "Cisco Networking Academy + OpenEDG", "mod": "EAD • 100% Gratuito com Badge Credly", "desc": "Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.", "link": "https://www.netacad.com/courses/python-essentials-1"},
-    {"area": "Programação (Credly)", "selo": "Certificado Harvard", "titulo": "CS50's Introduction to Programming with Python (CS50P)", "inst": "Harvard University (EUA)", "mod": "EAD • Gratuito com Certificado Oficial CS50", "desc": "Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.", "link": "https://cs50.harvard.edu/python/"},
-    {"area": "Instituições de Elite", "selo": "Certificado ITA", "titulo": "Cursos de Engenharia, Controle e Programação do ITA", "inst": "ITA — Inst. Tecnológico de Aeronáutica (Coursera)", "mod": "EAD • Gratuito via Auxílio Financeiro", "desc": "Cursos oficiais de professores do ITA com certificado nominal verificável para o Lattes.", "link": "https://www.coursera.org/ita"},
-    {"area": "Instituições de Elite", "selo": "Universidade Europeia", "titulo": "Solar Energy & Wind Energy Engineering (TU Delft / Polimi)", "inst": "TU Delft (Holanda) • Politecnico di Milano", "mod": "EAD • edX / Polimi Open Knowledge", "desc": "Dimensionamento fotovoltaico, aerodinâmica de turbinas eólicas e transição energética europeia.", "link": "https://www.edx.org/school/delftx"}
+    {"area": "Credly & Fabricantes", "selo": "ANSYS BADGE", "titulo": "ANSYS Innovation Courses — CFD (Fluent), Heat Transfer & FEA", "inst": "ANSYS Inc. (Oficial)", "mod": "EAD • Gratuito com Badge Verificado", "desc": "Física computacional de fluidos, transferência de calor e elementos finitos — base direta para pesquisa e Europa.", "link": "https://courses.ansys.com/"},
+    {"area": "Credly & Fabricantes", "selo": "CREDLY BADGE", "titulo": "Autodesk Learn & Certification — Inventor / Fusion (CAD/CAE)", "inst": "Autodesk (Oficial)", "mod": "EAD • Gratuito (Trilhas + Badge Credly)", "desc": "Modelagem paramétrica 3D, montagens mecânicas e preparação para credenciais oficiais Autodesk.", "link": "https://www.autodesk.com/learn"},
+    {"area": "Credly & Fabricantes", "selo": "MATHWORKS", "titulo": "MATLAB & Simulink Onramp + Métodos Numéricos", "inst": "MathWorks (Oficial)", "mod": "EAD • Gratuito com Certificado Verificável", "desc": "Aplicação direta em Cálculo Numérico, matrizes, EDOs e modelagem de sistemas térmicos/dinâmicos.", "link": "https://matlabacademy.mathworks.com/"},
+    {"area": "Credly & Fabricantes", "selo": "CSWA PREP", "titulo": "MySolidWorks — Trilha Oficial de CAD 3D & Preparação CSWA", "inst": "Dassault Systèmes / SolidWorks", "mod": "EAD • Conta Estudante", "desc": "Projeto de peças, chapas, montagens e certificação industrial globalmente reconhecida (CSWA).", "link": "https://my.solidworks.com/training"},
+    {"area": "Programação (Credly)", "selo": "CREDLY BADGE", "titulo": "Python Essentials 1 & 2 (Python Institute / Cisco NetAcad)", "inst": "Cisco Networking Academy + OpenEDG", "mod": "EAD • 100% Gratuito com Badge Credly", "desc": "Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.", "link": "https://www.netacad.com/courses/python-essentials-1"},
+    {"area": "Programação (Credly)", "selo": "HARVARD CS50", "titulo": "CS50's Introduction to Programming with Python (CS50P)", "inst": "Harvard University (EUA)", "mod": "EAD • Gratuito com Certificado Oficial CS50", "desc": "Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.", "link": "https://cs50.harvard.edu/python/"},
+    {"area": "Instituições de Elite", "selo": "ITA COURSERA", "titulo": "Cursos de Engenharia, Controle e Programação do ITA", "inst": "ITA — Inst. Tecnológico de Aeronáutica", "mod": "EAD • Gratuito via Auxílio Financeiro", "desc": "Cursos oficiais de professores do ITA com certificado nominal verificável para o Lattes.", "link": "https://www.coursera.org/ita"},
+    {"area": "Instituições de Elite", "selo": "EUROPA", "titulo": "Solar Energy & Wind Energy Engineering (TU Delft / Polimi)", "inst": "TU Delft (Holanda) • Politecnico di Milano", "mod": "EAD • edX / Polimi Open Knowledge", "desc": "Dimensionamento fotovoltaico, aerodinâmica de turbinas eólicas e transição energética europeia.", "link": "https://www.edx.org/school/delftx"}
 ]
 
 
@@ -123,6 +126,17 @@ def normalizar(texto):
         return ""
     mapa = str.maketrans("áàãâéêíóôõúüçÁÀÃÂÉÊÍÓÔÕÚÜÇ", "aaaaeeiooouucAAAAEEIOOOUUC")
     return texto.translate(mapa).lower()
+
+
+def carregar_feedback():
+    if os.path.exists(ARQUIVO_FEEDBACK):
+        try:
+            with open(ARQUIVO_FEEDBACK, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+                return {"liked": dados.get("liked", []), "disliked": dados.get("disliked", [])}
+        except Exception as e:
+            print(f"Aviso ao ler feedback.json: {e}")
+    return {"liked": [], "disliked": []}
 
 
 def eh_valido_basico(titulo, texto_extra="", link=""):
@@ -198,7 +212,6 @@ async def _ler_vetrio_async(api_id, api_hash, session_str):
                 print(f"Canal Telegram conectado: {d.name}")
                 break
         if not alvo:
-            print("Aviso Telethon: canal VETRio não encontrado nos diálogos da conta.")
             return achados
         async for msg in client.iter_messages(alvo, limit=40):
             txt = msg.message or ""
@@ -231,7 +244,6 @@ def buscar_vetrio_telegram():
     api_hash = os.environ.get("TG_API_HASH")
     session_str = os.environ.get("TG_SESSION")
     if not (api_id and api_hash and session_str):
-        print("Aviso: Chaves Telethon não configuradas, pulando VETRio.")
         return []
     try:
         return asyncio.run(_ler_vetrio_async(api_id, api_hash, session_str))
@@ -240,8 +252,25 @@ def buscar_vetrio_telegram():
         return []
 
 
-def auditar_lote_com_ia(candidatos):
-    """Auditoria Fail-Closed via Gemini 2.5 Flash: só publica se for acionável hoje para 4º período"""
+def montar_bloco_aprendizado(feedback):
+    likes = feedback.get("liked", [])[-12:]
+    dislikes = feedback.get("disliked", [])[-15:]
+    if not likes and not dislikes:
+        return ""
+    linhas = ["\nPREFERÊNCIAS REAIS APRENDIDAS DO USUÁRIO (SIGA RIGOROSAMENTE):"]
+    if likes:
+        linhas.append("✔ ITENS QUE O USUÁRIO MARCOU COMO INTERESSANTES (priorize perfis parecidos):")
+        for i in likes:
+            linhas.append(f"  + {i.get('titulo', '')} ({i.get('empresa', '')} | {i.get('categoria', '')})")
+    if dislikes:
+        linhas.append("✖ ITENS QUE O USUÁRIO REJEITOU (reprove perfis/padrões semelhantes):")
+        for i in dislikes:
+            motivo = f" — Motivo do usuário: {i.get('motivo')}" if i.get("motivo") else ""
+            linhas.append(f"  - {i.get('titulo', '')} ({i.get('empresa', '')}){motivo}")
+    return "\n".join(linhas) + "\n"
+
+
+def auditar_lote_com_ia(candidatos, feedback):
     api_key = os.environ.get("GEMINI_API_KEY")
     aprovados = []
     if not candidatos:
@@ -250,12 +279,20 @@ def auditar_lote_com_ia(candidatos):
         print("ERRO: GEMINI_API_KEY não encontrada nos Secrets.")
         return []
 
+    links_rejeitados = {i.get("link", "") for i in feedback.get("disliked", [])}
+    bloco_aprendizado = montar_bloco_aprendizado(feedback)
+
     preparados = []
     for c in candidatos[:42]:
+        if c["link"] in links_rejeitados:
+            print(f"[BLOQUEADO PELO FEEDBACK] {c['titulo'][:50]}")
+            continue
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
         if not texto_real:
             texto_real, url_final = ler_conteudo_pagina(c["link"])
+        if url_final in links_rejeitados:
+            continue
         if c.get("legenda_extra"):
             texto_real = f"Postagem VETRio: {c['legenda_extra']} | Página da vaga: {texto_real}"
         if not eh_valido_basico(c["titulo"], texto_real, url_final):
@@ -284,12 +321,13 @@ def auditar_lote_com_ia(candidatos):
         prompt = (
             f"Hoje é {HOJE_STR}. Você é um auditor ULTRA-RIGOROSO de oportunidades para Vinicius Rocha da Silva.\n"
             f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (Nova Iguaçu). "
-            f"Foco: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto; Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Iniciação Científica/Tecnológica (graduação) e Mobilidade Internacional.\n\n"
+            f"Foco: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto; Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Iniciação Científica/Tecnológica (graduação) e Mobilidade Internacional.\n"
+            f"{bloco_aprendizado}\n"
             f"REGRA DE OURO: SÓ marque aprovado=true se o estudante puder EFETIVAMENTE SE INSCREVER / CANDIDATAR hoje ({HOJE_STR}) ou em breve.\n"
             f"MARQUE aprovado=false IMEDIATAMENTE se:\n"
             f"1. For notícia jornalística, anúncio de vencedores/prêmio, balanço de evento passado ou resultado de edital.\n"
             f"2. Prazo já encerrou antes de {HOJE_STR} ou for de 2018-2025.\n"
-            f"3. For para pós-graduação (mestrado/doutorado), professores, empresas/startups ou área fora de Engenharia Mecânica/Energia (ex: Engenharia Civil pura, Elétrica exclusiva, Direito, Saúde, Agro).\n"
+            f"3. For para pós-graduação (mestrado/doutorado), professores, empresas/startups ou área fora de Engenharia Mecânica/Energia.\n"
             f"4. Exigir a partir do 6º, 7º ou 8º período.\n"
             f"5. Estágio presencial fora de RJ/Duque de Caxias/Nova Iguaçu/Belford Roxo (exceto Remoto); ou desafio presencial fora de RJ/SP sem opção online.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
@@ -329,9 +367,9 @@ def auditar_lote_com_ia(candidatos):
                         "data": HOJE_STR
                     })
             else:
-                print(f"Erro Gemini HTTP {resp.status_code} (lote descartado): {resp.text[:160]}")
+                print(f"Erro Gemini HTTP {resp.status_code}: {resp.text[:160]}")
         except Exception as e:
-            print(f"Erro no lote IA (descartado): {e}")
+            print(f"Erro no lote IA: {e}")
 
         time.sleep(3)
 
@@ -341,7 +379,6 @@ def auditar_lote_com_ia(candidatos):
 def coletar_candidatos():
     candidatos = []
 
-    # 1. Empresas de Energia Renovável & Indústria na Gupy (Prioridade Máxima)
     for emp in EMPRESAS_GUPY:
         try:
             resp = requests.get(f"https://portal.api.gupy.io/api/job?jobName=estagio&subdomain={emp}&limit=25", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
@@ -357,10 +394,8 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 2. Canal Privado VETRio no Telegram (via Telethon)
     candidatos += buscar_vetrio_telegram()
 
-    # 3. Nube (Eng. Mecânica RJ & Baixada)
     try:
         resp = requests.get("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
         if resp.status_code == 200:
@@ -372,10 +407,9 @@ def coletar_candidatos():
                     if any(c in norm for c in CIDADES_ESTAGIO) and eh_valido_basico(txt, "", a["href"]):
                         link = a["href"] if a["href"].startswith("http") else f"https://www.nube.com.br{a['href']}"
                         candidatos.append({"aba": "estagios", "categoria": "Agentes (Nube/MUDES/CIEE)", "titulo": txt[:120], "empresa": "Nube — Eng. Mecânica", "local": formatar_cidade(norm), "link": link})
-    except Exception as e:
-        print(f"Aviso Nube: {e}")
+    except Exception:
+        pass
 
-    # 4. Órgãos Federais, Estaduais, Municipais e Institutos (INMETRO, INT, IEN, ANP, BNDES, TRF2...)
     for f in FONTES_ORGAOS_PUBLICOS:
         try:
             resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
@@ -393,7 +427,6 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 5. Bolsas Graduação & Mobilidade (Editais Oficiais CEFET/UFCIRJ, FAPERJ, CNPq)
     for f in FONTES_BOLSAS:
         try:
             resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
@@ -414,7 +447,6 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 6. Radar Restrito (Energia fora da Gupy + Santander/Bolsas + Desafios de Energia Limpa)
     consultas_rss = [
         ('("Rio Energy" OR "ENGIE" OR "TAG" OR "EDP Renewables" OR "EDF Power Solutions" OR "Lightsource bp" OR "Statkraft" OR "Vestas" OR "Siemens Energy" OR "GE Vernova") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Renováveis", "Rio de Janeiro / Remoto"),
         ('("Elecnor" OR "MDC Energia" OR "AXIA Energia" OR "Casa dos Ventos" OR "Green Solar" OR "BYD Energy" OR "Huawei Digital Power" OR "Canadian Solar") "estágio" ("engenharia" OR "mecânica" OR "solar") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Integradores", "Rio de Janeiro / Baixada"),
@@ -438,7 +470,6 @@ def coletar_candidatos():
         if c["link"] not in vistos:
             vistos.add(c["link"])
             filtrados.append(c)
-
     return filtrados
 
 
@@ -455,142 +486,489 @@ def enviar_telegram(novas):
             print(f"Erro Telegram: {e}")
 
 
-def gerar_html(itens):
-    atualizacao = datetime.now().strftime("%d/%m/%Y às %H:%M")
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADAR.MEC — Engenharia Mecânica</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0d0d;--surface:#161616;--cream:#f5f2eb;--ink:#0d0d0d;--white:#f5f2eb;
+  --muted:#a1a1aa;--line:#2d2d2d;--yellow:#ffe14d;--mint:#6ee7b7;--cyan:#67e8f9;
+  --coral:#ff7b7b;--indigo:#818cf8;--orange:#fdba74;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;padding-bottom:96px}
+
+/* TOP BAR (Estilo Jellykit) */
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
+.logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:24px;height:24px}
+.logo-grid span{border-radius:3px;display:block}
+.lg1{background:var(--coral)}.lg2{background:var(--indigo)}.lg3{background:var(--yellow)}.lg4{background:var(--mint)}
+.brand-name{font-family:'Archivo Black',sans-serif;font-size:1.05rem;letter-spacing:.02em}
+.top-actions{display:flex;align-items:center;gap:8px}
+.pill-status{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--ink);font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:6px 11px;border-radius:9px;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white)}
+.pill-status i{width:7px;height:7px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.icon-btn{width:36px;height:36px;border-radius:9px;border:2px solid var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:transform .12s;text-decoration:none}
+.icon-btn:active{transform:translate(2px,2px)}
+.btn-y{background:var(--yellow);color:var(--ink);box-shadow:2px 2px 0 var(--white)}
+.btn-d{background:var(--surface);color:var(--white);box-shadow:2px 2px 0 var(--white)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:24px 18px}
+
+/* HERO */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.eyebrow b{width:9px;height:9px;border-radius:50%;background:var(--white);display:inline-block}
+h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;text-transform:uppercase}
+.mark-y{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 12px 4px;margin-top:6px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--white)}
+.hero-desc{color:#d4d4d8;font-size:.98rem;line-height:1.5;max-width:640px;margin:0 0 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.cta-main{background:var(--yellow);color:var(--ink);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.cta-sec{background:var(--surface);color:var(--white);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.cta-main:active,.cta-sec:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--white)}
+
+/* STATS BAR */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-bottom:26px}
+.stat-cell{padding:16px 14px;border-right:2px solid var(--line)}
+.stat-cell:last-child{border-right:none}
+.stat-lbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px;color:var(--white)}
+
+/* DOCK & FILTERS */
+.sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px}
+.dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dock a{background:var(--surface);color:var(--white);border:2px solid var(--line);padding:7px 12px;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:600;transition:.15s}
+.dock a:hover{border-color:var(--yellow);color:var(--yellow)}
+.fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 13px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;cursor:pointer;text-transform:uppercase}
+.fpill.active{background:var(--yellow);color:var(--ink);border-color:var(--white);box-shadow:2px 2px 0 var(--white)}
+
+/* CARDS LIST (Neubrutalist Dark + Numbered) */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
+.card{background:var(--surface);border:2px solid var(--white);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--yellow)}
+.card.is-liked{border-color:var(--mint);box-shadow:5px 5px 0 var(--mint)}
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.c-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.c-num{font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;color:var(--muted)}
+.tag{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
+.t-eng{background:var(--mint)}.t-pub{background:var(--yellow)}.t-ag{background:var(--indigo)}.t-bol{background:var(--cyan)}.t-mob{background:var(--orange)}.t-des{background:var(--coral)}.t-cur{background:var(--cyan)}
+.c-date{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted)}
+.card h3{margin:0 0 6px;font-size:1.05rem;font-weight:800;line-height:1.3;color:var(--white)}
+.c-emp{margin:0 0 12px;font-size:.83rem;color:var(--muted);font-weight:600}
+.specs{background:#0d0d0d;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:.8rem}
+.specs div{display:flex;justify-content:space-between;gap:10px}
+.specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase}
+.specs b{text-align:right;font-weight:600;color:var(--white)}
+.specs .prz{color:var(--yellow)}
+.desc{margin:4px 0 0;color:#d4d4d8;line-height:1.45;font-size:.82rem}
+
+/* CARD ACTIONS + FEEDBACK IA */
+.c-foot{display:flex;flex-direction:column;gap:8px}
+.btn-open{display:flex;justify-content:space-between;align-items:center;background:var(--white);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;border:2px solid var(--white);transition:.15s}
+.btn-open:hover{background:var(--yellow);border-color:var(--yellow)}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fb-btn{background:#0d0d0d;color:var(--white);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.76rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
+.fb-like:hover,.fb-like.active{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.fb-nope:hover{background:var(--coral);color:var(--ink);border-color:var(--coral)}
+
+/* CREAM PANEL (Estilo "YOUR FILES ARE PROCESSED LOCALLY.") */
+.cream-box{background:var(--cream);color:var(--ink);border-radius:20px;padding:28px 24px;margin-top:34px;border:2px solid var(--white);box-shadow:6px 6px 0 var(--cyan)}
+.cb-badge{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;margin-bottom:14px}
+.cb-badge span{background:var(--cyan);border:2px solid var(--ink);padding:2px 7px;border-radius:5px}
+.cream-box h2{font-family:'Archivo Black',sans-serif;font-size:clamp(1.7rem,5vw,2.6rem);line-height:1;margin:0 0 22px;text-transform:uppercase}
+.mark-c{display:inline-block;background:var(--cyan);padding:2px 10px 4px;transform:rotate(-1deg)}
+.cb-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.cb-item{display:flex;gap:12px;align-items:flex-start}
+.cb-ico{width:38px;height:38px;flex-shrink:0;background:var(--cyan);border:2px solid var(--ink);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.cb-item b{display:block;font-size:.86rem;text-transform:uppercase;margin-bottom:3px}
+.cb-item p{margin:0;font-size:.82rem;color:#3f3f46;line-height:1.4}
+
+/* BOTTOM NAVIGATION BAR (Estilo Jellykit Mobile) */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#111;border-top:2px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bnav-btn{background:transparent;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.66rem;font-weight:700;cursor:pointer;padding:6px 10px;border-radius:10px;min-width:58px}
+.bnav-btn span.ico{font-size:1.15rem}
+.bnav-btn.active{color:var(--yellow)}
+.bnav-center{background:var(--yellow);color:var(--ink)!important;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white);padding:8px 14px;transform:translateY(-4px)}
+
+/* MODAIS (Feedback Motivo + Config Token GitHub) */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:640px){.modal-bg{align-items:center}}
+.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:460px;padding:22px}
+.m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.15rem;text-transform:uppercase}
+.m-close{background:transparent;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;font-weight:700}
+.m-desc{font-size:.83rem;color:#d4d4d8;margin:0 0 14px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{background:#1f1f1f;color:var(--white);border:1.5px solid var(--line);padding:7px 11px;border-radius:8px;font-size:.76rem;font-weight:600;cursor:pointer}
+.chip.sel{background:var(--coral);color:var(--ink);border-color:var(--white)}
+.m-input{width:100%;background:#0a0a0a;color:var(--white);border:2px solid var(--line);border-radius:10px;padding:11px 12px;font-family:'Inter',sans-serif;font-size:.86rem;margin-bottom:14px}
+.m-input:focus{outline:none;border-color:var(--yellow)}
+.m-submit{width:100%;background:var(--white);color:var(--ink);border:none;border-radius:99px;padding:12px;font-weight:800;font-size:.9rem;cursor:pointer}
+.m-submit:hover{background:var(--yellow)}
+.toast{position:fixed;top:72px;right:18px;z-index:120;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--white);padding:10px 15px;border-radius:10px;font-weight:800;font-size:.82rem;max-width:300px}
+.hidden{display:none!important}
+.vazio{grid-column:1/-1;background:var(--surface);border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="brand" onclick="setAba('todas')">
+    <div class="logo-grid"><span class="lg1"></span><span class="lg2"></span><span class="lg3"></span><span class="lg4"></span></div>
+    <span class="brand-name">RADAR.MEC</span>
+  </a>
+  <div class="top-actions">
+    <span class="pill-status" id="sync-pill"><i></i> IA ATIVA</span>
+    <button class="icon-btn btn-y" onclick="abrirConfig()" title="Configurar Memória da IA">⚙</button>
+    <a class="icon-btn btn-d" href="https://github.com/__REPO__/actions" target="_blank" title="Abrir GitHub Actions">↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="eyebrow"><b></b> CEFET/RJ (UFCIRJ) • 4º PERÍODO • ATUALIZADO __ATUALIZACAO__</div>
+    <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
+    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, desafios e certificações Lattes. <b>Auditado por IA com aprendizado direto do seu feedback.</b></p>
+    <div class="hero-btns">
+      <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / Conectar GitHub</button>
+      <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 Canal VETRio</a>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-cell"><div class="stat-lbl">Aprovadas</div><div class="stat-num" id="st-total">__TOTAL__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">Curtidas IA</div><div class="stat-num" id="st-likes">__LIKED_COUNT__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">Rejeitadas</div><div class="stat-num" id="st-dislikes">__DISLIKED_COUNT__</div></div>
+    </div>
+  </section>
+
+  <div id="p-op">
+    <div class="sec-tag">01 // ACESSO RÁPIDO AOS PORTAIS</div>
+    <div class="dock">
+      <a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander</a>
+      <a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais" target="_blank">✈️ CAPES</a>
+      <a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ</a>
+      <a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ</a>
+      <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO</a>
+      <a href="https://www.trf2.jus.br/trf2/institucional/estagio" target="_blank">⚖️ TRF2</a>
+      <a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube</a>
+      <a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ</a>
+    </div>
+
+    <div id="c-est">
+      <div class="sec-tag">02 // FILTRAR LOCALIDADE</div>
+      <div class="frow" id="fcity">
+        <button class="fpill active" onclick="setCity('todas',this)">Todas</button>
+        <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio</button>
+        <button class="fpill" onclick="setCity('Duque de Caxias',this)">Caxias</button>
+        <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
+        <button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
+        <button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
+      </div>
+    </div>
+
+    <div id="c-bol" class="hidden">
+      <div class="sec-tag">02 // TIPO DE BOLSA</div>
+      <div class="frow" id="fbol">
+        <button class="fpill active" onclick="setBolsa('todas',this)">Todas</button>
+        <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Portugal</button>
+        <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / CNPq</button>
+      </div>
+    </div>
+
+    <div class="sec-tag" id="titulo-lista">03 // OPORTUNIDADES AUDITADAS PELA IA</div>
+    <div class="grid" id="grid-op">__CARDS_OP__</div>
+  </div>
+
+  <div id="p-cur" class="hidden">
+    <div class="sec-tag">CERTIFICAÇÕES DE PESO PARA O LATTES &amp; CREDLY</div>
+    <div class="frow" id="fcur">
+      <button class="fpill active" onclick="setArea('todas',this)">Todas (__CERT_COUNT__)</button>
+      <button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / MATLAB / CAD</button>
+      <button class="fpill" onclick="setArea('Programação (Credly)',this)">Python (Credly/Harvard)</button>
+      <button class="fpill" onclick="setArea('Instituições de Elite',this)">ITA &amp; Europa</button>
+    </div>
+    <div class="grid">__CARDS_CUR__</div>
+  </div>
+
+  <section class="cream-box">
+    <div class="cb-badge"><span>IA</span> ALGORITMO PERSONALIZADO</div>
+    <h2>SEU FEEDBACK TREINA O <span class="mark-c">ALGORITMO.</span></h2>
+    <div class="cb-list">
+      <div class="cb-item"><div class="cb-ico">👍</div><div><b>MARCAR INTERESSANTE</b><p>Ensina o Gemini quais empresas, salários e áreas técnicas priorizar nas próximas rodadas.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">👎</div><div><b>BLOQUEAR &amp; EXPLICAR</b><p>Remove o card na hora e envia o motivo para a IA evitar padrões parecidos no futuro.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">🔒</div><div><b>TOKEN APENAS NO APARELHO</b><p>Sua chave GitHub fica salva somente no navegador (localStorage) — nunca exposta no site.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="bnav-btn active" data-aba="todas" onclick="setAba('todas')"><span class="ico">🏠</span><span>Todas</span></button>
+  <button class="bnav-btn" data-aba="estagios" onclick="setAba('estagios')"><span class="ico">⚡</span><span>Estágios</span></button>
+  <button class="bnav-btn bnav-center" data-aba="bolsas" onclick="setAba('bolsas')"><span class="ico">🎓</span><span>Bolsas</span></button>
+  <button class="bnav-btn" data-aba="desafios" onclick="setAba('desafios')"><span class="ico">🚀</span><span>Desafios</span></button>
+  <button class="bnav-btn" data-aba="cursos" onclick="setAba('cursos')"><span class="ico">🏅</span><span>Lattes</span></button>
+</nav>
+
+<!-- MODAL: EXPLICAR PARA A IA (NÃO INTERESSANTE) -->
+<div id="modal-nope" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
+  <div class="modal">
+    <div class="m-top"><h3>Treinar a IA — Rejeitar</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc" id="nope-titulo">Diga rapidamente por que não faz sentido para você. O Gemini usará isso nas próximas buscas:</p>
+    <div class="chips" id="nope-chips">
+      <button class="chip" onclick="selChip(this)">Prazo encerrado / antigo</button>
+      <button class="chip" onclick="selChip(this)">Área fora da Mecânica</button>
+      <button class="chip" onclick="selChip(this)">Muito longe / outra cidade</button>
+      <button class="chip" onclick="selChip(this)">Exige período avançado</button>
+      <button class="chip" onclick="selChip(this)">É só notícia, não vaga</button>
+      <button class="chip" onclick="selChip(this)">Pós-graduação / Mestrado</button>
+    </div>
+    <input type="text" id="nope-texto" class="m-input" placeholder="Explicação extra (opcional)...">
+    <button class="m-submit" onclick="confirmarRejeicao()">Confirmar e avisar a IA</button>
+  </div>
+</div>
+
+<!-- MODAL: CONFIGURAÇÃO DO TOKEN GITHUB -->
+<div id="modal-cfg" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
+  <div class="modal">
+    <div class="m-top"><h3>Conectar Memória da IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc">Cole seu <b>Fine-Grained Token do GitHub</b> (com permissão de escrita em <i>Contents</i> apenas no repositório <b>radar-vagas</b>) para que seus cliques salvem direto no <code>feedback.json</code> e treinem o Gemini.</p>
+    <input type="password" id="cfg-token" class="m-input" placeholder="github_pat_...">
+    <button class="m-submit" onclick="salvarToken()">Salvar conexão neste aparelho</button>
+    <p class="m-desc" style="margin-top:12px;margin-bottom:0;font-size:.75rem;color:#a1a1aa" id="cfg-status"></p>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const REPO = "__REPO__";
+let aba='todas', city='todas', bolsa='todas', cardAlvo=null;
+let localFB = JSON.parse(localStorage.getItem('radar_fb_v1') || '{"liked":[],"disliked":[]}');
+
+function toast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),3200);
+}
+function toB64(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
+function fromB64(b64){const s=atob(b64.replace(/\s/g,''));const b=Uint8Array.from(s,c=>c.charCodeAt(0));return new TextDecoder().decode(b)}
+
+function atualizarBadgeSync(){
+  const tem = !!localStorage.getItem('radar_gh_pat');
+  const pill = document.getElementById('sync-pill');
+  pill.innerHTML = tem ? '<i></i> IA SYNC ON' : '<i></i> LOCAL';
+  document.getElementById('cfg-status').textContent = tem ? '🟢 Conectado ao GitHub: cada voto atualiza feedback.json automaticamente.' : '🟡 Sem token: seus votos funcionam neste navegador, mas ainda não vão para o robô do GitHub.';
+}
+
+function aplicarEstadoLocal(){
+  const likes = new Set(localFB.liked.map(x=>x.link));
+  const dislikes = new Set(localFB.disliked.map(x=>x.link));
+  document.querySelectorAll('.item-din').forEach(card=>{
+    const lnk = card.dataset.link;
+    if(dislikes.has(lnk)){ card.dataset.hidden='1'; card.style.display='none'; }
+    if(likes.has(lnk)){
+      card.classList.add('is-liked');
+      const b=card.querySelector('.fb-like'); if(b){b.classList.add('active');b.textContent='👍 Salvo p/ IA';}
+    }
+  });
+  document.getElementById('st-likes').textContent = Math.max(Number(document.getElementById('st-likes').textContent), likes.size);
+  document.getElementById('st-dislikes').textContent = Math.max(Number(document.getElementById('st-dislikes').textContent), dislikes.size);
+  atualizarBadgeSync();
+}
+
+async function sincronizarGitHub(item, tipo){
+  const pat = localStorage.getItem('radar_gh_pat');
+  if(!pat){ toast(tipo==='like' ? '👍 Salvo localmente (conecte em ⚙ p/ treinar o robô)' : '👎 Ocultado aqui (conecte em ⚙ p/ avisar o robô)'); return; }
+  toast('🧠 Enviando feedback para a IA...');
+  const url = `https://api.github.com/repos/${REPO}/contents/feedback.json`;
+  const headers = {'Authorization':'Bearer '+pat, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'};
+  try{
+    let sha=null, dados={liked:[], disliked:[]};
+    const rGet = await fetch(url+'?t='+Date.now(), {headers});
+    if(rGet.ok){
+      const j = await rGet.json();
+      sha = j.sha;
+      dados = JSON.parse(fromB64(j.content));
+      dados.liked = dados.liked || []; dados.disliked = dados.disliked || [];
+    }
+    dados.liked = dados.liked.filter(x=>x.link!==item.link);
+    dados.disliked = dados.disliked.filter(x=>x.link!==item.link);
+    if(tipo==='like') dados.liked.push(item); else dados.disliked.push(item);
+    const body = {message:`Feedback IA (${tipo}): ${item.titulo.slice(0,40)}`, content:toB64(JSON.stringify(dados,null,2))};
+    if(sha) body.sha = sha;
+    const rPut = await fetch(url, {method:'PUT', headers, body:JSON.stringify(body)});
+    if(rPut.ok){ toast(tipo==='like' ? '✅ IA treinada: gostei salvo no GitHub!' : '✅ IA treinada: bloqueado no GitHub!'); }
+    else{ toast('⚠️ Erro no Token GitHub (confira em ⚙)'); }
+  }catch(e){ toast('⚠️ Falha de rede ao salvar no GitHub'); }
+}
+
+function extrairCard(card){
+  return {
+    titulo: card.dataset.titulo, empresa: card.dataset.empresa,
+    categoria: card.dataset.cat, local: card.dataset.city,
+    link: card.dataset.link, data: new Date().toLocaleDateString('pt-BR')
+  };
+}
+
+function curtirCard(btn){
+  const card = btn.closest('.card');
+  const item = extrairCard(card);
+  localFB.liked = localFB.liked.filter(x=>x.link!==item.link);
+  localFB.disliked = localFB.disliked.filter(x=>x.link!==item.link);
+  localFB.liked.push(item);
+  localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
+  card.classList.add('is-liked');
+  btn.classList.add('active'); btn.textContent='👍 Salvo p/ IA';
+  document.getElementById('st-likes').textContent = Number(document.getElementById('st-likes').textContent) + 1;
+  sincronizarGitHub(item, 'like');
+}
+
+function abrirRejeitar(btn){
+  cardAlvo = btn.closest('.card');
+  document.getElementById('nope-titulo').textContent = 'Por que rejeitar "' + cardAlvo.dataset.titulo.slice(0,65) + '"?';
+  document.querySelectorAll('#nope-chips .chip').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('nope-texto').value='';
+  document.getElementById('modal-nope').classList.remove('hidden');
+}
+
+function selChip(el){ el.classList.toggle('sel'); }
+
+function confirmarRejeicao(){
+  if(!cardAlvo) return;
+  const chips = [...document.querySelectorAll('#nope-chips .chip.sel')].map(c=>c.textContent);
+  const extra = document.getElementById('nope-texto').value.trim();
+  if(extra) chips.push(extra);
+  const item = extrairCard(cardAlvo);
+  item.motivo = chips.join('; ') || 'Não interessante para o perfil';
+  localFB.disliked = localFB.disliked.filter(x=>x.link!==item.link);
+  localFB.liked = localFB.liked.filter(x=>x.link!==item.link);
+  localFB.disliked.push(item);
+  localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
+  cardAlvo.dataset.hidden='1'; cardAlvo.style.display='none';
+  document.getElementById('st-dislikes').textContent = Number(document.getElementById('st-dislikes').textContent) + 1;
+  fecharModais();
+  sincronizarGitHub(item, 'dislike');
+}
+
+function abrirConfig(){
+  document.getElementById('cfg-token').value = localStorage.getItem('radar_gh_pat') || '';
+  atualizarBadgeSync();
+  document.getElementById('modal-cfg').classList.remove('hidden');
+}
+
+function salvarToken(){
+  const v = document.getElementById('cfg-token').value.trim();
+  if(v) localStorage.setItem('radar_gh_pat', v); else localStorage.removeItem('radar_gh_pat');
+  atualizarBadgeSync();
+  fecharModais();
+  toast(v ? '🟢 GitHub conectado! Seus votos já treinam a IA.' : 'Token removido deste aparelho.');
+}
+
+function fecharModais(){
+  document.getElementById('modal-nope').classList.add('hidden');
+  document.getElementById('modal-cfg').classList.add('hidden');
+}
+
+function setAba(a){
+  aba=a;
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.toggle('active', b.dataset.aba===a));
+  document.getElementById('p-op').classList.toggle('hidden', a==='cursos');
+  document.getElementById('p-cur').classList.toggle('hidden', a!=='cursos');
+  document.getElementById('c-est').style.display=(a==='estagios'||a==='todas')?'block':'none';
+  document.getElementById('c-bol').classList.toggle('hidden', a!=='bolsas');
+  filtrar();
+}
+function setCity(c,b){city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+function setBolsa(bl,b){bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+function filtrar(){
+  document.querySelectorAll('.item-din').forEach(x=>{
+    if(x.dataset.hidden==='1'){x.style.display='none';return;}
+    const okAba=(aba==='todas'||x.dataset.aba===aba);
+    const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));
+    const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);
+    x.style.display=(okAba&&okCity&&okBol)?'flex':'none';
+  });
+}
+function setArea(ar,b){
+  document.querySelectorAll('#fcur .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('.card-cur').forEach(x=>{x.style.display=(ar==='todas'||x.dataset.area===ar)?'flex':'none'});
+}
+aplicarEstadoLocal();
+</script>
+</body>
+</html>
+"""
+
+
+def gerar_html(itens, feedback):
+    atualizacao = datetime.now().strftime("%d/%m/%Y %H:%M")
     cores = {
-        "Mobilidade & Subsistência Exterior": "p-tel",
-        "PIBIC / FAPERJ / CNPq": "p-org",
-        "Desafios & Hackathons": "p-pnk",
-        "Órgãos Públicos & Estatais": "p-amb",
-        "Energia Solar & Eólica": "p-grn",
-        "Agentes (Nube/MUDES/CIEE)": "p-pur"
+        "Energia Solar & Eólica": "t-eng",
+        "Órgãos Públicos & Estatais": "t-pub",
+        "Agentes (Nube/MUDES/CIEE)": "t-ag",
+        "PIBIC / FAPERJ / CNPq": "t-bol",
+        "Mobilidade & Subsistência Exterior": "t-mob",
+        "Desafios & Hackathons": "t-des"
     }
 
-    cards_op = [
-        f'<article class="glass-card item-din" data-aba="{v["aba"]}" data-cat="{v["categoria"]}" data-city="{v["local"]}">'
-        f'<div class="c-top"><span class="pill {cores.get(v["categoria"], "p-blu")}">{v["categoria"]}</span><span class="dt">{v["data"]}</span></div>'
-        f'<h3>{v["titulo"]}</h3><p class="sub-c">{v["empresa"]}</p>'
-        f'<div class="spec"><div><span>Local</span><b>{v["local"]}</b></div><div><span>Prazo</span><b class="prz">{v["prazo"]}</b></div><div><span>Requisito</span><b>{v["periodo"]}</b></div><div><span>Bolsa/Auxílio</span><b>{v["salario"]}</b></div></div>'
-        f'<a href="{v["link"]}" target="_blank" rel="noopener" class="btn">Abrir Edital / Inscrição ↗</a></article>'
-        for v in itens
-    ]
-    html_op = "\n".join(cards_op) if cards_op else '<div class="glass-card vazio">Nenhuma oportunidade com inscrição aberta aprovada pela IA nesta rodada (notícias e editais encerrados foram bloqueados).</div>'
+    cards_op = []
+    for idx, v in enumerate(itens, 1):
+        num = f"{idx:02d}"
+        t_esc = html.escape(v["titulo"], quote=True)
+        e_esc = html.escape(v["empresa"], quote=True)
+        c_esc = html.escape(v["categoria"], quote=True)
+        l_esc = html.escape(v["local"], quote=True)
+        u_esc = html.escape(v["link"], quote=True)
+        p_esc = html.escape(v["periodo"], quote=True)
+        s_esc = html.escape(v["salario"], quote=True)
+        z_esc = html.escape(v["prazo"], quote=True)
+        tag_cls = cores.get(v["categoria"], "t-eng")
 
-    cards_cur = [
-        f'<article class="glass-card card-cur" data-area="{c["area"]}">'
-        f'<div class="c-top"><span class="pill p-tel">{c["selo"]}</span><span class="dt">{c["area"]}</span></div>'
-        f'<h3>{c["titulo"]}</h3><p class="sub-c">{c["inst"]}</p>'
-        f'<div class="spec"><div><span>Credencial</span><b>{c["mod"]}</b></div><p class="desc">{c["desc"]}</p></div>'
-        f'<a href="{c["link"]}" target="_blank" rel="noopener" class="btn btn-g">Acessar Plataforma Oficial ↗</a></article>'
-        for c in CERTIFICACOES_LATTES
-    ]
-    html_cur = "\n".join(cards_cur)
+        cards_op.append(
+            f'<article class="card item-din" data-aba="{v["aba"]}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
+            f'<div><div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{v["data"]}</span></div>'
+            f'<h3>{t_esc}</h3><p class="c-emp">{e_esc}</p>'
+            f'<div class="specs"><div><span>Local</span><b>{l_esc}</b></div><div><span>Prazo</span><b class="prz">{z_esc}</b></div><div><span>Requisito</span><b>{p_esc}</b></div><div><span>Valor</span><b>{s_esc}</b></div></div></div>'
+            f'<div class="c-foot"><a href="{u_esc}" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a>'
+            f'<div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Não quero</button></div></div>'
+            f'</article>'
+        )
 
-    html = f"""<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radar Engenharia Mecânica • Auditoria IA</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
-<style>
-:root{{--bg:#070b14;--tx:rgba(255,255,255,.94);--tx2:rgba(255,255,255,.62);--gl:rgba(255,255,255,.06);--glh:rgba(255,255,255,.1);--bd:rgba(255,255,255,.15);--hi:rgba(255,255,255,.3);--sp:rgba(0,0,0,.3);--ac:#0a84ff;--o1:rgba(10,132,255,.35);--o2:rgba(94,92,230,.28);--o3:rgba(48,209,88,.2)}}
-body.light{{--bg:#eef2f8;--tx:rgba(15,23,42,.92);--tx2:rgba(15,23,42,.64);--gl:rgba(255,255,255,.65);--glh:rgba(255,255,255,.85);--bd:rgba(255,255,255,.8);--hi:#fff;--sp:rgba(241,245,249,.75);--ac:#007aff;--o1:rgba(0,122,255,.22);--o2:rgba(88,86,214,.18);--o3:rgba(52,199,89,.18)}}
-*{{box-sizing:border-box;-webkit-font-smoothing:antialiased}}
-body{{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;background:var(--bg);color:var(--tx);margin:0;padding:24px 18px 60px;min-height:100vh;transition:.3s}}
-.bg-orbs{{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}}
-.orb{{position:absolute;border-radius:50%;filter:blur(90px);animation:flt 16s ease-in-out infinite alternate}}
-.o1{{width:500px;height:500px;background:var(--o1);top:-100px;left:-80px}}.o2{{width:460px;height:460px;background:var(--o2);top:25%;right:-90px;animation-delay:-5s}}.o3{{width:440px;height:440px;background:var(--o3);bottom:-120px;left:30%;animation-delay:-10s}}
-@keyframes flt{{to{{transform:translate(35px,25px) scale(1.08)}}}}
-.wrap{{max-width:1160px;margin:0 auto}}
-.hero,.seg,.glass-card,.dock a,.fpill,.tbtn{{background:var(--gl);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--bd);box-shadow:0 18px 38px -14px rgba(0,0,0,.45),inset 0 1px 0 var(--hi)}}
-.hero{{border-radius:24px;padding:24px 28px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}}
-.badge-live{{display:inline-flex;align-items:center;gap:7px;font-size:.75rem;font-weight:600;text-transform:uppercase;color:var(--ac);background:rgba(10,132,255,.15);padding:4px 12px;border-radius:99px;margin-bottom:8px}}
-.dot{{width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158}}
-h1{{margin:0 0 5px;font-size:1.65rem;letter-spacing:-.02em}}.sub{{margin:0;color:var(--tx2);font-size:.9rem}}
-.tbtn{{color:var(--tx);padding:9px 15px;border-radius:99px;font-weight:600;font-size:.83rem;cursor:pointer}}
-.seg{{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:18px;margin-bottom:22px}}
-.tab{{flex:1 1 auto;background:transparent;border:1px solid transparent;color:var(--tx2);padding:10px 14px;border-radius:13px;font-weight:600;font-size:.86rem;cursor:pointer;transition:.2s}}
-.tab.active,.tab:hover{{background:var(--glh);color:var(--tx);border-color:var(--hi)}}
-.lbl{{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);margin:14px 0 8px 4px}}
-.dock,.frow{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}}
-.dock a{{color:var(--tx);padding:7px 13px;border-radius:12px;text-decoration:none;font-size:.82rem;font-weight:500;transition:.2s}}
-.dock a:hover,.glass-card:hover{{background:var(--glh);transform:translateY(-3px)}}
-.fpill{{color:var(--tx2);padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;cursor:pointer}}
-.fpill.active{{background:var(--ac);color:#fff;border-color:transparent}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}}
-.glass-card{{border-radius:22px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}}
-.c-top{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}}
-.pill{{padding:4px 10px;border-radius:99px;font-size:.72rem;font-weight:700}}
-.p-amb{{background:rgba(255,214,10,.18);color:#ffd60a}}.p-grn{{background:rgba(48,209,88,.18);color:#32d74b}}.p-pur{{background:rgba(191,90,242,.2);color:#bf5af2}}.p-org{{background:rgba(255,159,10,.2);color:#ff9f0a}}.p-pnk{{background:rgba(255,55,95,.2);color:#ff375f}}.p-blu{{background:rgba(10,132,255,.2);color:#64d2ff}}.p-tel{{background:rgba(100,210,255,.2);color:#5ac8fa}}
-body.light .p-amb{{color:#9a6700}}body.light .p-grn{{color:#1a7f37}}body.light .p-pur{{color:#8250df}}body.light .p-org{{color:#bc4c00}}body.light .p-pnk{{color:#cf222e}}body.light .p-blu{{color:#0969da}}body.light .p-tel{{color:#0550ae}}
-.dt{{font-size:.74rem;color:var(--tx2)}}h3{{margin:0 0 5px;font-size:1.02rem;line-height:1.35}}.sub-c{{margin:0 0 12px;font-size:.84rem;color:var(--tx2)}}
-.spec{{background:var(--sp);border-radius:14px;padding:11px 13px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:.81rem}}
-.spec div{{display:flex;justify-content:space-between;gap:8px}}.spec span{{color:var(--tx2)}}.spec b{{text-align:right;font-weight:500}}.prz{{color:#64d2ff!important;font-weight:600!important}}.desc{{margin:2px 0 0;color:var(--tx2);line-height:1.4}}
-.btn{{display:block;text-align:center;background:var(--ac);color:#fff;text-decoration:none;padding:10px;border-radius:12px;font-weight:600;font-size:.85rem}}.btn-g{{background:#28a745}}
-.hidden{{display:none!important}}.vazio{{grid-column:1/-1;text-align:center;color:var(--tx2)}}
-</style></head>
-<body>
-<div class="bg-orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-<div class="wrap">
-<header class="hero"><div><div class="badge-live"><span class="dot"></span> Auditoria Universal IA • {atualizacao}</div><h1>Radar Engenharia Mecânica (4º Período)</h1><p class="sub">Estágios Energia Renovável &amp; Órgãos Públicos (RJ/Baixada) • VETRio • Bolsas Graduação • Certificações Lattes</p></div><button class="tbtn" onclick="toggleTheme()" id="tbtn">☀️ Modo Claro</button></header>
-<nav class="seg">
-<button class="tab active" onclick="setAba('todas',this)">Aprovadas ({len(itens)})</button>
-<button class="tab" onclick="setAba('estagios',this)">Estágios RJ &amp; Energia</button>
-<button class="tab" onclick="setAba('bolsas',this)">Bolsas Graduação &amp; Exterior</button>
-<button class="tab" onclick="setAba('desafios',this)">Desafios &amp; Hackathons</button>
-<button class="tab" onclick="setAba('cursos',this)">Certificações &amp; Credly (Lattes)</button>
-</nav>
-<div id="p-op">
-<div class="lbl">Portais Oficiais — Energia, Órgãos Federais &amp; Mobilidade</div>
-<div class="dock">
-<a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander Open Academy</a>
-<a href="https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais" target="_blank">✈️ CAPES Internacional</a>
-<a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ &amp; SRI</a>
-<a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ (IC / ITI)</a>
-<a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO Xerém</a>
-<a href="https://www.trf2.jus.br/trf2/institucional/estagio" target="_blank">⚖️ TRF2 Estágios</a>
-<a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube Mecânica</a>
-<a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ / FIRJAN</a>
-<a href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 VETRio</a>
-</div>
-<div id="c-est"><div class="lbl">Filtrar Localidade (Estágios)</div><div class="frow" id="fcity">
-<button class="fpill active" onclick="setCity('todas',this)">Todas</button>
-<button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio de Janeiro</button>
-<button class="fpill" onclick="setCity('Duque de Caxias',this)">Duque de Caxias</button>
-<button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
-<button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
-<button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
-</div></div>
-<div id="c-bol" class="hidden"><div class="lbl">Filtrar Tipo de Bolsa</div><div class="frow" id="fbol">
-<button class="fpill active" onclick="setBolsa('todas',this)">Todas as Bolsas</button>
-<button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Subsistência (Santander/Governo/Portugal)</button>
-<button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">Pesquisa Graduação (PIBIC / FAPERJ / CNPq)</button>
-</div></div>
-<div class="grid">{html_op}</div>
-</div>
-<div id="p-cur" class="hidden">
-<div class="lbl">Credenciais Reconhecidas (Fabricantes, Universidades de Elite &amp; Credly Badges)</div>
-<div class="frow" id="fcur">
-<button class="fpill active" onclick="setArea('todas',this)">Todas ({len(CERTIFICACOES_LATTES)})</button>
-<button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / MathWorks / Autodesk / SolidWorks</button>
-<button class="fpill" onclick="setArea('Programação (Credly)',this)">Python (Credly &amp; Harvard CS50P)</button>
-<button class="fpill" onclick="setArea('Instituições de Elite',this)">ITA &amp; Universidades Europeias</button>
-</div>
-<div class="grid">{html_cur}</div>
-</div></div>
-<script>
-let aba='todas',city='todas',bolsa='todas';
-function toggleTheme(){{document.body.classList.toggle('light');document.getElementById('tbtn').textContent=document.body.classList.contains('light')?'🌙 Modo Escuro':'☀️ Modo Claro'}}
-function setAba(a,b){{aba=a;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('p-op').classList.toggle('hidden',a==='cursos');document.getElementById('p-cur').classList.toggle('hidden',a!=='cursos');document.getElementById('c-est').style.display=(a==='estagios'||a==='todas')?'block':'none';document.getElementById('c-bol').classList.toggle('hidden',a!=='bolsas');filtrar()}}
-function setCity(c,b){{city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}}
-function setBolsa(bl,b){{bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}}
-function filtrar(){{document.querySelectorAll('.item-din').forEach(x=>{{const okAba=(aba==='todas'||x.dataset.aba===aba);const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);x.style.display=(okAba&&okCity&&okBol)?'flex':'none'}})}}
-function setArea(ar,b){{document.querySelectorAll('#fcur .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.card-cur').forEach(x=>{{x.style.display=(ar==='todas'||x.dataset.area===ar)?'flex':'none'}})}}
-</script></body></html>"""
+    html_op = "\n".join(cards_op) if cards_op else '<div class="vazio">Nenhuma oportunidade nova aprovada pela auditoria IA nesta rodada.</div>'
+
+    cards_cur = []
+    for idx, c in enumerate(CERTIFICACOES_LATTES, 1):
+        cards_cur.append(
+            f'<article class="card card-cur" data-area="{html.escape(c["area"], quote=True)}">'
+            f'<div><div class="c-head"><div class="c-left"><span class="c-num">{idx:02d}</span><span class="tag t-cur">{html.escape(c["selo"])}</span></div><span class="c-date">{html.escape(c["area"])}</span></div>'
+            f'<h3>{html.escape(c["titulo"])}</h3><p class="c-emp">{html.escape(c["inst"])}</p>'
+            f'<div class="specs"><div><span>Formato</span><b>{html.escape(c["mod"])}</b></div><p class="desc">{html.escape(c["desc"])}</p></div></div>'
+            f'<div class="c-foot"><a href="{html.escape(c["link"], quote=True)}" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div>'
+            f'</article>'
+        )
+
+    pagina = (
+        HTML_TEMPLATE
+        .replace("__REPO__", REPO_GITHUB)
+        .replace("__ATUALIZACAO__", atualizacao)
+        .replace("__TOTAL__", str(len(itens)))
+        .replace("__LIKED_COUNT__", str(len(feedback.get("liked", []))))
+        .replace("__DISLIKED_COUNT__", str(len(feedback.get("disliked", []))))
+        .replace("__CERT_COUNT__", str(len(CERTIFICACOES_LATTES)))
+        .replace("__CARDS_OP__", html_op)
+        .replace("__CARDS_CUR__", "\n".join(cards_cur))
+    )
 
     with open("index.html", "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(pagina)
 
 
 def main():
+    feedback = carregar_feedback()
     antigas = []
     if os.path.exists(ARQUIVO_DADOS):
         try:
@@ -601,17 +979,17 @@ def main():
 
     links_antigos = {v["link"] for v in antigas}
     candidatos = coletar_candidatos()
-    print(f"Candidatos coletados antes da IA: {len(candidatos)}")
+    print(f"Candidatos coletados antes da IA: {len(candidatos)} | Feedback carregado: {len(feedback['liked'])} likes / {len(feedback['disliked'])} dislikes")
 
-    aprovados = auditar_lote_com_ia(candidatos)
+    aprovados = auditar_lote_com_ia(candidatos, feedback)
     ineditas = [v for v in aprovados if v["link"] not in links_antigos]
 
     with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
         json.dump(aprovados, f, ensure_ascii=False, indent=2)
 
-    gerar_html(aprovados)
+    gerar_html(aprovados, feedback)
     enviar_telegram(ineditas)
-    print(f"Concluído! {len(aprovados)} oportunidades acionáveis aprovadas ({len(ineditas)} novas).")
+    print(f"Concluído! {len(aprovados)} oportunidades aprovadas ({len(ineditas)} novas).")
 
 
 if __name__ == "__main__":
