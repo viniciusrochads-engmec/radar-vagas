@@ -1,1 +1,86 @@
-[]
+[
+  {
+    "aba": "estagios",
+    "categoria": "Órgãos Públicos & Estatais",
+    "titulo": "Programa de Estágios do Cepel",
+    "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
+    "local": "Rio de Janeiro - RJ (Fundão)",
+    "periodo": "Graduação em Engenharia / Setor Elétrico e Energético",
+    "salario": "Consultar",
+    "prazo": "Inscrições Abertas (Banco de Talentos)",
+    "link": "https://estagiocepel.gupy.io/",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "local": "Estado do Rio de Janeiro",
+    "periodo": "Graduação / Inovação Tecnológica",
+    "salario": "Bolsa FAPERJ",
+    "prazo": "Edital Aberto 2026/2027",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_Nº_26_2026_–_Bolsa_de_Inovação_Tecnológica_(INT).pdf",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "local": "Estado do Rio de Janeiro",
+    "periodo": "Graduação / Iniciação Tecnológica",
+    "salario": "Bolsa FAPERJ",
+    "prazo": "Edital Aberto 2026/2027",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_Nº_27_2026_–_Bolsa_de_Iniciação_Tecnológica_(IT).pdf",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "local": "Estado do Rio de Janeiro",
+    "periodo": "Graduação / Iniciação Científica",
+    "salario": "Bolsa FAPERJ",
+    "prazo": "Edital Aberto 2026/2027",
+    "link": "https://www.faperj.brrp/downloads/Edital_FAPERJ_Nº_36_2026_–_Bolsa_de_Iniciação_Científica_(IC).pdf",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
+    "empresa": "CREA-RJ",
+    "local": "Rio de Janeiro - RJ",
+    "periodo": "Estudantes de Graduação em Engenharia",
+    "salario": "Prêmio CREA-RJ",
+    "prazo": "Inscrições Abertas 2026/2027",
+    "link": "https://www.crea-rj.org.br/premiocrea/",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Inscrições abertas para o XXVII Prêmio Jovem Cientista",
+    "empresa": "Premiação Científica / Inovação",
+    "local": "Nacional / RJ",
+    "periodo": "Graduação / Ensino Superior",
+    "salario": "Consultar",
+    "prazo": "Inscrições Abertas",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVHd0eTBWbERVSHVfaEpzdkR6RkNmVEwxdldlQTJyckFTamFaT1ZOVmV5ejgtWWpna0laVlZqazFkRlQ2VlM3SDczSExkWDMwdTEtOERINGNTcklYZFZNR2otQ2NWYTJ1RnVqYklGOFZpWklhTGpsZG5jUmxDZ01EclJ2eEt4ZnhvUDdSbk1QMnJfSU1q?oc=5&hl=en-US&gl=US&ceid=US:en",
+    "data": "03/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Inscrições abertas para a 32ª edição do Prêmio Jovem Cientista",
+    "empresa": "Premiação Científica / Inovação",
+    "local": "Nacional / RJ",
+    "periodo": "Graduação / Ensino Superior",
+    "salario": "Consultar",
+    "prazo": "Inscrições Abertas",
+    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdGV4RWJLRHRWdmhMX2RLbTB3RUc1MnRVUkphOXdLeVRCR0dtQ2JSX1EwaV9hMm1PdVZMS0VaSjZxMEQyZFVrSHVIOTZIMWtoaFI3Yi1kZkxqdzdEdzJOeFJlN2gwVGFKQzJMcU9mY1dubEIxbUdyeVhkbTZ4djNDNnRKUHJETjlQWFQzOFJB?oc=5&hl=en-US&gl=US&ceid=US:en",
+    "data": "03/12/2026"
+  }
+]
