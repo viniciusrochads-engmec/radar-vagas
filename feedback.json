@@ -1,5 +1,14 @@
 {
-  "liked": [],
+  "liked": [
+    {
+      "titulo": "Programa de Estágios do Cepel",
+      "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
+      "categoria": "Órgãos Públicos & Estatais",
+      "local": "Rio de Janeiro - RJ (Fundão)",
+      "link": "https://estagiocepel.gupy.io/",
+      "data": "03/12/2026"
+    }
+  ],
   "disliked": [
     {
       "titulo": "1️⃣8️⃣ ENGENHARIA CIVIL E AFINS - R$ 1.275,00 🔗 https://tinyurl.com/2jekmh4f",
