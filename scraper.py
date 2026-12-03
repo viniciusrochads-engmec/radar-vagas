@@ -332,7 +332,7 @@ def auditar_lote_com_ia(candidatos, feedback):
         c["fallback"] = (sal_rx, per_rx, prz_rx)
         preparados.append(c)
 
-    url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
 
     for inicio in range(0, len(preparados), 7):
         lote = preparados[inicio:inicio + 7]
