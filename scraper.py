@@ -326,7 +326,7 @@ def montar_bloco_aprendizado(feedback):
             mot = f" — Motivo: {i.get('motivo')}" if i.get("motivo") else ""
             linhas.append(f"  - {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
     if futuro:
-        linhas.append("⏳ PAUSAR POR ENQUANTO — PERÍODO DISTANTE (NÃO mostre vagas com esse período avançado agora, mas NÃO bloqueie a empresa nem a área se surgir vaga compatível com o 4º período):")
+        linhas.append("⏳ PAUSAR POR ENQUANTO — PERÍODO DISTANTE (NÃO mostre vagas com esse período avançado agora, mas NÃO bloqueie a empresa nem a área se surgir vaga compatível com o 2º/3º período):")
         for i in futuro:
             mot = f" — Nota: {i.get('motivo')}" if i.get("motivo") else ""
             linhas.append(f"  ~ {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
@@ -401,20 +401,22 @@ def auditar_lote_com_ia(candidatos, feedback):
 
         prompt = (
             f"Hoje é {HOJE_STR}. Você é o curador pessoal e auditor ULTRA-RIGOROSO de oportunidades de Vinicius Rocha da Silva.\n"
-            f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (UnED Nova Iguaçu). "
-            f"Foco máximo: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto voltados a Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção; "
+            f"PERFIL OFICIAL: Estudante de Engenharia Mecânica na UFCIRJ / CEFET-RJ (Campus Nova Iguaçu), residente em Duque de Caxias - RJ. "
+            f"Período oficial no comprovante de matrícula: 2º período (avançando para o 3º em 2027.1), mas já cursando disciplinas intermediárias (Mecânica Técnica, Cálculo Numérico, Metrologia, Física II) e aprovado em Ciência dos Materiais, Programação I/II e Desenho Mecânico. "
+            f"Disponibilidade: TURNO DA MANHÃ LIVRE (aulas seg-sex das 12h50 às 19h55).\n"
+            f"Foco máximo: estágios no RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto voltados a Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção; "
             f"além de Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq), Mobilidade Internacional (Portugal/Europa) e Prêmios Científicos/Inovação de alto impacto no Lattes (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, desafios de energia limpa).\n"
             f"{bloco_aprendizado}\n"
             f"REGRAS RÍGIDAS DE AUDITORIA:\n"
             f"1. DATAS REAIS: Compare TODA data de inscrição encontrada com HOJE ({HOJE_STR}). Se o encerramento for ANTERIOR a {HOJE_STR} (ex.: agosto, outubro ou novembro de 2026), marque aprovado=false IMEDIATAMENTE.\n"
             f"2. NUNCA presuma que algo está aberto só porque cita '2026'. Se for edital/prêmio/bolsa sem confirmação de prazo >= {HOJE_STR}, fluxo contínuo ou abertura futura em 2027, marque aprovado=false.\n"
-            f"3. REPROVE páginas genéricas de índice/menu ('Chamadas Abertas', 'Inscrições em Eventos'), notícias de vencedores/resultados, pós-graduação exclusiva, áreas sem relação (Civil pura, Saúde, Direito) ou estágios que exijam a partir do 6º/7º/8º período.\n"
+            f"3. REPROVE páginas genéricas de índice/menu ('Chamadas Abertas', 'Inscrições em Eventos'), notícias de vencedores/resultados, pós-graduação exclusiva, áreas sem relação (Civil pura, Saúde, Direito), estágios presenciais exclusivos no turno da tarde OU que exijam estar a partir do 5º/6º/7º/8º período (comprovante oficial atual é 2º período; aceite vagas sem mínimo restritivo ou a partir do 1º/2º/3º período, e até 4º apenas se for para início em 2027).\n"
             f"4. PONDERAÇÃO: Ao aplicar feedbacks do usuário, pondere o contexto conforme indicado acima (não elimine empresas de energia renovável só porque uma vaga anterior tinha área/período ruim).\n"
-            f"5. GRANDE CHANCE (destaque=true): Marque destaque=true APENAS para oportunidades EXCEPCIONAIS — exatamente na área de Engenharia Mecânica/Energias Renováveis/Termofluidos no RJ/Baixada/Remoto aceitando 4º período, OU editais/bolsas/prêmios que dão um salto enorme no Currículo Lattes.\n"
+            f"5. GRANDE CHANCE (destaque=true): Marque destaque=true APENAS para oportunidades EXCEPCIONAIS — exatamente na área de Engenharia Mecânica/Energias Renováveis/Termofluidos no RJ/Baixada/Remoto compatíveis com 2º/3º período e manhã livre, OU editais/bolsas/prêmios que dão um salto enorme no Currículo Lattes.\n"
             f"6. PRAZO EXATO: No campo 'prazo', escreva a data exata ('Até DD/MM/AAAA') se constar no texto; se for vaga contínua sem data limite, escreva 'Fluxo contínuo'. NUNCA escreva apenas 'Inscrições Abertas' ou 'Edição 2026'.\n"
             f"7. RESUMO CURTO: No campo 'resumo', escreva uma prévia direta de 1 a 2 frases (máx. 165 caracteres) dizendo o que o estudante fará na vaga ou do que trata o edital/prêmio.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
-            f'[{{"idx": 0, "aprovado": true, "destaque": true, "selo_destaque": "OURO NO LATTES ou ALTA ADERÊNCIA • ENERGIA", "resumo": "Prévia curta e concreta do escopo", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "ex: 3º ao 6º período / Graduação", "bolsa_premio": "valor exato ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto do log"}}]\n'
+            f'[{{"idx": 0, "aprovado": true, "destaque": true, "selo_destaque": "OURO NO LATTES ou ALTA ADERÊNCIA • ENERGIA", "resumo": "Prévia curta e concreta do escopo", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "ex: A partir do 2º/3º período / Graduação", "bolsa_premio": "valor exato ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto do log"}}]\n'
             f"{bloco}"
         )
 
@@ -768,7 +770,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> CEFET/RJ (UFCIRJ) • 4º PERÍODO • ATUALIZADO __ATUALIZACAO__</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • 2º PERÍODO (MANHÃ LIVRE) • ATUALIZADO __ATUALIZACAO__</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
     <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>prêmios científicos &amp; de inovação (CREA-RJ, Jovem Cientista, Finep)</b> e certificações Lattes.</p>
     <div class="hero-btns">
