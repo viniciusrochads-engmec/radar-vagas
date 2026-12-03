@@ -18,8 +18,8 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar bibliotecas
-        run: pip install requests beautifulsoup4 telethon
-
+        run: pip install requests beautifulsoup4 telethon pypdf
+      
       - name: Rodar busca de vagas
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
