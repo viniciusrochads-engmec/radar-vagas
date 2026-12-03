@@ -1,5 +1,6 @@
 import asyncio
 import html
+import io
 import json
 import os
 import re
@@ -17,7 +18,6 @@ HOJE_STR = datetime.now().strftime("%d/%m/%Y")
 
 CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu", "remoto", "home office"]
 
-# Bloqueia apenas notícias de resultados, cerimônias e eventos já encerrados
 TERMOS_LIXO_NOTICIA = [
     "resultado final", "resultado preliminar", "lista preliminar", "homologacao",
     "inscricoes encerradas", "gabarito", "convocacao", "classificacao final",
@@ -28,7 +28,11 @@ TERMOS_LIXO_NOTICIA = [
     "empresas aprovadas", "centelha", "proposta aprovada", "conheca os vencedores"
 ]
 
-# Apenas bloqueios inequívocos (sem matar SSMA/Saúde, Cultura de Inovação, Partes ou Editais Médio+Superior)
+TITULOS_GENERICOS = {
+    "acesse aqui o edital", "chamadas abertas", "inscricoes em eventos",
+    "editais abertos", "saiba mais", "clique aqui", "leia mais", "edital completo"
+}
+
 REGEX_BLOQUEAR_PERFIL = re.compile(
     r"\b(ppgep|ppgenf|proppg|postgraduate|pos-doutorado|nota 10|pesquisador visitante|"
     r"cientista do nosso estado|maes cientistas|programa aurora|medicina|enfermagem|"
@@ -36,7 +40,6 @@ REGEX_BLOQUEAR_PERFIL = re.compile(
     r"fisioterapia|nutricao|servico social|agritech|foodtech|educacao basica)\b"
 )
 
-# Usado apenas para filtrar notícias/eventos presenciais fora do eixo RJ/SP (não bloqueia bolsas/prêmios nacionais)
 REGEX_OUTROS_LOCAIS = re.compile(
     r"\b(rondonia|vilhena|amazonia|ufpa|ufsm|puc-campinas|campinas|lajeado|uberlandia|"
     r"campina grande|rio verde|belo horizonte|salvador|curitiba|porto alegre|"
@@ -148,10 +151,10 @@ def carregar_feedback():
 
 
 def eh_valido_basico(titulo, link="", checar_local=False):
-    """Pré-filtro cirúrgico apenas no título (sem falsos positivos em URLs, SSMA ou editais mistos)"""
-    norm_t = normalizar(titulo)
+    norm_t = normalizar(titulo).strip()
     norm_l = normalizar(link)
-
+    if norm_t in TITULOS_GENERICOS:
+        return False
     if REGEX_ANOS_ANTIGOS_TITULO.search(norm_t):
         return False
     if any(t in norm_t for t in TERMOS_LIXO_NOTICIA):
@@ -184,32 +187,64 @@ def extrair_metadados(texto_completo):
     limpo = BeautifulSoup(texto_completo or "", "html.parser").get_text(" ", strip=True)
     m_sal = re.search(r"(?:bolsa[\s\-auxílio]*|remuneração|salário|auxílio|prêmio|valor)?\s*((?:R\$|€|US\$)\s*\d{1,3}(?:[\.,]\d{3})*(?:,\d{2})?)", limpo, re.I)
     m_per = re.search(r"(?:a partir do\s*)?(\d{1,2})[º°o]\s*(?:ao\s*\d{1,2}[º°o]\s*)?(?:período|periodo|semestre)", limpo, re.I)
-    m_prz = re.search(r"(?:inscrições\s*(?:abertas\s*)?até|prazo(?:\s*final)?[:\s]*|até\s*(?:o\s*dia\s*)?)(\d{1,2}[/\.]\d{1,2}(?:[/\.]\d{2,4})?|\d{1,2}\s*de\s*[a-zç]+)", limpo, re.I)
+    m_prz = re.search(r"(?:inscrições\s*(?:abertas\s*)?até|prazo(?:\s*final)?[:\s]*|até\s*(?:o\s*dia\s*)?)(\d{1,2}[/\.]\d{1,2}(?:[/\.]\d{2,4})?|\d{1,2}\s*de\s*[a-zç]+(?:\s*de\s*\d{4})?)", limpo, re.I)
     periodo_txt = m_per.group(0).strip().capitalize() if m_per else "Ver requisitos"
     return (
         m_sal.group(1).strip() if m_sal else "Consultar no edital",
         periodo_txt,
-        m_prz.group(1).strip() if m_prz else "Inscrições Abertas"
+        f"Até {m_prz.group(1).strip()}" if m_prz else "Fluxo contínuo"
     )
 
 
+def extrair_trechos_criticos(texto, limite=4000):
+    """Mantém o topo da página e pesca trechos sobre prazos, datas, cronograma e requisitos no restante do documento"""
+    texto = re.sub(r"\s+", " ", texto or "").strip()
+    if len(texto) <= limite:
+        return texto
+    partes = [texto[:1200]]
+    usado = 1200
+    ultimo_fim = 1200
+    padrao = re.compile(
+        r"(prazo|inscri[cç][õo]|cronograma|encerrad|submiss[ãa]o|per[ií]odo|semestre|requisit|bolsa|pr[êe]mio|at[eé]\s+(?:o\s+dia\s+)?\d{1,2})",
+        re.I
+    )
+    for m in padrao.finditer(texto, pos=1200):
+        ini = max(ultimo_fim, m.start() - 120)
+        fim = min(len(texto), m.end() + 320)
+        if fim <= ini:
+            continue
+        trecho = texto[ini:fim]
+        if usado + len(trecho) > limite:
+            break
+        partes.append(" [...] " + trecho)
+        usado += len(trecho)
+        ultimo_fim = fim
+    return "".join(partes)
+
+
 def ler_conteudo_pagina(url, titulo="", empresa=""):
-    """Lê páginas HTML normalmente e trata links .pdf sem gerar lixo binário"""
-    if ".pdf" in url.lower().split("?")[0]:
-        nome_arq = urllib.parse.unquote(url.split("/")[-1])
-        return f"[DOCUMENTO PDF OFICIAL] Fonte: {empresa} | Título: {titulo} | Arquivo: {nome_arq}", url
+    """Lê páginas HTML e extrai o texto real de editais em PDF (até 6 páginas)"""
     try:
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=10, allow_redirects=True)
+        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15, allow_redirects=True)
         if resp.status_code != 200:
             return "", url
         ctype = resp.headers.get("Content-Type", "").lower()
-        if "pdf" in ctype or ".pdf" in resp.url.lower().split("?")[0]:
-            nome_arq = urllib.parse.unquote(resp.url.split("/")[-1])
-            return f"[DOCUMENTO PDF OFICIAL] Fonte: {empresa} | Título: {titulo} | Arquivo: {nome_arq}", resp.url
+        eh_pdf = ("pdf" in ctype) or (".pdf" in resp.url.lower().split("?")[0])
+        if eh_pdf:
+            try:
+                from pypdf import PdfReader
+                leitor = PdfReader(io.BytesIO(resp.content))
+                paginas = [p.extract_text() or "" for p in leitor.pages[:6]]
+                texto_pdf = extrair_trechos_criticos(" ".join(paginas), limite=4000)
+                if len(texto_pdf) >= 80:
+                    return f"[TEXTO EXTRAÍDO DO PDF] {texto_pdf}", resp.url
+            except Exception as e:
+                print(f"Aviso leitura PDF ({url[:50]}): {e}")
+            return "", resp.url
         soup = BeautifulSoup(resp.text, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "aside"]):
             tag.decompose()
-        return soup.get_text(" ", strip=True)[:2400], resp.url
+        return extrair_trechos_criticos(soup.get_text(" ", strip=True), limite=4000), resp.url
     except Exception:
         return "", url
 
@@ -270,25 +305,41 @@ def buscar_vetrio_telegram():
 
 
 def montar_bloco_aprendizado(feedback):
+    """Separa o feedback em 3 níveis de ponderação para a IA não bloquear empresas/áreas por engano"""
     likes = feedback.get("liked", [])[-12:]
-    dislikes = feedback.get("disliked", [])[-15:]
+    dislikes = feedback.get("disliked", [])[-18:]
     if not likes and not dislikes:
         return ""
-    linhas = ["\nPREFERÊNCIAS REAIS APRENDIDAS DO USUÁRIO (SIGA RIGOROSAMENTE):"]
+
+    bloq = [i for i in dislikes if i.get("acao") == "bloquear"]
+    futuro = [i for i in dislikes if i.get("acao") == "futuro"]
+    ponderar = [i for i in dislikes if i.get("acao", "ponderar") not in ("bloquear", "futuro")]
+
+    linhas = ["\nPREFERÊNCIAS E PONDERAÇÕES DO USUÁRIO:"]
     if likes:
-        linhas.append("✔ ITENS QUE O USUÁRIO MARCOU COMO INTERESSANTES (priorize perfis parecidos):")
+        linhas.append("⭐ ITENS MARCADOS COMO INTERESSANTES (priorize perfis semelhantes e considere como GRANDE CHANCE):")
         for i in likes:
             linhas.append(f"  + {i.get('titulo', '')} ({i.get('empresa', '')} | {i.get('categoria', '')})")
-    if dislikes:
-        linhas.append("✖ ITENS QUE O USUÁRIO REJEITOU (reprove perfis/padrões semelhantes):")
-        for i in dislikes:
-            motivo = f" — Motivo do usuário: {i.get('motivo')}" if i.get("motivo") else ""
-            linhas.append(f"  - {i.get('titulo', '')} ({i.get('empresa', '')}){motivo}")
+    if bloq:
+        linhas.append("🚫 BLOQUEIO FORTE (evite enviar novamente este padrão/área):")
+        for i in bloq:
+            mot = f" — Motivo: {i.get('motivo')}" if i.get("motivo") else ""
+            linhas.append(f"  - {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
+    if futuro:
+        linhas.append("⏳ PAUSAR POR ENQUANTO — PERÍODO DISTANTE (NÃO mostre vagas com esse período avançado agora, mas NÃO bloqueie a empresa nem a área se surgir vaga compatível com o 4º período):")
+        for i in futuro:
+            mot = f" — Nota: {i.get('motivo')}" if i.get("motivo") else ""
+            linhas.append(f"  ~ {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
+    if ponderar:
+        linhas.append("⚖️ PONDERAÇÃO CONTEXTUAL (NÃO bloqueie cegamente a empresa nem a função; avalie o contexto — ex.: função comercial/vendas numa empresa genérica não interessa, mas numa empresa de energia renovável pode valer a pena):")
+        for i in ponderar:
+            mot = f" — Ponderação: {i.get('motivo')}" if i.get("motivo") else ""
+            linhas.append(f"  ? {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
+
     return "\n".join(linhas) + "\n"
 
 
 def balancear_candidatos(candidatos):
-    """Evita que estágios consumam toda a cota e cortem Bolsas, Prêmios e Desafios"""
     limites = {"estagios": 22, "bolsas": 14, "desafios": 16}
     cont = {"estagios": 0, "bolsas": 0, "desafios": 0}
     saida = []
@@ -316,7 +367,7 @@ def auditar_lote_com_ia(candidatos, feedback):
     preparados = []
     for c in balancear_candidatos(candidatos):
         if c["link"] in links_rejeitados:
-            print(f"[BLOQUEADO PELO FEEDBACK] {c['titulo'][:50]}")
+            print(f"[OCULTADO PELO FEEDBACK] {c['titulo'][:50]}")
             continue
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
@@ -326,16 +377,19 @@ def auditar_lote_com_ia(candidatos, feedback):
             continue
         if c.get("legenda_extra"):
             texto_real = f"Postagem VETRio: {c['legenda_extra']} | Página da vaga: {texto_real}"
-        sal_rx, per_rx, prz_rx = extrair_metadados(f"{c['titulo']} {texto_real[:1800]}")
+        if not texto_real.strip():
+            print(f"[SEM CONTEÚDO LEGÍVEL] {c['titulo'][:50]}")
+            continue
+        sal_rx, per_rx, prz_rx = extrair_metadados(f"{c['titulo']} {texto_real[:2500]}")
         c["link"] = url_final
-        c["texto_bruto"] = texto_real[:1800] if texto_real else f"Título: {c['titulo']} | Fonte: {c['empresa']} | Local: {c['local']}"
+        c["texto_bruto"] = texto_real[:3200]
         c["fallback"] = (sal_rx, per_rx, prz_rx)
         preparados.append(c)
 
     url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
 
-    for inicio in range(0, len(preparados), 7):
-        lote = preparados[inicio:inicio + 7]
+    for inicio in range(0, len(preparados), 5):
+        lote = preparados[inicio:inicio + 5]
         bloco = ""
         for idx, item in enumerate(lote):
             bloco += (
@@ -346,36 +400,47 @@ def auditar_lote_com_ia(candidatos, feedback):
             )
 
         prompt = (
-            f"Hoje é {HOJE_STR}. Você é um auditor ULTRA-RIGOROSO de oportunidades para Vinicius Rocha da Silva.\n"
-            f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (Nova Iguaçu). "
-            f"Foco: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto; Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Iniciação Científica/Tecnológica (graduação), Mobilidade Internacional e PRÊMIOS CIENTÍFICOS / DE INOVAÇÃO (Prêmio CREA-RJ, Prêmio Jovem Cientista, Prêmio Finep, JIPP, CREEM, desafios de engenharia e energia limpa).\n"
+            f"Hoje é {HOJE_STR}. Você é o curador pessoal e auditor ULTRA-RIGOROSO de oportunidades de Vinicius Rocha da Silva.\n"
+            f"PERFIL: Estudante indo para o 4º período de Engenharia Mecânica no CEFET/RJ (UnED Nova Iguaçu). "
+            f"Foco máximo: estágios em RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto voltados a Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção; "
+            f"além de Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq), Mobilidade Internacional (Portugal/Europa) e Prêmios Científicos/Inovação de alto impacto no Lattes (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, desafios de energia limpa).\n"
             f"{bloco_aprendizado}\n"
-            f"REGRA DE OURO: SÓ marque aprovado=true se o estudante puder EFETIVAMENTE SE INSCREVER, SUBMETER TRABALHO OU SE CANDIDATAR hoje ({HOJE_STR}) ou em janela prestes a abrir.\n"
-            f"ATENÇÃO A EDITAIS/PDFs/PRÊMIOS:\n"
-            f"- Se um edital/prêmio (CREA-RJ, Jovem Cientista, FAPERJ, CEFET, órgãos públicos) incluir GRADUAÇÃO junto com nível médio ou pós-graduação, APROVE se estiver aberto (2026/2027).\n"
-            f"- Se for um [DOCUMENTO PDF OFICIAL] de órgão/fomento de 2026/2027 compatível com graduação em engenharia/tecnologia, APROVE.\n"
-            f"- Se uma vaga disser 'até o 8º período' ou 'do 3º ao 8º período', o 4º período ESTÁ INCLUÍDO (APROVE).\n"
-            f"MARQUE aprovado=false IMEDIATAMENTE se:\n"
-            f"1. For notícia jornalística sobre vencedores/premiados, cerimônia de premiação, balanço de evento passado ou resultado de edital.\n"
-            f"2. O prazo de inscrição/submissão já encerrou antes de {HOJE_STR} ou for edição antiga (2018-2025).\n"
-            f"3. For EXCLUSIVO para pós-graduação (mestrado/doutorado), professores, startups já constituídas ou área fora de Engenharia/Energia/Tecnologia.\n"
-            f"4. Estágio que exige ESTAR NO MÍNIMO no 6º, 7º ou 8º período (ex: 'a partir do 6º período').\n"
-            f"5. Estágio presencial fora de RJ/Duque de Caxias/Nova Iguaçu/Belford Roxo (exceto Remoto); ou evento presencial fora de RJ/SP sem participação online.\n\n"
+            f"REGRAS RÍGIDAS DE AUDITORIA:\n"
+            f"1. DATAS REAIS: Compare TODA data de inscrição encontrada com HOJE ({HOJE_STR}). Se o encerramento for ANTERIOR a {HOJE_STR} (ex.: agosto, outubro ou novembro de 2026), marque aprovado=false IMEDIATAMENTE.\n"
+            f"2. NUNCA presuma que algo está aberto só porque cita '2026'. Se for edital/prêmio/bolsa sem confirmação de prazo >= {HOJE_STR}, fluxo contínuo ou abertura futura em 2027, marque aprovado=false.\n"
+            f"3. REPROVE páginas genéricas de índice/menu ('Chamadas Abertas', 'Inscrições em Eventos'), notícias de vencedores/resultados, pós-graduação exclusiva, áreas sem relação (Civil pura, Saúde, Direito) ou estágios que exijam a partir do 6º/7º/8º período.\n"
+            f"4. PONDERAÇÃO: Ao aplicar feedbacks do usuário, pondere o contexto conforme indicado acima (não elimine empresas de energia renovável só porque uma vaga anterior tinha área/período ruim).\n"
+            f"5. GRANDE CHANCE (destaque=true): Marque destaque=true APENAS para oportunidades EXCEPCIONAIS — exatamente na área de Engenharia Mecânica/Energias Renováveis/Termofluidos no RJ/Baixada/Remoto aceitando 4º período, OU editais/bolsas/prêmios que dão um salto enorme no Currículo Lattes.\n"
+            f"6. PRAZO EXATO: No campo 'prazo', escreva a data exata ('Até DD/MM/AAAA') se constar no texto; se for vaga contínua sem data limite, escreva 'Fluxo contínuo'. NUNCA escreva apenas 'Inscrições Abertas' ou 'Edição 2026'.\n"
+            f"7. RESUMO CURTO: No campo 'resumo', escreva uma prévia direta de 1 a 2 frases (máx. 165 caracteres) dizendo o que o estudante fará na vaga ou do que trata o edital/prêmio.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
-            f'[{{"idx": 0, "aprovado": true, "prazo": "data limite ou Inscrições Abertas", "requisito": "ex: Graduação / 4º período", "bolsa_premio": "valor/prêmio ou Consultar", "local": "cidade/Online", "motivo": "motivo curto"}}]\n'
+            f'[{{"idx": 0, "aprovado": true, "destaque": true, "selo_destaque": "OURO NO LATTES ou ALTA ADERÊNCIA • ENERGIA", "resumo": "Prévia curta e concreta do escopo", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "ex: 3º ao 6º período / Graduação", "bolsa_premio": "valor exato ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto do log"}}]\n'
             f"{bloco}"
         )
 
-        try:
-            resp = requests.post(
-                url_gemini,
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0}
-                },
-                timeout=30
-            )
-            if resp.status_code == 200:
+        resp = None
+        for tentativa in range(2):
+            try:
+                resp = requests.post(
+                    url_gemini,
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0}
+                    },
+                    timeout=35
+                )
+                if resp.status_code in (429, 503) and tentativa == 0:
+                    print(f"Gemini HTTP {resp.status_code} temporário — aguardando 8s...")
+                    time.sleep(8)
+                    continue
+                break
+            except Exception as e:
+                print(f"Erro no lote IA: {e}")
+                resp = None
+                break
+
+        if resp is not None and resp.status_code == 200:
+            try:
                 raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
                 vereditos = {v["idx"]: v for v in json.loads(raw) if isinstance(v, dict) and "idx" in v}
                 for idx, item in enumerate(lote):
@@ -383,7 +448,9 @@ def auditar_lote_com_ia(candidatos, feedback):
                     if not v or not v.get("aprovado", False):
                         print(f"[REPROVADO] {item['titulo'][:55]} -> {v.get('motivo') if v else 'Sem veredito'}")
                         continue
-                    print(f"[APROVADO]  {item['titulo'][:55]} -> {v.get('motivo')}")
+                    eh_destaque = bool(v.get("destaque", False))
+                    tag_log = "★ GRANDE CHANCE" if eh_destaque else "APROVADO"
+                    print(f"[{tag_log}] {item['titulo'][:55]} -> {v.get('motivo')}")
                     sal_rx, per_rx, prz_rx = item["fallback"]
                     aprovados.append({
                         "aba": item["aba"],
@@ -394,23 +461,26 @@ def auditar_lote_com_ia(candidatos, feedback):
                         "periodo": v.get("requisito") or per_rx,
                         "salario": v.get("bolsa_premio") or sal_rx,
                         "prazo": v.get("prazo") or prz_rx,
+                        "resumo": (v.get("resumo") or "").strip()[:190],
+                        "destaque": eh_destaque,
+                        "selo_destaque": (v.get("selo_destaque") or "GRANDE CHANCE").strip()[:34],
                         "link": item["link"],
                         "data": HOJE_STR
                     })
-            else:
-                print(f"Erro Gemini HTTP {resp.status_code}: {resp.text[:160]}")
-        except Exception as e:
-            print(f"Erro no lote IA: {e}")
+            except Exception as e:
+                print(f"Erro ao interpretar JSON do Gemini: {e}")
+        elif resp is not None:
+            print(f"Erro Gemini HTTP {resp.status_code}: {resp.text[:160]}")
 
         time.sleep(3)
 
+    aprovados.sort(key=lambda x: not x.get("destaque", False))
     return aprovados
 
 
 def coletar_candidatos():
     candidatos = []
 
-    # 1. Empresas de Energia Renovável & Indústria na Gupy (jobName=estag captura Estágio e Estagiário)
     for emp in EMPRESAS_GUPY:
         try:
             resp = requests.get(f"https://portal.api.gupy.io/api/job?jobName=estag&subdomain={emp}&limit=25", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
@@ -428,10 +498,8 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 2. Canal Privado VETRio no Telegram (via Telethon)
     candidatos += buscar_vetrio_telegram()
 
-    # 3. Nube (Eng. Mecânica RJ & Baixada)
     try:
         resp = requests.get("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
         if resp.status_code == 200:
@@ -446,7 +514,6 @@ def coletar_candidatos():
     except Exception:
         pass
 
-    # 4. Órgãos Federais, Estaduais, Municipais e Institutos
     for f in FONTES_ORGAOS_PUBLICOS:
         try:
             resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
@@ -464,7 +531,6 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 5. Bolsas Graduação & Mobilidade (aceita IC, ITI, PIBIC, PIBIT, Extensão, Monitoria, Intercâmbio)
     for f in FONTES_BOLSAS:
         try:
             resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
@@ -485,7 +551,6 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 6. Portais Oficiais de Prêmios Científicos, Inovação & Congressos
     for f in FONTES_PREMIOS:
         try:
             if f.get("hub_direto"):
@@ -508,7 +573,6 @@ def coletar_candidatos():
         except Exception:
             pass
 
-    # 7. Radar RSS (Energia fora da Gupy + Bolsas + Prêmios + Desafios)
     consultas_rss = [
         ('("Rio Energy" OR "ENGIE" OR "TAG" OR "EDP Renewables" OR "EDF Power Solutions" OR "Lightsource bp" OR "Statkraft" OR "Vestas" OR "Siemens Energy" OR "GE Vernova") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Renováveis", "Rio de Janeiro / Remoto", True),
         ('("Elecnor" OR "MDC Energia" OR "AXIA Energia" OR "Casa dos Ventos" OR "Green Solar" OR "BYD Energy" OR "Huawei Digital Power" OR "Canadian Solar") "estágio" ("engenharia" OR "mecânica" OR "solar") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Integradores", "Rio de Janeiro / Baixada", True),
@@ -543,14 +607,17 @@ def enviar_telegram(novas):
         return
     for v in novas[:8]:
         t = v["titulo"].replace("*", "").replace("_", "").replace("[", "(").replace("]", ")")
-        msg = f"🚨 *Aprovado pela IA ({v['categoria']})*\n\n📌 *{t}*\n🏢 {v['empresa']}\n📍 {v['local']}\n🎓 Requisito: {v['periodo']}\n⏳ Prazo: {v['prazo']}\n💰 Valor/Prêmio: {v['salario']}\n\n🔗 [Acessar Oficial]({v['link']})"
+        res = (v.get("resumo") or "").replace("*", "").replace("_", "")
+        cab = f"✨ *GRANDE CHANCE — {v.get('selo_destaque', 'DESTAQUE')}* ✨" if v.get("destaque") else f"🚨 *Aprovado pela IA ({v['categoria']})*"
+        bloco_res = f"\n📝 _{res}_\n" if res else "\n"
+        msg = f"{cab}\n\n📌 *{t}*{bloco_res}\n🏢 {v['empresa']}\n📍 {v['local']}\n🎓 Requisito: {v['periodo']}\n⏳ Prazo: {v['prazo']}\n💰 Valor/Prêmio: {v['salario']}\n\n🔗 [Acessar Oficial]({v['link']})"
         try:
             requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat_id, "text": msg, "parse_mode": "Markdown"}, timeout=10)
         except Exception as e:
             print(f"Erro Telegram: {e}")
 
 
-HTML_TEMPLATE = """<!DOCTYPE html>
+HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -563,8 +630,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <style>
 :root{
   --bg:#0d0d0d;--surface:#161616;--cream:#f5f2eb;--ink:#0d0d0d;--white:#f5f2eb;
-  --muted:#a1a1aa;--line:#2d2d2d;--yellow:#ffe14d;--mint:#6ee7b7;--cyan:#67e8f9;
-  --coral:#ff7b7b;--indigo:#818cf8;--orange:#fdba74;--pink:#e879f9;
+  --muted:#a1a1aa;--line:#2d2d2d;--yellow:#ffe14d;--gold:#fbbf24;--mint:#6ee7b7;
+  --cyan:#67e8f9;--coral:#ff7b7b;--indigo:#818cf8;--orange:#fdba74;--pink:#e879f9;
 }
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;padding-bottom:96px}
@@ -596,33 +663,48 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .stat-cell:last-child{border-right:none}
 .stat-lbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px;color:var(--white)}
+.stat-gold{color:var(--yellow)}
 .sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px}
 .dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .dock a{background:var(--surface);color:var(--white);border:2px solid var(--line);padding:7px 12px;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:600;transition:.15s}
 .dock a:hover{border-color:var(--yellow);color:var(--yellow)}
 .fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 13px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;cursor:pointer;text-transform:uppercase}
 .fpill.active{background:var(--yellow);color:var(--ink);border-color:var(--white);box-shadow:2px 2px 0 var(--white)}
+.fpill-gold{border-color:var(--yellow);color:var(--yellow)}
+.fpill-gold.active{background:linear-gradient(120deg,#ffe14d,#fff5b8,#ffe14d);color:var(--ink);box-shadow:0 0 14px rgba(255,225,77,.45)}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
-.card{background:var(--surface);border:2px solid var(--white);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.card{position:relative;overflow:hidden;background:var(--surface);border:2px solid var(--white);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
 .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--yellow)}
 .card.is-liked{border-color:var(--mint);box-shadow:5px 5px 0 var(--mint)}
-.c-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+
+@keyframes shimmer{0%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2)}}
+.card.is-destaque{border:2.5px solid var(--yellow);background:linear-gradient(165deg,#211d0f 0%,#161616 42%,#161616 100%);box-shadow:5px 5px 0 var(--yellow),0 0 22px rgba(255,225,77,.18)}
+.card.is-destaque::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,77,.12),transparent);pointer-events:none;animation:shimmer 4.5s infinite}
+.star-banner{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.69rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--white);margin-bottom:12px;text-transform:uppercase;width:fit-content}
+.star-banner .sp{display:inline-block;animation:twinkle 1.8s ease-in-out infinite}
+
+.c-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .c-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .c-num{font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;color:var(--muted)}
 .tag{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
 .t-eng{background:var(--mint)}.t-pub{background:var(--yellow)}.t-ag{background:var(--indigo)}.t-bol{background:var(--cyan)}.t-mob{background:var(--orange)}.t-des{background:var(--coral)}.t-prm{background:var(--pink)}.t-cur{background:var(--cyan)}
 .c-date{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted)}
-.card h3{margin:0 0 6px;font-size:1.05rem;font-weight:800;line-height:1.3;color:var(--white)}
-.c-emp{margin:0 0 12px;font-size:.83rem;color:var(--muted);font-weight:600}
+.card h3{margin:0 0 5px;font-size:1.05rem;font-weight:800;line-height:1.3;color:var(--white)}
+.c-emp{margin:0 0 10px;font-size:.82rem;color:var(--muted);font-weight:600}
+.c-resumo{margin:0 0 12px;font-size:.83rem;line-height:1.45;color:#e4e4e7;background:rgba(255,255,255,.04);border-left:3px solid var(--cyan);padding:8px 10px;border-radius:0 8px 8px 0}
+.card.is-destaque .c-resumo{border-left-color:var(--yellow);background:rgba(255,225,77,.07)}
 .specs{background:#0d0d0d;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:.8rem}
 .specs div{display:flex;justify-content:space-between;gap:10px}
 .specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase}
 .specs b{text-align:right;font-weight:600;color:var(--white)}
-.specs .prz{color:var(--yellow)}
+.specs .prz{color:var(--yellow);font-weight:700}
 .desc{margin:4px 0 0;color:#d4d4d8;line-height:1.45;font-size:.82rem}
 .c-foot{display:flex;flex-direction:column;gap:8px}
 .btn-open{display:flex;justify-content:space-between;align-items:center;background:var(--white);color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;font-family:'Space Mono',monospace;font-weight:700;font-size:.78rem;border:2px solid var(--white);transition:.15s}
 .btn-open:hover{background:var(--yellow);border-color:var(--yellow)}
+.card.is-destaque .btn-open{background:var(--yellow);border-color:var(--yellow)}
 .fb-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fb-btn{background:#0d0d0d;color:var(--white);border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.76rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:.15s}
 .fb-like:hover,.fb-like.active{background:var(--mint);color:var(--ink);border-color:var(--mint)}
@@ -638,28 +720,34 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .cb-item b{display:block;font-size:.86rem;text-transform:uppercase;margin-bottom:3px}
 .cb-item p{margin:0;font-size:.82rem;color:#3f3f46;line-height:1.4}
 
-/* BOTTOM NAVIGATION BAR — Somente a aba ativa acende em amarelo */
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:#111;border-top:2px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bnav-btn{background:transparent;border:2px solid transparent;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.68rem;font-weight:700;cursor:pointer;padding:6px 12px;border-radius:10px;min-width:62px;transition:all .15s}
 .bnav-btn span.ico{font-size:1.15rem}
 .bnav-btn:hover{color:var(--white)}
 .bnav-btn.active{background:var(--yellow);color:var(--ink)!important;border:2px solid var(--white);box-shadow:3px 3px 0 var(--white);transform:translateY(-3px)}
 
-.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.82);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 @media(min-width:640px){.modal-bg{align-items:center}}
-.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:460px;padding:22px}
-.m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.15rem;text-transform:uppercase}
+.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:480px;padding:22px}
+.m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.12rem;text-transform:uppercase}
 .m-close{background:transparent;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;font-weight:700}
-.m-desc{font-size:.83rem;color:#d4d4d8;margin:0 0 14px;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-.chip{background:#1f1f1f;color:var(--white);border:1.5px solid var(--line);padding:7px 11px;border-radius:8px;font-size:.76rem;font-weight:600;cursor:pointer}
-.chip.sel{background:var(--coral);color:var(--ink);border-color:var(--white)}
-.m-input{width:100%;background:#0a0a0a;color:var(--white);border:2px solid var(--line);border-radius:10px;padding:11px 12px;font-family:'Inter',sans-serif;font-size:.86rem;margin-bottom:14px}
+.m-desc{font-size:.82rem;color:#d4d4d8;margin:0 0 12px;line-height:1.45}
+.m-sublbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;margin:10px 0 7px}
+.mode-grid{display:grid;grid-template-columns:1fr;gap:7px;margin-bottom:12px}
+.mode-btn{background:#1a1a1a;color:var(--white);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mode-btn b{font-size:.8rem}
+.mode-btn small{font-size:.72rem;color:var(--muted)}
+.mode-btn.sel{background:var(--yellow);color:var(--ink);border-color:var(--white)}
+.mode-btn.sel small{color:#27272a}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{background:#1f1f1f;color:var(--white);border:1.5px solid var(--line);padding:6px 10px;border-radius:8px;font-size:.74rem;font-weight:600;cursor:pointer}
+.chip.sel{background:var(--cyan);color:var(--ink);border-color:var(--white)}
+.m-input{width:100%;background:#0a0a0a;color:var(--white);border:2px solid var(--line);border-radius:10px;padding:11px 12px;font-family:'Inter',sans-serif;font-size:.85rem;margin-bottom:14px}
 .m-input:focus{outline:none;border-color:var(--yellow)}
 .m-submit{width:100%;background:var(--white);color:var(--ink);border:none;border-radius:99px;padding:12px;font-weight:800;font-size:.9rem;cursor:pointer}
 .m-submit:hover{background:var(--yellow)}
-.toast{position:fixed;top:72px;right:18px;z-index:120;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--white);padding:10px 15px;border-radius:10px;font-weight:800;font-size:.82rem;max-width:300px}
+.toast{position:fixed;top:72px;right:18px;z-index:120;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--white);padding:10px 15px;border-radius:10px;font-weight:800;font-size:.82rem;max-width:310px}
 .hidden{display:none!important}
 .vazio{grid-column:1/-1;background:var(--surface);border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
 </style>
@@ -682,15 +770,15 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <section>
     <div class="eyebrow"><b></b> CEFET/RJ (UFCIRJ) • 4º PERÍODO • ATUALIZADO __ATUALIZACAO__</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
-    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>prêmios científicos &amp; de inovação (CREA-RJ, Jovem Cientista, Finep)</b>, desafios e certificações Lattes.</p>
+    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>prêmios científicos &amp; de inovação (CREA-RJ, Jovem Cientista, Finep)</b> e certificações Lattes.</p>
     <div class="hero-btns">
       <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / Conectar GitHub</button>
       <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 Canal VETRio</a>
     </div>
     <div class="stats-grid">
       <div class="stat-cell"><div class="stat-lbl">Aprovadas</div><div class="stat-num" id="st-total">__TOTAL__</div></div>
-      <div class="stat-cell"><div class="stat-lbl">Curtidas IA</div><div class="stat-num" id="st-likes">__LIKED_COUNT__</div></div>
-      <div class="stat-cell"><div class="stat-lbl">Rejeitadas</div><div class="stat-num" id="st-dislikes">__DISLIKED_COUNT__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">✨ Grandes Chances</div><div class="stat-num stat-gold" id="st-destaques">__DESTAQUES__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">Feedbacks IA</div><div class="stat-num" id="st-fb">__FB_COUNT__</div></div>
     </div>
   </section>
 
@@ -708,10 +796,14 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
       <a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ</a>
     </div>
 
+    <div class="sec-tag">02 // FILTROS RÁPIDOS</div>
+    <div class="frow">
+      <button class="fpill fpill-gold" id="btn-so-dest" onclick="toggleSoDestaques(this)">✨ Só Grandes Chances</button>
+    </div>
+
     <div id="c-est">
-      <div class="sec-tag">02 // FILTRAR LOCALIDADE</div>
       <div class="frow" id="fcity">
-        <button class="fpill active" onclick="setCity('todas',this)">Todas</button>
+        <button class="fpill active" onclick="setCity('todas',this)">Todas Cidades</button>
         <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio</button>
         <button class="fpill" onclick="setCity('Duque de Caxias',this)">Caxias</button>
         <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
@@ -721,16 +813,14 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     </div>
 
     <div id="c-bol" class="hidden">
-      <div class="sec-tag">02 // TIPO DE BOLSA</div>
       <div class="frow" id="fbol">
-        <button class="fpill active" onclick="setBolsa('todas',this)">Todas</button>
+        <button class="fpill active" onclick="setBolsa('todas',this)">Todas Bolsas</button>
         <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Portugal</button>
         <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / CNPq</button>
       </div>
     </div>
 
     <div id="c-des" class="hidden">
-      <div class="sec-tag">02 // PRÊMIOS, CONGRESSOS &amp; DESAFIOS</div>
       <div class="frow" id="fdes">
         <button class="fpill active" onclick="setPremio('todas',this)">Todos</button>
         <button class="fpill" onclick="setPremio('Prêmios Científicos & Inovação',this)">Prêmios &amp; Congressos (CREA/CNPq)</button>
@@ -738,7 +828,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
       </div>
     </div>
 
-    <div class="sec-tag" id="titulo-lista">03 // OPORTUNIDADES AUDITADAS PELA IA</div>
+    <div class="sec-tag" id="titulo-lista">03 // TODAS AS OPORTUNIDADES AUDITADAS</div>
     <div class="grid" id="grid-op">__CARDS_OP__</div>
   </div>
 
@@ -754,12 +844,12 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   </div>
 
   <section class="cream-box">
-    <div class="cb-badge"><span>IA</span> ALGORITMO PERSONALIZADO</div>
-    <h2>SEU FEEDBACK TREINA O <span class="mark-c">ALGORITMO.</span></h2>
+    <div class="cb-badge"><span>IA</span> ALGORITMO COM PONDERAÇÃO</div>
+    <h2>SEU FEEDBACK AFINA O <span class="mark-c">ALGORITMO.</span></h2>
     <div class="cb-list">
-      <div class="cb-item"><div class="cb-ico">👍</div><div><b>MARCAR INTERESSANTE</b><p>Ensina o Gemini quais empresas, prêmios e áreas técnicas priorizar nas próximas rodadas.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">👎</div><div><b>BLOQUEAR &amp; EXPLICAR</b><p>Remove o card na hora e envia o motivo para a IA evitar padrões parecidos no futuro.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">🔒</div><div><b>TOKEN APENAS NO APARELHO</b><p>Sua chave GitHub fica salva somente no navegador (localStorage) — nunca exposta no site.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">✨</div><div><b>GRANDES CHANCES NO TOPO</b><p>Vagas de Mecânica/Renováveis e editais de alto peso no Lattes sobem automaticamente com brilho dourado.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">⚖️</div><div><b>PONDERAÇÃO INTELIGENTE</b><p>Você decide se o feedback é bloqueio definitivo, pausa para períodos futuros ou ponderação por contexto.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📄</div><div><b>LEITURA REAL DE PDFs</b><p>O robô abre o PDF do edital e o FAQ do site para checar a data limite exata antes de exibir no painel.</p></div></div>
     </div>
   </section>
 </main>
@@ -774,18 +864,36 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <div id="modal-nope" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
-    <div class="m-top"><h3>Treinar a IA — Rejeitar</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc" id="nope-titulo">Diga rapidamente por que não faz sentido para você. O Gemini usará isso nas próximas buscas:</p>
-    <div class="chips" id="nope-chips">
-      <button class="chip" onclick="selChip(this)">Prazo encerrado / antigo</button>
-      <button class="chip" onclick="selChip(this)">Área fora da Mecânica</button>
-      <button class="chip" onclick="selChip(this)">Muito longe / outra cidade</button>
-      <button class="chip" onclick="selChip(this)">Exige período avançado</button>
-      <button class="chip" onclick="selChip(this)">É só notícia, não vaga/edital</button>
-      <button class="chip" onclick="selChip(this)">Pós-graduação / Mestrado</button>
+    <div class="m-top"><h3>Feedback para a IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc" id="nope-titulo">Como a IA deve interpretar este feedback?</p>
+
+    <div class="m-sublbl">1. Peso da decisão</div>
+    <div class="mode-grid" id="mode-grid">
+      <button class="mode-btn sel" data-acao="ponderar" onclick="selMode(this)">
+        <b>⚖️ Ponderar pelo contexto</b>
+        <small>Não coube aqui, mas avalie caso a caso (ex.: outra empresa de energia pode valer).</small>
+      </button>
+      <button class="mode-btn" data-acao="futuro" onclick="selMode(this)">
+        <b>⏳ Guardar pro futuro (período distante)</b>
+        <small>Não mandar agora, mas manter a empresa/área no radar para semestres futuros.</small>
+      </button>
+      <button class="mode-btn" data-acao="bloquear" onclick="selMode(this)">
+        <b>🚫 Bloquear padrão</b>
+        <small>Área fora do perfil (ex.: Eng. Civil, notícia, encerrado) — não enviar parecidos.</small>
+      </button>
     </div>
-    <input type="text" id="nope-texto" class="m-input" placeholder="Explicação extra (opcional)...">
-    <button class="m-submit" onclick="confirmarRejeicao()">Confirmar e avisar a IA</button>
+
+    <div class="m-sublbl">2. Motivo rápido (opcional)</div>
+    <div class="chips" id="nope-chips">
+      <button class="chip" onclick="selChip(this)">Prazo encerrado</button>
+      <button class="chip" onclick="selChip(this)">Função fora (ex.: vendas/adm)</button>
+      <button class="chip" onclick="selChip(this)">Outra engenharia (ex.: Civil)</button>
+      <button class="chip" onclick="selChip(this)">Período avançado demais</button>
+      <button class="chip" onclick="selChip(this)">Longe / outra cidade</button>
+      <button class="chip" onclick="selChip(this)">Só notícia, não vaga/edital</button>
+    </div>
+    <input type="text" id="nope-texto" class="m-input" placeholder="Ex.: vendas aqui não, mas em energia solar vale...">
+    <button class="m-submit" onclick="confirmarRejeicao()">Enviar ponderação para a IA</button>
   </div>
 </div>
 
@@ -803,12 +911,12 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <script>
 const REPO = "__REPO__";
-let aba='todas', city='todas', bolsa='todas', premio='todas', cardAlvo=null;
+let aba='todas', city='todas', bolsa='todas', premio='todas', soDestaques=false, acaoSel='ponderar', cardAlvo=null;
 let localFB = JSON.parse(localStorage.getItem('radar_fb_v1') || '{"liked":[],"disliked":[]}');
 
 function toast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');
-  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),3200);
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),3400);
 }
 function toB64(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
 function fromB64(b64){const s=atob(b64.replace(/\s/g,''));const b=Uint8Array.from(s,c=>c.charCodeAt(0));return new TextDecoder().decode(b)}
@@ -817,7 +925,7 @@ function atualizarBadgeSync(){
   const tem = !!localStorage.getItem('radar_gh_pat');
   const pill = document.getElementById('sync-pill');
   pill.innerHTML = tem ? '<i></i> IA SYNC ON' : '<i></i> LOCAL';
-  document.getElementById('cfg-status').textContent = tem ? '🟢 Conectado ao GitHub: cada voto atualiza feedback.json automaticamente.' : '🟡 Sem token: seus votos funcionam neste navegador, mas ainda não vão para o robô do GitHub.';
+  document.getElementById('cfg-status').textContent = tem ? '🟢 Conectado ao GitHub: cada feedback atualiza feedback.json automaticamente.' : '🟡 Sem token: seus votos funcionam neste navegador, mas ainda não vão para o robô do GitHub.';
 }
 
 function aplicarEstadoLocal(){
@@ -831,15 +939,15 @@ function aplicarEstadoLocal(){
       const b=card.querySelector('.fb-like'); if(b){b.classList.add('active');b.textContent='👍 Salvo p/ IA';}
     }
   });
-  document.getElementById('st-likes').textContent = Math.max(Number(document.getElementById('st-likes').textContent), likes.size);
-  document.getElementById('st-dislikes').textContent = Math.max(Number(document.getElementById('st-dislikes').textContent), dislikes.size);
+  const totalLocal = likes.size + dislikes.size;
+  document.getElementById('st-fb').textContent = Math.max(Number(document.getElementById('st-fb').textContent), totalLocal);
   atualizarBadgeSync();
 }
 
 async function sincronizarGitHub(item, tipo){
   const pat = localStorage.getItem('radar_gh_pat');
-  if(!pat){ toast(tipo==='like' ? '👍 Salvo localmente (conecte em ⚙ p/ treinar o robô)' : '👎 Ocultado aqui (conecte em ⚙ p/ avisar o robô)'); return; }
-  toast('🧠 Enviando feedback para a IA...');
+  if(!pat){ toast(tipo==='like' ? '👍 Salvo aqui (conecte em ⚙ p/ treinar o robô)' : '⚖️ Salvo aqui (conecte em ⚙ p/ avisar o robô)'); return; }
+  toast('🧠 Salvando ponderação no GitHub...');
   const url = `https://api.github.com/repos/${REPO}/contents/feedback.json`;
   const headers = {'Authorization':'Bearer '+pat, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'};
   try{
@@ -854,10 +962,10 @@ async function sincronizarGitHub(item, tipo){
     dados.liked = dados.liked.filter(x=>x.link!==item.link);
     dados.disliked = dados.disliked.filter(x=>x.link!==item.link);
     if(tipo==='like') dados.liked.push(item); else dados.disliked.push(item);
-    const body = {message:`Feedback IA (${tipo}): ${item.titulo.slice(0,40)}`, content:toB64(JSON.stringify(dados,null,2))};
+    const body = {message:`Feedback IA (${tipo}/${item.acao||'like'}): ${item.titulo.slice(0,36)}`, content:toB64(JSON.stringify(dados,null,2))};
     if(sha) body.sha = sha;
     const rPut = await fetch(url, {method:'PUT', headers, body:JSON.stringify(body)});
-    if(rPut.ok){ toast(tipo==='like' ? '✅ IA treinada: gostei salvo no GitHub!' : '✅ IA treinada: bloqueado no GitHub!'); }
+    if(rPut.ok){ toast(tipo==='like' ? '✅ IA treinada: prioridade salva!' : '✅ IA atualizada com sua ponderação!'); }
     else{ toast('⚠️ Erro no Token GitHub (confira em ⚙)'); }
   }catch(e){ toast('⚠️ Falha de rede ao salvar no GitHub'); }
 }
@@ -879,16 +987,24 @@ function curtirCard(btn){
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   card.classList.add('is-liked');
   btn.classList.add('active'); btn.textContent='👍 Salvo p/ IA';
-  document.getElementById('st-likes').textContent = Number(document.getElementById('st-likes').textContent) + 1;
+  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   sincronizarGitHub(item, 'like');
 }
 
 function abrirRejeitar(btn){
   cardAlvo = btn.closest('.card');
-  document.getElementById('nope-titulo').textContent = 'Por que rejeitar "' + cardAlvo.dataset.titulo.slice(0,65) + '"?';
+  document.getElementById('nope-titulo').textContent = '"' + cardAlvo.dataset.titulo.slice(0,70) + '"';
+  acaoSel = 'ponderar';
+  document.querySelectorAll('#mode-grid .mode-btn').forEach(b=>b.classList.toggle('sel', b.dataset.acao==='ponderar'));
   document.querySelectorAll('#nope-chips .chip').forEach(c=>c.classList.remove('sel'));
   document.getElementById('nope-texto').value='';
   document.getElementById('modal-nope').classList.remove('hidden');
+}
+
+function selMode(el){
+  acaoSel = el.dataset.acao;
+  document.querySelectorAll('#mode-grid .mode-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
 }
 
 function selChip(el){ el.classList.toggle('sel'); }
@@ -899,13 +1015,14 @@ function confirmarRejeicao(){
   const extra = document.getElementById('nope-texto').value.trim();
   if(extra) chips.push(extra);
   const item = extrairCard(cardAlvo);
-  item.motivo = chips.join('; ') || 'Não interessante para o perfil';
+  item.acao = acaoSel;
+  item.motivo = chips.join('; ') || (acaoSel==='futuro' ? 'Período distante — considerar no futuro' : acaoSel==='bloquear' ? 'Fora do perfil' : 'Não coube neste contexto específico');
   localFB.disliked = localFB.disliked.filter(x=>x.link!==item.link);
   localFB.liked = localFB.liked.filter(x=>x.link!==item.link);
   localFB.disliked.push(item);
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   cardAlvo.dataset.hidden='1'; cardAlvo.style.display='none';
-  document.getElementById('st-dislikes').textContent = Number(document.getElementById('st-dislikes').textContent) + 1;
+  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   fecharModais();
   sincronizarGitHub(item, 'dislike');
 }
@@ -921,7 +1038,7 @@ function salvarToken(){
   if(v) localStorage.setItem('radar_gh_pat', v); else localStorage.removeItem('radar_gh_pat');
   atualizarBadgeSync();
   fecharModais();
-  toast(v ? '🟢 GitHub conectado! Seus votos já treinam a IA.' : 'Token removido deste aparelho.');
+  toast(v ? '🟢 GitHub conectado! Seus feedbacks já treinam a IA.' : 'Token removido deste aparelho.');
 }
 
 function fecharModais(){
@@ -947,17 +1064,19 @@ function setAba(a){
   if(TITULOS_ABA[a]) document.getElementById('titulo-lista').textContent = TITULOS_ABA[a];
   filtrar();
 }
+function toggleSoDestaques(b){soDestaques=!soDestaques;b.classList.toggle('active',soDestaques);filtrar()}
 function setCity(c,b){city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setBolsa(bl,b){bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setPremio(pr,b){premio=pr;document.querySelectorAll('#fdes .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function filtrar(){
   document.querySelectorAll('.item-din').forEach(x=>{
     if(x.dataset.hidden==='1'){x.style.display='none';return;}
+    const okDest=(!soDestaques || x.dataset.destaque==='1');
     const okAba=(aba==='todas'||x.dataset.aba===aba);
     const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));
     const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);
     const okDes=(aba!=='desafios'||premio==='todas'||x.dataset.cat===premio);
-    x.style.display=(okAba&&okCity&&okBol&&okDes)?'flex':'none';
+    x.style.display=(okDest&&okAba&&okCity&&okBol&&okDes)?'flex':'none';
   });
 }
 function setArea(ar,b){
@@ -984,6 +1103,7 @@ def gerar_html(itens, feedback):
     }
 
     cards_op = []
+    qtd_destaques = 0
     for idx, v in enumerate(itens, 1):
         num = f"{idx:02d}"
         t_esc = html.escape(v["titulo"], quote=True)
@@ -994,19 +1114,28 @@ def gerar_html(itens, feedback):
         p_esc = html.escape(v["periodo"], quote=True)
         s_esc = html.escape(v["salario"], quote=True)
         z_esc = html.escape(v["prazo"], quote=True)
+        r_esc = html.escape(v.get("resumo") or "", quote=True)
+        eh_dest = bool(v.get("destaque", False))
+        if eh_dest:
+            qtd_destaques += 1
+        selo_dest = html.escape(v.get("selo_destaque") or "GRANDE CHANCE", quote=True)
         tag_cls = cores.get(v["categoria"], "t-eng")
 
+        cls_dest = " is-destaque" if eh_dest else ""
+        banner_dest = f'<div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • {selo_dest}</span><span class="sp">✨</span></div>' if eh_dest else ""
+        bloco_res = f'<p class="c-resumo">{r_esc}</p>' if r_esc else ""
+
         cards_op.append(
-            f'<article class="card item-din" data-aba="{v["aba"]}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
-            f'<div><div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{v["data"]}</span></div>'
-            f'<h3>{t_esc}</h3><p class="c-emp">{e_esc}</p>'
+            f'<article class="card item-din{cls_dest}" data-destaque="{"1" if eh_dest else "0"}" data-aba="{v["aba"]}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
+            f'<div>{banner_dest}<div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{v["data"]}</span></div>'
+            f'<h3>{t_esc}</h3><p class="c-emp">{e_esc}</p>{bloco_res}'
             f'<div class="specs"><div><span>Local</span><b>{l_esc}</b></div><div><span>Prazo</span><b class="prz">{z_esc}</b></div><div><span>Requisito</span><b>{p_esc}</b></div><div><span>Valor/Prêmio</span><b>{s_esc}</b></div></div></div>'
             f'<div class="c-foot"><a href="{u_esc}" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a>'
-            f'<div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Não quero</button></div></div>'
+            f'<div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div>'
             f'</article>'
         )
 
-    html_op = "\n".join(cards_op) if cards_op else '<div class="vazio">Nenhuma oportunidade nova aprovada pela auditoria IA nesta rodada.</div>'
+    html_op = "\n".join(cards_op) if cards_op else '<div class="vazio">Nenhuma oportunidade aberta aprovada pela auditoria IA nesta rodada.</div>'
 
     cards_cur = []
     for idx, c in enumerate(CERTIFICACOES_LATTES, 1):
@@ -1019,13 +1148,14 @@ def gerar_html(itens, feedback):
             f'</article>'
         )
 
+    fb_total = len(feedback.get("liked", [])) + len(feedback.get("disliked", []))
     pagina = (
         HTML_TEMPLATE
         .replace("__REPO__", REPO_GITHUB)
         .replace("__ATUALIZACAO__", atualizacao)
         .replace("__TOTAL__", str(len(itens)))
-        .replace("__LIKED_COUNT__", str(len(feedback.get("liked", []))))
-        .replace("__DISLIKED_COUNT__", str(len(feedback.get("disliked", []))))
+        .replace("__DESTAQUES__", str(qtd_destaques))
+        .replace("__FB_COUNT__", str(fb_total))
         .replace("__CERT_COUNT__", str(len(CERTIFICACOES_LATTES)))
         .replace("__CARDS_OP__", html_op)
         .replace("__CARDS_CUR__", "\n".join(cards_cur))
@@ -1047,7 +1177,7 @@ def main():
 
     links_antigos = {v["link"] for v in antigas}
     candidatos = coletar_candidatos()
-    print(f"Candidatos coletados antes da IA: {len(candidatos)} | Feedback carregado: {len(feedback['liked'])} likes / {len(feedback['disliked'])} dislikes")
+    print(f"Candidatos coletados antes da IA: {len(candidatos)} | Feedback carregado: {len(feedback['liked'])} likes / {len(feedback['disliked'])} feedbacks")
 
     aprovados = auditar_lote_com_ia(candidatos, feedback)
     ineditas = [v for v in aprovados if v["link"] not in links_antigos]
@@ -1057,7 +1187,7 @@ def main():
 
     gerar_html(aprovados, feedback)
     enviar_telegram(ineditas)
-    print(f"Concluído! {len(aprovados)} oportunidades aprovadas ({len(ineditas)} novas).")
+    print(f"Concluído! {len(aprovados)} oportunidades aprovadas ({sum(1 for x in aprovados if x.get('destaque'))} Grandes Chances | {len(ineditas)} novas).")
 
 
 if __name__ == "__main__":
