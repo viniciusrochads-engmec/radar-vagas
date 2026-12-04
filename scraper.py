@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import html
 import io
 import json
@@ -9,12 +10,21 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 import requests
+import urllib3
 from bs4 import BeautifulSoup
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 ARQUIVO_DADOS = "vagas.json"
 ARQUIVO_FEEDBACK = "feedback.json"
 REPO_GITHUB = "viniciusrochads-engmec/radar-vagas"
 HOJE_STR = datetime.now().strftime("%d/%m/%Y")
+
+HEADERS_HTTP = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7"
+}
 
 CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu", "remoto", "home office"]
 
@@ -59,6 +69,18 @@ TERMOS_AREA = [
     "integridade mecanica", "tubulacoes", "dutos", "comissionamento",
     "o&m", "operacao e manutencao", "subestacoes", "metrologia", "industrial",
     "cad", "solidworks", "autocad", "qualidade", "processos"
+]
+
+EMPRESAS_ENERGIA_CHAVE = [
+    "rio energy", "rioenergy", "engie", "tag", "edp", "enel", "edf",
+    "casa dos ventos", "casadosventos", "elecnor", "mdc energia", "axia",
+    "statkraft", "auren", "voltalia", "neoenergia", "serena", "omega",
+    "atlas renewable", "elera", "comerc", "matrix energia", "origo",
+    "2w ecobank", "alupar", "qair", "solatio", "echoenergia", "eneva",
+    "taesa", "weg", "aeris", "equinor", "totalenergies", "prio", "braskem",
+    "vibra", "raizen", "ternium", "white martins", "eletrobras", "light",
+    "naturgy", "subsea7", "technipfmc", "modec", "sbm", "vestas", "siemens energy",
+    "ge vernova", "nordex", "lightsource"
 ]
 
 IGNORAR_LINKS = [
@@ -108,18 +130,6 @@ FONTES_PREMIOS = [
     {"nome": "Finep — Chamadas & Inovação (MCTI)", "url": "http://www.finep.gov.br/chamadas-publicas", "cidade": "Nacional / RJ", "hub_direto": False}
 ]
 
-EMPRESAS_GUPY = [
-    "rioenergy", "engiebrasil", "tag", "edpbrasil", "edp", "enel",
-    "edf-renewables", "edf", "casadosventos", "elecnor", "elecnordobrasil",
-    "mdcenergia", "axiaenergia", "statkraft", "aurenenergia", "voltalia",
-    "neoenergia", "serenaenergia", "omegaenergia", "atlasrenewableenergy",
-    "elera", "comerc", "matrixenergia", "origoenergia", "2wecobank",
-    "alupar", "qairbrasil", "solatio", "echoenergia", "eneva", "copel",
-    "cemig", "taesa", "isaenergia", "weg", "aeris", "equinor", "totalenergies",
-    "prio", "braskem", "vibraenergia", "raizen", "ternium", "whitemartins",
-    "eletrobras", "light", "naturgy", "subsea7", "technipfmc", "modec", "sbm-offshore"
-]
-
 CERTIFICACOES_LATTES = [
     {"area": "Credly & Fabricantes", "selo": "ANSYS BADGE", "titulo": "ANSYS Innovation Courses — CFD (Fluent), Heat Transfer & FEA", "inst": "ANSYS Inc. (Oficial)", "mod": "EAD • Gratuito com Badge Verificado", "desc": "Física computacional de fluidos, transferência de calor e elementos finitos — base direta para pesquisa e Europa.", "link": "https://courses.ansys.com/"},
     {"area": "Credly & Fabricantes", "selo": "CREDLY BADGE", "titulo": "Autodesk Learn & Certification — Inventor / Fusion (CAD/CAE)", "inst": "Autodesk (Oficial)", "mod": "EAD • Gratuito (Trilhas + Badge Credly)", "desc": "Modelagem paramétrica 3D, montagens mecânicas e preparação para credenciais oficiais Autodesk.", "link": "https://www.autodesk.com/learn"},
@@ -137,6 +147,14 @@ def normalizar(texto):
         return ""
     mapa = str.maketrans("áàãâéêíóôõúüçÁÀÃÂÉÊÍÓÔÕÚÜÇ", "aaaaeeiooouucAAAAEEIOOOUUC")
     return texto.translate(mapa).lower()
+
+
+def baixar_url_seguro(url, timeout=15):
+    """Faz GET com cabeçalhos de navegador real e fallback automático para SSL quebrado de sites .br"""
+    try:
+        return requests.get(url, headers=HEADERS_HTTP, timeout=timeout, allow_redirects=True)
+    except requests.exceptions.SSLError:
+        return requests.get(url, headers=HEADERS_HTTP, timeout=timeout, allow_redirects=True, verify=False)
 
 
 def carregar_feedback():
@@ -197,7 +215,6 @@ def extrair_metadados(texto_completo):
 
 
 def extrair_trechos_criticos(texto, limite=4000):
-    """Mantém o topo da página e pesca trechos sobre prazos, datas, cronograma e requisitos no restante do documento"""
     texto = re.sub(r"\s+", " ", texto or "").strip()
     if len(texto) <= limite:
         return texto
@@ -223,11 +240,12 @@ def extrair_trechos_criticos(texto, limite=4000):
 
 
 def ler_conteudo_pagina(url, titulo="", empresa=""):
-    """Lê páginas HTML e extrai o texto real de editais em PDF (até 6 páginas)"""
+    """Retorna (texto, url_final, anexo_b64, anexo_mime). Trata SSL .br e PDFs escaneados."""
     try:
-        resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=15, allow_redirects=True)
+        resp = baixar_url_seguro(url, timeout=15)
         if resp.status_code != 200:
-            return "", url
+            print(f"  [HTTP {resp.status_code}] {titulo[:45]} ({url[:55]})")
+            return "", url, None, None
         ctype = resp.headers.get("Content-Type", "").lower()
         eh_pdf = ("pdf" in ctype) or (".pdf" in resp.url.lower().split("?")[0])
         if eh_pdf:
@@ -237,16 +255,22 @@ def ler_conteudo_pagina(url, titulo="", empresa=""):
                 paginas = [p.extract_text() or "" for p in leitor.pages[:6]]
                 texto_pdf = extrair_trechos_criticos(" ".join(paginas), limite=4000)
                 if len(texto_pdf) >= 80:
-                    return f"[TEXTO EXTRAÍDO DO PDF] {texto_pdf}", resp.url
+                    return f"[TEXTO EXTRAÍDO DO PDF] {texto_pdf}", resp.url, None, None
             except Exception as e:
-                print(f"Aviso leitura PDF ({url[:50]}): {e}")
-            return "", resp.url
+                print(f"  [Aviso pypdf] {titulo[:40]}: {e}")
+            # Se o PDF for escaneado (sem texto) e leve (< 1.8 MB), envia direto pro Gemini ler
+            if len(resp.content) <= 1_800_000:
+                return f"[PDF ESCANEADO ANEXADO — LEIA O DOCUMENTO ANEXO] {titulo}", resp.url, base64.b64encode(resp.content).decode("ascii"), "application/pdf"
+            return "", resp.url, None, None
+
         soup = BeautifulSoup(resp.text, "html.parser")
         for tag in soup(["script", "style", "nav", "footer", "aside"]):
             tag.decompose()
-        return extrair_trechos_criticos(soup.get_text(" ", strip=True), limite=4000), resp.url
-    except Exception:
-        return "", url
+        texto_html = extrair_trechos_criticos(soup.get_text(" ", strip=True), limite=4000)
+        return texto_html, resp.url, None, None
+    except Exception as e:
+        print(f"  [Erro download] {titulo[:45]}: {type(e).__name__}")
+        return "", url, None, None
 
 
 async def _ler_vetrio_async(api_id, api_hash, session_str):
@@ -270,6 +294,9 @@ async def _ler_vetrio_async(api_id, api_hash, session_str):
             if not txt:
                 continue
             norm = normalizar(txt)
+            # Evita baixar foto de vagas já declaradamente de Civil/Naval/Produção exclusiva
+            if any(ex in norm for ex in ["engenharia civil", "engenharia naval", "engenharia de alimentos", "engenharia quimica"]):
+                continue
             if any(k in norm for k in ["engenharia", "mecanica", "eletromecanica", "energia", "solar", "eolica", "industrial", "manutencao", "projetos", "qualidade", "processos"]):
                 urls = re.findall(r"https?://[^\s\)\]]+", txt)
                 if not urls and msg.entities:
@@ -277,17 +304,31 @@ async def _ler_vetrio_async(api_id, api_hash, session_str):
                         u = getattr(ent, "url", None)
                         if u and u.startswith("http"):
                             urls.append(u)
-                if urls:
-                    limpo = txt.replace("\n", " ").strip()
-                    achados.append({
-                        "aba": "estagios",
-                        "categoria": "Agentes (Nube/MUDES/CIEE)",
-                        "titulo": limpo[:120],
-                        "empresa": "VETRio (Telegram)",
-                        "local": "Rio de Janeiro / Remoto",
-                        "link": urls[0],
-                        "legenda_extra": limpo
-                    })
+                if not urls:
+                    continue
+                img_b64 = None
+                if msg.photo:
+                    try:
+                        buf = io.BytesIO()
+                        await client.download_media(msg, file=buf)
+                        raw_img = buf.getvalue()
+                        if 1000 < len(raw_img) <= 900_000:
+                            img_b64 = base64.b64encode(raw_img).decode("ascii")
+                    except Exception as e:
+                        print(f"  Aviso foto VETRio: {e}")
+                limpo = txt.replace("\n", " ").strip()
+                achados.append({
+                    "aba": "estagios",
+                    "categoria": "Agentes (Nube/MUDES/CIEE)",
+                    "titulo": limpo[:120],
+                    "empresa": "VETRio (Telegram)",
+                    "local": "Rio de Janeiro / Remoto",
+                    "link": urls[0],
+                    "legenda_extra": limpo,
+                    "anexo_b64": img_b64,
+                    "anexo_mime": "image/jpeg" if img_b64 else None
+                })
+    print(f"VETRio: {len(achados)} vagas de Engenharia capturadas ({sum(1 for a in achados if a.get('anexo_b64'))} com imagem para visão da IA).")
     return achados
 
 
@@ -304,8 +345,57 @@ def buscar_vetrio_telegram():
         return []
 
 
+def buscar_gupy():
+    """Consulta a API pública v1 da Gupy com diagnóstico no log"""
+    encontradas = []
+    erros = 0
+    consultas = [
+        "estagio engenharia mecanica",
+        "estagio energia",
+        "estagio manutencao",
+        "estagio projetos mecanicos",
+        "estagiario engenharia",
+        "estagio renovaveis"
+    ]
+    for q in consultas:
+        try:
+            url = f"https://portal.api.gupy.io/api/v1/jobs?jobName={urllib.parse.quote(q)}&limit=40&offset=0"
+            resp = baixar_url_seguro(url, timeout=12)
+            if resp.status_code != 200:
+                erros += 1
+                print(f"  [Gupy HTTP {resp.status_code}] busca '{q}'")
+                continue
+            for v in resp.json().get("data", []):
+                titulo = v.get("name", "")
+                desc = v.get("description", "")
+                emp = v.get("careerPageName", "") or "Gupy"
+                cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
+                norm_tit = normalizar(titulo)
+                norm_cid = normalizar(cid)
+                busca = normalizar(f"{titulo} {desc} {emp}")
+                eh_est = any(k in norm_tit for k in ["estagi", "intern"])
+                eh_local = any(c in norm_cid for c in CIDADES_ESTAGIO)
+                eh_area = any(t in busca for t in TERMOS_AREA)
+                if eh_est and eh_local and eh_area and eh_valido_basico(titulo):
+                    eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica"] + EMPRESAS_ENERGIA_CHAVE)
+                    desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
+                    encontradas.append({
+                        "aba": "estagios",
+                        "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia",
+                        "titulo": titulo,
+                        "empresa": emp,
+                        "local": formatar_cidade(cid),
+                        "link": v.get("jobUrl", ""),
+                        "texto_bruto": desc_limpa
+                    })
+        except Exception as e:
+            erros += 1
+            print(f"  [Gupy erro] '{q}': {type(e).__name__}")
+    print(f"Gupy v1: {len(encontradas)} vagas no RJ/Baixada/Remoto encontradas ({erros} erros).")
+    return encontradas
+
+
 def montar_bloco_aprendizado(feedback):
-    """Separa o feedback em 3 níveis de ponderação para a IA não bloquear empresas/áreas por engano"""
     likes = feedback.get("liked", [])[-12:]
     dislikes = feedback.get("disliked", [])[-18:]
     if not likes and not dislikes:
@@ -326,7 +416,7 @@ def montar_bloco_aprendizado(feedback):
             mot = f" — Motivo: {i.get('motivo')}" if i.get("motivo") else ""
             linhas.append(f"  - {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
     if futuro:
-        linhas.append("⏳ PAUSAR POR ENQUANTO — PERÍODO DISTANTE (NÃO mostre vagas com esse período avançado agora, mas NÃO bloqueie a empresa nem a área se surgir vaga compatível com o 2º/3º período):")
+        linhas.append("⏳ PAUSAR POR ENQUANTO — PERÍODO DISTANTE (NÃO mostre vagas exigindo 5º+ período agora, mas NÃO bloqueie a empresa nem a área se surgir vaga compatível com 2º/3º período):")
         for i in futuro:
             mot = f" — Nota: {i.get('motivo')}" if i.get("motivo") else ""
             linhas.append(f"  ~ {i.get('titulo', '')} ({i.get('empresa', '')}){mot}")
@@ -340,7 +430,7 @@ def montar_bloco_aprendizado(feedback):
 
 
 def balancear_candidatos(candidatos):
-    limites = {"estagios": 22, "bolsas": 14, "desafios": 16}
+    limites = {"estagios": 24, "bolsas": 14, "desafios": 16}
     cont = {"estagios": 0, "bolsas": 0, "desafios": 0}
     saida = []
     for c in candidatos:
@@ -350,6 +440,17 @@ def balancear_candidatos(candidatos):
             cont[aba] = cont.get(aba, 0) + 1
     print(f"Cota balanceada p/ IA -> Estágios: {cont['estagios']} | Bolsas: {cont['bolsas']} | Prêmios/Desafios: {cont['desafios']}")
     return saida
+
+
+def limpar_selo(selo, categoria):
+    s = (selo or "").strip().upper()
+    if not s or " OU " in s or len(s) > 26:
+        if "Energia" in categoria:
+            return "ENERGIA RENOVÁVEL"
+        if "Prêmios" in categoria or "PIBIC" in categoria or "Mobilidade" in categoria:
+            return "OURO NO LATTES"
+        return "ALTA ADERÊNCIA"
+    return s
 
 
 def auditar_lote_com_ia(candidatos, feedback):
@@ -366,59 +467,79 @@ def auditar_lote_com_ia(candidatos, feedback):
 
     preparados = []
     for c in balancear_candidatos(candidatos):
-        if c["link"] in links_rejeitados:
+        if not c.get("link") or c["link"] in links_rejeitados:
             print(f"[OCULTADO PELO FEEDBACK] {c['titulo'][:50]}")
             continue
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
+        anexo_b64 = c.get("anexo_b64")
+        anexo_mime = c.get("anexo_mime")
+
         if not texto_real:
-            texto_real, url_final = ler_conteudo_pagina(c["link"], c["titulo"], c["empresa"])
+            texto_real, url_final, pdf_b64, pdf_mime = ler_conteudo_pagina(c["link"], c["titulo"], c["empresa"])
+            if not anexo_b64 and pdf_b64:
+                anexo_b64, anexo_mime = pdf_b64, pdf_mime
+
         if url_final in links_rejeitados:
             continue
+
         if c.get("legenda_extra"):
-            texto_real = f"Postagem VETRio: {c['legenda_extra']} | Página da vaga: {texto_real}"
-        if not texto_real.strip():
+            aviso_img = " | [IMAGEM DA VAGA ANEXADA ABAIXO — LEIA LOCAL, SEMESTRE, ATIVIDADES E BENEFÍCIOS NA IMAGEM]" if anexo_b64 else ""
+            texto_real = f"Postagem VETRio: {c['legenda_extra']}{aviso_img} | Página do link: {texto_real}"
+
+        if not texto_real.strip() and not anexo_b64:
             print(f"[SEM CONTEÚDO LEGÍVEL] {c['titulo'][:50]}")
             continue
+
         sal_rx, per_rx, prz_rx = extrair_metadados(f"{c['titulo']} {texto_real[:2500]}")
         c["link"] = url_final
         c["texto_bruto"] = texto_real[:3200]
+        c["anexo_b64"] = anexo_b64
+        c["anexo_mime"] = anexo_mime
         c["fallback"] = (sal_rx, per_rx, prz_rx)
         preparados.append(c)
 
     url_gemini = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={api_key}"
 
-    for inicio in range(0, len(preparados), 5):
-        lote = preparados[inicio:inicio + 5]
-        bloco = ""
-        for idx, item in enumerate(lote):
-            bloco += (
-                f"\n--- ITEM {idx} ---\n"
-                f"ABA: {item['aba']} | CATEGORIA: {item['categoria']} | FONTE: {item['empresa']} | LOCAL: {item['local']}\n"
-                f"TÍTULO: {item['titulo']}\n"
-                f"CONTEÚDO: {item['texto_bruto']}\n"
-            )
-
-        prompt = (
+    for inicio in range(0, len(preparados), 4):
+        lote = preparados[inicio:inicio + 4]
+        prompt_cab = (
             f"Hoje é {HOJE_STR}. Você é o curador pessoal e auditor ULTRA-RIGOROSO de oportunidades de Vinicius Rocha da Silva.\n"
             f"PERFIL OFICIAL: Estudante de Engenharia Mecânica na UFCIRJ / CEFET-RJ (Campus Nova Iguaçu), residente em Duque de Caxias - RJ. "
-            f"Período oficial no comprovante de matrícula: 2º período (avançando para o 3º em 2027.1), mas já cursando disciplinas intermediárias (Mecânica Técnica, Cálculo Numérico, Metrologia, Física II) e aprovado em Ciência dos Materiais, Programação I/II e Desenho Mecânico. "
+            f"Situação do período: concluindo agora em 23/12/2026 o 2º período oficial e ENTRANDO NO 3º PERÍODO em janeiro/2027 (já cursando Mecânica Técnica, Cálculo Numérico, Metrologia e Física II; aprovado em Ciência dos Materiais, Programação I/II e Desenho Mecânico). "
             f"Disponibilidade: TURNO DA MANHÃ LIVRE (aulas seg-sex das 12h50 às 19h55).\n"
             f"Foco máximo: estágios no RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto voltados a Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção; "
-            f"além de Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq), Mobilidade Internacional (Portugal/Europa) e Prêmios Científicos/Inovação de alto impacto no Lattes (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, desafios de energia limpa).\n"
+            f"Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq), Mobilidade Internacional (Portugal/Europa) e Prêmios Científicos/Inovação de alto peso no Lattes (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, ABCM, desafios de energia limpa).\n"
             f"{bloco_aprendizado}\n"
             f"REGRAS RÍGIDAS DE AUDITORIA:\n"
-            f"1. DATAS REAIS: Compare TODA data de inscrição encontrada com HOJE ({HOJE_STR}). Se o encerramento for ANTERIOR a {HOJE_STR} (ex.: agosto, outubro ou novembro de 2026), marque aprovado=false IMEDIATAMENTE.\n"
-            f"2. NUNCA presuma que algo está aberto só porque cita '2026'. Se for edital/prêmio/bolsa sem confirmação de prazo >= {HOJE_STR}, fluxo contínuo ou abertura futura em 2027, marque aprovado=false.\n"
-            f"3. REPROVE páginas genéricas de índice/menu ('Chamadas Abertas', 'Inscrições em Eventos'), notícias de vencedores/resultados, pós-graduação exclusiva, áreas sem relação (Civil pura, Saúde, Direito), estágios presenciais exclusivos no turno da tarde OU que exijam estar a partir do 5º/6º/7º/8º período (comprovante oficial atual é 2º período; aceite vagas sem mínimo restritivo ou a partir do 1º/2º/3º período, e até 4º apenas se for para início em 2027).\n"
-            f"4. PONDERAÇÃO: Ao aplicar feedbacks do usuário, pondere o contexto conforme indicado acima (não elimine empresas de energia renovável só porque uma vaga anterior tinha área/período ruim).\n"
-            f"5. GRANDE CHANCE (destaque=true): Marque destaque=true APENAS para oportunidades EXCEPCIONAIS — exatamente na área de Engenharia Mecânica/Energias Renováveis/Termofluidos no RJ/Baixada/Remoto compatíveis com 2º/3º período e manhã livre, OU editais/bolsas/prêmios que dão um salto enorme no Currículo Lattes.\n"
-            f"6. PRAZO EXATO: No campo 'prazo', escreva a data exata ('Até DD/MM/AAAA') se constar no texto; se for vaga contínua sem data limite, escreva 'Fluxo contínuo'. NUNCA escreva apenas 'Inscrições Abertas' ou 'Edição 2026'.\n"
-            f"7. RESUMO CURTO: No campo 'resumo', escreva uma prévia direta de 1 a 2 frases (máx. 165 caracteres) dizendo o que o estudante fará na vaga ou do que trata o edital/prêmio.\n\n"
+            f"1. IMAGENS E PDFs ANEXOS: Quando houver uma imagem (vaga VETRio) ou PDF anexado logo abaixo de um ITEM, LEIA o conteúdo visual da imagem/PDF para extrair local, período exigido, atividades, bolsa e prazo. NÃO reprove por 'link encurtado' se a imagem anexada trouxer os detalhes da vaga.\n"
+            f"2. DATAS REAIS: Compare TODA data limite com HOJE ({HOJE_STR}). Se encerrou antes de {HOJE_STR}, marque aprovado=false. Se for edital sem confirmação de prazo >= {HOJE_STR}, fluxo contínuo ou janela 2027, marque aprovado=false.\n"
+            f"3. PERÍODO & TRANSIÇÃO 2027: Como o semestre atual encerra em 23/12/2026, APROVE vagas/bolsas/editais sem mínimo restritivo, a partir do 1º/2º período OU a partir do 3º período (inclusive editais FAPERJ/CNPq com vigência em 2027). REPROVE vagas que exijam estar a partir do 5º, 6º, 7º ou 8º período ou turno presencial exclusivamente à tarde.\n"
+            f"4. REPROVE páginas genéricas de índice/menu, notícias de vencedores/resultados, pós-graduação exclusiva e áreas sem relação (Civil pura, Naval pura, Saúde, Direito, Artesanato).\n"
+            f"5. PONDERAÇÃO: Aplique os feedbacks do usuário respeitando o peso (ponderar/futuro/bloquear).\n"
+            f"6. GRANDE CHANCE (destaque=true): Marque true apenas para oportunidades muito fortes na área de Mecânica/Renováveis/Termofluidos/P&D ou alto impacto no Lattes. No campo 'selo_destaque', escolha UMA etiqueta curta (máx. 20 caracteres), como 'OURO NO LATTES', 'ENERGIA RENOVÁVEL', 'ALTA ADERÊNCIA' ou 'PRÊMIO MECÂNICA' (NUNCA escreva a palavra 'ou').\n"
+            f"7. PRAZO E RESUMO: Em 'prazo', coloque 'Até DD/MM/AAAA' ou 'Fluxo contínuo'. Em 'resumo', escreva 1 a 2 frases curtas (máx. 165 caracteres) com o que será feito na vaga ou objeto do edital.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
-            f'[{{"idx": 0, "aprovado": true, "destaque": true, "selo_destaque": "OURO NO LATTES ou ALTA ADERÊNCIA • ENERGIA", "resumo": "Prévia curta e concreta do escopo", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "ex: A partir do 2º/3º período / Graduação", "bolsa_premio": "valor exato ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto do log"}}]\n'
-            f"{bloco}"
+            f'[{{"idx": 0, "aprovado": true, "destaque": false, "selo_destaque": "OURO NO LATTES", "resumo": "Resumo concreto curto", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "período/curso", "bolsa_premio": "valor ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto"}}]\n'
         )
+
+        parts = [{"text": prompt_cab}]
+        for idx, item in enumerate(lote):
+            parts.append({
+                "text": (
+                    f"\n--- ITEM {idx} ---\n"
+                    f"ABA: {item['aba']} | CATEGORIA: {item['categoria']} | FONTE: {item['empresa']} | LOCAL: {item['local']}\n"
+                    f"TÍTULO: {item['titulo']}\n"
+                    f"CONTEÚDO: {item['texto_bruto']}\n"
+                )
+            })
+            if item.get("anexo_b64") and item.get("anexo_mime"):
+                parts.append({
+                    "inline_data": {
+                        "mime_type": item["anexo_mime"],
+                        "data": item["anexo_b64"]
+                    }
+                })
 
         resp = None
         for tentativa in range(2):
@@ -426,10 +547,10 @@ def auditar_lote_com_ia(candidatos, feedback):
                 resp = requests.post(
                     url_gemini,
                     json={
-                        "contents": [{"parts": [{"text": prompt}]}],
+                        "contents": [{"parts": parts}],
                         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.0}
                     },
-                    timeout=35
+                    timeout=45
                 )
                 if resp.status_code in (429, 503) and tentativa == 0:
                     print(f"Gemini HTTP {resp.status_code} temporário — aguardando 8s...")
@@ -465,7 +586,7 @@ def auditar_lote_com_ia(candidatos, feedback):
                         "prazo": v.get("prazo") or prz_rx,
                         "resumo": (v.get("resumo") or "").strip()[:190],
                         "destaque": eh_destaque,
-                        "selo_destaque": (v.get("selo_destaque") or "GRANDE CHANCE").strip()[:34],
+                        "selo_destaque": limpar_selo(v.get("selo_destaque"), item["categoria"]),
                         "link": item["link"],
                         "data": HOJE_STR
                     })
@@ -483,27 +604,15 @@ def auditar_lote_com_ia(candidatos, feedback):
 def coletar_candidatos():
     candidatos = []
 
-    for emp in EMPRESAS_GUPY:
-        try:
-            resp = requests.get(f"https://portal.api.gupy.io/api/job?jobName=estag&subdomain={emp}&limit=25", headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
-            if resp.status_code == 200:
-                for v in resp.json().get("data", []):
-                    titulo, desc = v.get("name", ""), v.get("description", "")
-                    cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
-                    norm_tit = normalizar(titulo)
-                    busca = normalizar(f"{titulo} {desc}")
-                    eh_est = any(k in norm_tit for k in ["estagi", "intern"])
-                    if eh_est and any(c in normalizar(cid) for c in CIDADES_ESTAGIO) and any(t in busca for t in TERMOS_AREA) and eh_valido_basico(titulo):
-                        eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica", "rioenergy", "statkraft", "engie", "edp", "edf", "casadosventos"])
-                        desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
-                        candidatos.append({"aba": "estagios", "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia", "titulo": titulo, "empresa": emp.upper(), "local": formatar_cidade(cid), "link": v.get("jobUrl", f"https://{emp}.gupy.io/"), "texto_bruto": desc_limpa})
-        except Exception:
-            pass
+    # 1. Gupy v1 (Engenharia Mecânica, Energia & Indústria no RJ/Baixada/Remoto)
+    candidatos += buscar_gupy()
 
+    # 2. Canal Privado VETRio no Telegram (com leitura das imagens!)
     candidatos += buscar_vetrio_telegram()
 
+    # 3. Nube (Eng. Mecânica RJ & Baixada)
     try:
-        resp = requests.get("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", headers={"User-Agent": "Mozilla/5.0"}, timeout=12)
+        resp = baixar_url_seguro("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", timeout=12)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             for a in soup.find_all("a", href=True):
@@ -516,15 +625,18 @@ def coletar_candidatos():
     except Exception:
         pass
 
+    # 4. Órgãos Federais, Estaduais, Municipais e Institutos
     for f in FONTES_ORGAOS_PUBLICOS:
         try:
-            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp = baixar_url_seguro(f["url"], timeout=10)
+            if resp.status_code != 200:
+                continue
             soup = BeautifulSoup(resp.text, "html.parser")
             achados = 0
             for a in soup.find_all("a", href=True):
                 txt = a.get_text(" ", strip=True)
                 norm = normalizar(txt)
-                href = a["href"] if a["href"].startswith("http") else "/".join(f["url"].split("/")[:3]) + a["href"]
+                href = urllib.parse.urljoin(f["url"], a["href"])
                 if 12 <= len(txt) <= 180 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and any(t in norm for t in ["estagio", "estagiario", "edital", "processo seletivo", "selecao", "engenharia", "mecanica", "inscricoes"]) and eh_valido_basico(txt, href):
                     candidatos.append({"aba": "estagios", "categoria": "Órgãos Públicos & Estatais", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
                     achados += 1
@@ -533,15 +645,18 @@ def coletar_candidatos():
         except Exception:
             pass
 
+    # 5. Bolsas Graduação & Mobilidade
     for f in FONTES_BOLSAS:
         try:
-            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp = baixar_url_seguro(f["url"], timeout=10)
+            if resp.status_code != 200:
+                continue
             soup = BeautifulSoup(resp.text, "html.parser")
             achados = 0
             for a in soup.find_all("a", href=True):
                 txt = a.get_text(" ", strip=True)
                 norm = normalizar(txt)
-                href = a["href"] if a["href"].startswith("http") else "/".join(f["url"].split("/")[:3]) + a["href"]
+                href = urllib.parse.urljoin(f["url"], a["href"])
                 eh_grad = any(p in norm for p in ["pibic", "pibit", "iniciacao", "bolsa", "graduacao", "intercambio", "dupla diplomacao", "mobilidade", "portugal", "assistencia estudantil", "extensao", "monitoria", "brafitec", "erasmus"])
                 tem_ab = any(k in norm for k in ["edital", "chamada", "abertura", "inscric", "selecao", "2026", "2027"])
                 if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and eh_grad and tem_ab and eh_valido_basico(txt, href):
@@ -553,11 +668,12 @@ def coletar_candidatos():
         except Exception:
             pass
 
+    # 6. Portais Oficiais de Prêmios Científicos, Inovação & Congressos
     for f in FONTES_PREMIOS:
         try:
             if f.get("hub_direto"):
                 candidatos.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": f["nome"], "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": f["url"]})
-            resp = requests.get(f["url"], headers={"User-Agent": "Mozilla/5.0"}, timeout=10)
+            resp = baixar_url_seguro(f["url"], timeout=10)
             if resp.status_code != 200:
                 continue
             soup = BeautifulSoup(resp.text, "html.parser")
@@ -565,7 +681,7 @@ def coletar_candidatos():
             for a in soup.find_all("a", href=True):
                 txt = a.get_text(" ", strip=True)
                 norm = normalizar(txt)
-                href = a["href"] if a["href"].startswith("http") else "/".join(f["url"].split("/")[:3]) + a["href"]
+                href = urllib.parse.urljoin(f["url"], a["href"])
                 tem_gatilho = any(k in norm for k in ["premio", "edital", "regulamento", "inscric", "submiss", "creem", "cobem", "conem", "jipp", "inovacao", "chamada", "2026", "2027"])
                 if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and tem_gatilho and eh_valido_basico(txt, href):
                     candidatos.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": txt, "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": href})
@@ -575,6 +691,7 @@ def coletar_candidatos():
         except Exception:
             pass
 
+    # 7. Radar RSS (Energia + Bolsas + Prêmios + Desafios)
     consultas_rss = [
         ('("Rio Energy" OR "ENGIE" OR "TAG" OR "EDP Renewables" OR "EDF Power Solutions" OR "Lightsource bp" OR "Statkraft" OR "Vestas" OR "Siemens Energy" OR "GE Vernova") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Renováveis", "Rio de Janeiro / Remoto", True),
         ('("Elecnor" OR "MDC Energia" OR "AXIA Energia" OR "Casa dos Ventos" OR "Green Solar" OR "BYD Energy" OR "Huawei Digital Power" OR "Canadian Solar") "estágio" ("engenharia" OR "mecânica" OR "solar") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Integradores", "Rio de Janeiro / Baixada", True),
@@ -585,7 +702,7 @@ def coletar_candidatos():
     ]
     for q, aba, cat, org, loc, checar_loc in consultas_rss:
         try:
-            resp = requests.get(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419", timeout=10)
+            resp = baixar_url_seguro(f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419", timeout=10)
             if resp.status_code == 200:
                 for item in ET.fromstring(resp.content).findall(".//item")[:3]:
                     t = item.findtext("title", "").split(" - ")[0]
@@ -770,9 +887,9 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • 2º PERÍODO (MANHÃ LIVRE) • ATUALIZADO __ATUALIZACAO__</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • 2º → 3º PERÍODO (MANHÃ LIVRE) • ATUALIZADO __ATUALIZACAO__</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
-    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>prêmios científicos &amp; de inovação (CREA-RJ, Jovem Cientista, Finep)</b> e certificações Lattes.</p>
+    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio (com visão de imagens), bolsas de graduação, <b>prêmios científicos &amp; de inovação (CREA-RJ, Jovem Cientista, Finep)</b> e certificações Lattes.</p>
     <div class="hero-btns">
       <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / Conectar GitHub</button>
       <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 Canal VETRio</a>
@@ -846,12 +963,12 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   </div>
 
   <section class="cream-box">
-    <div class="cb-badge"><span>IA</span> ALGORITMO COM PONDERAÇÃO</div>
+    <div class="cb-badge"><span>IA</span> VISÃO + PONDERAÇÃO</div>
     <h2>SEU FEEDBACK AFINA O <span class="mark-c">ALGORITMO.</span></h2>
     <div class="cb-list">
       <div class="cb-item"><div class="cb-ico">✨</div><div><b>GRANDES CHANCES NO TOPO</b><p>Vagas de Mecânica/Renováveis e editais de alto peso no Lattes sobem automaticamente com brilho dourado.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">⚖️</div><div><b>PONDERAÇÃO INTELIGENTE</b><p>Você decide se o feedback é bloqueio definitivo, pausa para períodos futuros ou ponderação por contexto.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">📄</div><div><b>LEITURA REAL DE PDFs</b><p>O robô abre o PDF do edital e o FAQ do site para checar a data limite exata antes de exibir no painel.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">👁️</div><div><b>VISÃO NAS FOTOS DO VETRIO</b><p>O Gemini lê diretamente as imagens das vagas no Telegram e os PDFs oficiais para checar período e prazo.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">⚖️</div><div><b>PONDERAÇÃO INTELIGENTE</b><p>Você escolhe entre ponderar por contexto, guardar para períodos futuros ou bloquear o padrão.</p></div></div>
     </div>
   </section>
 </main>
@@ -1120,7 +1237,7 @@ def gerar_html(itens, feedback):
         eh_dest = bool(v.get("destaque", False))
         if eh_dest:
             qtd_destaques += 1
-        selo_dest = html.escape(v.get("selo_destaque") or "GRANDE CHANCE", quote=True)
+        selo_dest = html.escape(limpar_selo(v.get("selo_destaque"), v["categoria"]), quote=True)
         tag_cls = cores.get(v["categoria"], "t-eng")
 
         cls_dest = " is-destaque" if eh_dest else ""
