@@ -1,48 +1,18 @@
 [
   {
-    "aba": "estagios",
-    "categoria": "Órgãos Públicos & Estatais",
-    "titulo": "Programa de Estágios do Cepel",
-    "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
-    "local": "Rio de Janeiro - RJ (Fundão)",
-    "periodo": "Engenharia Mecânica",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio no Cepel, maior instituição de P&D do setor elétrico na América Latina.",
-    "destaque": true,
-    "selo_destaque": "ENERGIA ELÉTRICA",
-    "link": "https://estagiocepel.gupy.io/",
-    "data": "06/12/2026"
-  },
-  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "local": "Estado do Rio de Janeiro",
-    "periodo": "Graduação ou Técnico completo / Residir no RJ",
+    "periodo": "Graduação ou Técnico no RJ",
     "salario": "Consultar tabela FAPERJ",
     "prazo": "Fluxo contínuo",
-    "resumo": "Programa da FAPERJ para bolsas de inovação tecnológica em projetos de P,D&I em parceria com empresas e ICTs no RJ.",
+    "resumo": "Programa de Bolsa de Inovação Tecnológica da FAPERJ para projetos de P,D&I em empresas e ambientes de inovação no RJ.",
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "06/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
-    "empresa": "CREA-RJ",
-    "local": "Rio de Janeiro - RJ",
-    "periodo": "Graduação e pós-graduação",
-    "salario": "Premiação",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Premiação de trabalhos acadêmicos e científicos para valorizar a inovação tecnológica no estado do RJ.",
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.crea-rj.org.br/premiocrea/",
-    "data": "06/12/2026"
+    "data": "07/12/2026"
   },
   {
     "aba": "desafios",
@@ -50,13 +20,28 @@
     "titulo": "ABCM | INFORME ESPECIAL – EDITAIS 2027",
     "empresa": "ABCM",
     "local": "Nacional / Engenharia Mecânica",
-    "periodo": "Graduação / Estudantes de Engenharia Mecânica",
+    "periodo": "Estudantes de Engenharia Mecânica",
     "salario": "Até R$ 5.000,00",
-    "prazo": "Até 14/05/2027",
-    "resumo": "Prêmios e fomento da ABCM para trabalhos acadêmicos em Engenharia e Ciências Mecânicas.",
+    "prazo": "Até 23/04/2027",
+    "resumo": "Prêmios e editais da ABCM para 2027 voltados à excelência em Engenharia Mecânica.",
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://abcm.org.br/news/view/1834",
+    "data": "07/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Prêmio Mercosul de Ciência e Tecnologia abre inscrições para pesquisas sobre transição energética",
+    "empresa": "Premiação Científica / Inovação",
+    "local": "RJ / Nacional",
+    "periodo": "Estudantes e pesquisadores",
+    "salario": "Consultar",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Premiação para pesquisas e inovações focadas em transição energética, com alto valor curricular.",
     "destaque": true,
     "selo_destaque": "PRÊMIO MECÂNICA",
-    "link": "https://abcm.org.br/news/view/1834",
-    "data": "06/12/2026"
+    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNLXplVlhBTXcwQ01UTGxwTUxERzlMWV9UUk15ODlMRzBCT3kyQkJsZDZsdVFubXVtUjZVWFFMMUQ5dUJFbzhzNnFndDhnSzRTTjcxVlRQZi1ZQ3RKRHZsdzV1ZVItSTdTMWcwMjFiVEdtME5ZODZTWVJrc25VdEh5OXJlTnoxNERpQ1VOVUR4bHZUZ1oyVUxYLWZ2dmpqVjZsZ3djMkVmOUp3VEVhazVrblF1bzZDNU1iX2tQMmRyaFVJaElLLVBtNGh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "data": "07/12/2026"
   }
 ]
