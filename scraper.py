@@ -5,10 +5,13 @@ import io
 import json
 import os
 import re
+import smtplib
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 import requests
 import urllib3
 from bs4 import BeautifulSoup
@@ -16,8 +19,11 @@ from bs4 import BeautifulSoup
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 ARQUIVO_DADOS = "vagas.json"
+ARQUIVO_PENDENTES = "pendentes_ia.json"
 ARQUIVO_FEEDBACK = "feedback.json"
+ARQUIVO_ICS = "agenda.ics"
 REPO_GITHUB = "viniciusrochads-engmec/radar-vagas"
+SITE_URL = "https://viniciusrochads-engmec.github.io/radar-vagas/"
 HOJE_STR = datetime.now().strftime("%d/%m/%Y")
 
 HEADERS_HTTP = {
@@ -26,7 +32,31 @@ HEADERS_HTTP = {
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7"
 }
 
-CIDADES_ESTAGIO = ["rio de janeiro", "duque de caxias", "xerem", "belford roxo", "nova iguacu", "remoto", "home office"]
+# Malha Geográfica Completa: Baixada + Zona Norte (Eixo Maracanã/Fundão) + Centro/Porto + Zona Sul + Remoto
+LOCAIS_BAIXADA = [
+    "duque de caxias", "xerem", "campos eliseos", "nova iguacu", "belford roxo",
+    "sao joao de meriti", "nilopolis", "mesquita", "queimados", "mage",
+    "japeri", "paracambi", "seropedica", "itaguai", "baixada fluminense"
+]
+LOCAIS_ZONA_NORTE = [
+    "maracana", "tijuca", "vila isabel", "grajau", "andarai", "sao cristovao",
+    "benfica", "bonsucesso", "ilha do fundao", "fundao", "cidade universitaria",
+    "cenpes", "cepel", "del castilho", "maria da graca", "inhauma",
+    "engenho novo", "meier", "cachambi", "penha", "olaria", "ramos", "zona norte"
+]
+LOCAIS_CENTRO = [
+    "centro", "porto maravilha", "porto maravalley", "cidade nova", "santo cristo",
+    "gamboa", "saude", "castelo", "cinelandia", "lapa", "gloria", "flamengo",
+    "catete", "largo do machado"
+]
+LOCAIS_ZONA_SUL = [
+    "botafogo", "humaita", "jardim botanico", "laranjeiras", "cosme velho",
+    "gavea", "leblon", "ipanema", "copacabana", "urca", "sao conrado", "zona sul"
+]
+TODOS_LOCAIS_ESTAGIO = (
+    ["rio de janeiro", "rj", "remoto", "home office", "hibrido"]
+    + LOCAIS_BAIXADA + LOCAIS_ZONA_NORTE + LOCAIS_CENTRO + LOCAIS_ZONA_SUL
+)
 
 TERMOS_LIXO_NOTICIA = [
     "resultado final", "resultado preliminar", "lista preliminar", "homologacao",
@@ -50,11 +80,12 @@ REGEX_BLOQUEAR_PERFIL = re.compile(
     r"fisioterapia|nutricao|servico social|agritech|foodtech|educacao basica)\b"
 )
 
-REGEX_OUTROS_LOCAIS = re.compile(
+REGEX_OUTROS_ESTADOS = re.compile(
     r"\b(rondonia|vilhena|amazonia|ufpa|ufsm|puc-campinas|lajeado|uberlandia|"
     r"campina grande|rio verde|belo horizonte|salvador|curitiba|porto alegre|"
     r"florianopolis|recife|fortaleza|goiania|manaus|vitoria|maringa|londrina|"
-    r"joinville|blumenau|sorocaba|uva integra)\b"
+    r"joinville|blumenau|sorocaba|uva integra|santa catarina|minas gerais|parana|"
+    r"rio grande do sul|bahia|pernambuco|ceara)\b"
 )
 
 REGEX_ANOS_ANTIGOS_TITULO = re.compile(r"\b20(1[7-9]|2[0-4])\b")
@@ -68,7 +99,8 @@ TERMOS_AREA = [
     "confiabilidade", "gestao de ativos", "equipamentos rotativos", "vibracao",
     "integridade mecanica", "tubulacoes", "dutos", "comissionamento",
     "o&m", "operacao e manutencao", "subestacoes", "metrologia", "industrial",
-    "cad", "solidworks", "autocad", "qualidade", "processos"
+    "cad", "solidworks", "autocad", "qualidade", "processos", "naval", "offshore",
+    "oleo e gas", "petroleo", "refino", "nuclear", "siderurgia"
 ]
 
 EMPRESAS_ENERGIA_CHAVE = [
@@ -78,9 +110,10 @@ EMPRESAS_ENERGIA_CHAVE = [
     "atlas renewable", "elera", "comerc", "matrix energia", "origo",
     "2w ecobank", "alupar", "qair", "solatio", "echoenergia", "eneva",
     "taesa", "weg", "aeris", "equinor", "totalenergies", "prio", "braskem",
-    "vibra", "raizen", "ternium", "white martins", "eletrobras", "light",
+    "vibra", "raizen", "ternium", "white martins", "linde", "eletrobras", "light",
     "naturgy", "subsea7", "technipfmc", "modec", "sbm", "vestas", "siemens energy",
-    "ge vernova", "nordex", "lightsource"
+    "ge vernova", "nordex", "lightsource", "slb", "baker hughes", "vallourec",
+    "transpetro", "reduc", "nuclep", "inb"
 ]
 
 IGNORAR_LINKS = [
@@ -92,37 +125,42 @@ IGNORAR_LINKS = [
 
 FONTES_ORGAOS_PUBLICOS = [
     {"nome": "INMETRO (Campus Xerém)", "url": "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Duque de Caxias - RJ (Xerém)"},
-    {"nome": "INT (Inst. Nacional de Tecnologia - MCTI)", "url": "https://www.gov.br/int/pt-br/assuntos/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "IEN / CNEN (Engenharia Nuclear - Fundão)", "url": "https://www.gov.br/ien/pt-br", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "ANP (Petróleo, Gás e Biocombustíveis)", "url": "https://www.gov.br/anp/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "Finep (Inovação e Pesquisa - MCTI)", "url": "http://www.finep.gov.br/a-finep-externo/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "BNDES (Programa de Estágio)", "url": "https://www.bndes.gov.br/wps/portal/site/home/quem-somos/trabalhe-conosco/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "Eletronuclear (Setor Elétrico)", "url": "https://www.eletronuclear.gov.br/Quem-Somos/Paginas/Estagio.aspx", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "CEPEL (Pesquisa de Energia Elétrica)", "url": "https://www.cepel.br/trabalhe-conosco/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "EPE (Empresa de Pesquisa Energética)", "url": "https://www.epe.gov.br/pt/a-epe/trabalhe-na-epe", "cidade": "Rio de Janeiro - RJ (Centro)"},
+    {"nome": "INT (Inst. Nacional de Tecnologia - MCTI)", "url": "https://www.gov.br/int/pt-br/assuntos/estagio", "cidade": "Centro - RJ"},
+    {"nome": "IEN / CNEN (Engenharia Nuclear - Fundão)", "url": "https://www.gov.br/ien/pt-br", "cidade": "Ilha do Fundão - RJ"},
+    {"nome": "ANP (Petróleo, Gás e Biocombustíveis)", "url": "https://www.gov.br/anp/pt-br/acesso-a-informacao/servidores/estagio", "cidade": "Centro - RJ"},
+    {"nome": "Finep (Inovação e Pesquisa - MCTI)", "url": "http://www.finep.gov.br/a-finep-externo/estagio", "cidade": "Centro / Flamengo - RJ"},
+    {"nome": "BNDES (Programa de Estágio)", "url": "https://www.bndes.gov.br/wps/portal/site/home/quem-somos/trabalhe-conosco/estagio", "cidade": "Centro - RJ"},
+    {"nome": "Eletronuclear (Setor Elétrico)", "url": "https://www.eletronuclear.gov.br/Quem-Somos/Paginas/Estagio.aspx", "cidade": "Centro - RJ"},
+    {"nome": "CEPEL (Pesquisa de Energia Elétrica)", "url": "https://www.cepel.br/trabalhe-conosco/", "cidade": "Ilha do Fundão - RJ"},
+    {"nome": "EPE (Empresa de Pesquisa Energética)", "url": "https://www.epe.gov.br/pt/a-epe/trabalhe-na-epe", "cidade": "Centro - RJ"},
+    {"nome": "NUCLEP (Equipamentos Pesados - Itaguaí)", "url": "https://www.nuclep.gov.br/", "cidade": "Itaguaí - RJ (Baixada)"},
+    {"nome": "INB (Indústrias Nucleares do Brasil)", "url": "https://www.inb.gov.br/", "cidade": "Rio de Janeiro - RJ"},
+    {"nome": "Arsenal de Marinha / IPqM (Marinha)", "url": "https://www.marinha.mil.br/amrj/", "cidade": "Centro / Ilha do Governador - RJ"},
     {"nome": "CEDAE (Sistemas Fluidomecânicos)", "url": "https://cedae.com.br/", "cidade": "Rio de Janeiro - RJ"},
-    {"nome": "TRF2 (Tribunal Regional Federal 2ª Região)", "url": "https://www.trf2.jus.br/trf2/institucional/estagio", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "TJRJ (Tribunal de Justiça RJ)", "url": "https://www.tjrj.jus.br/web/guest/institucional/estagio", "cidade": "Rio de Janeiro - RJ"},
-    {"nome": "TRT-1 (Tribunal Regional do Trabalho RJ)", "url": "https://www.trt1.jus.br/web/guest/estagio", "cidade": "Rio de Janeiro - RJ"},
+    {"nome": "TRF2 (Tribunal Regional Federal 2ª Região)", "url": "https://www.trf2.jus.br/trf2/institucional/estagio", "cidade": "Centro - RJ"},
+    {"nome": "TJRJ (Tribunal de Justiça RJ)", "url": "https://www.tjrj.jus.br/web/guest/institucional/estagio", "cidade": "Centro - RJ"},
+    {"nome": "TRT-1 (Tribunal Regional do Trabalho RJ)", "url": "https://www.trt1.jus.br/web/guest/estagio", "cidade": "Centro - RJ"},
     {"nome": "Governo do Estado RJ (Trabalho e Estágio)", "url": "https://www.rj.gov.br/cidadao/servicos/trabalho-e-estagio/categoria/20", "cidade": "Rio de Janeiro - RJ"},
-    {"nome": "CGE-RJ (Controladoria Geral do Estado)", "url": "https://cge.rj.gov.br/programa-de-estagio/", "cidade": "Rio de Janeiro - RJ (Centro)"},
-    {"nome": "Prefeitura do Rio (IplanRio)", "url": "https://iplanrio.prefeitura.rio/", "cidade": "Rio de Janeiro - RJ"},
+    {"nome": "CGE-RJ (Controladoria Geral do Estado)", "url": "https://cge.rj.gov.br/programa-de-estagio/", "cidade": "Centro - RJ"},
+    {"nome": "Prefeitura do Rio (IplanRio)", "url": "https://iplanrio.prefeitura.rio/", "cidade": "Cidade Nova / Centro - RJ"},
     {"nome": "Prefeitura de Duque de Caxias", "url": "https://portal.duquedecaxias.rj.gov.br/", "cidade": "Duque de Caxias - RJ"},
     {"nome": "Prefeitura de Nova Iguaçu", "url": "https://www.novaiguacu.rj.gov.br/", "cidade": "Nova Iguaçu - RJ"},
-    {"nome": "IEL-RJ / FIRJAN (Estágios Industriais)", "url": "https://www.firjan.com.br/iel/", "cidade": "Rio de Janeiro / Baixada"},
+    {"nome": "IEL-RJ / FIRJAN (Estágios Industriais)", "url": "https://www.firjan.com.br/iel/", "cidade": "Maracanã / Baixada / RJ"},
     {"nome": "CIEE (Processos Seletivos Públicos)", "url": "https://portal.ciee.org.br/processos-seletivos-especiais/", "cidade": "Rio de Janeiro - RJ"},
     {"nome": "MUDES (Estágios RJ)", "url": "https://www.mudes.org.br/", "cidade": "Rio de Janeiro / Baixada"}
 ]
 
 FONTES_BOLSAS = [
-    {"nome": "CEFET/RJ (UFCIRJ) — Editais & SRI Intercâmbio", "url": "https://www.cefet-rj.br/index.php/editais-e-processos-seletivos", "cidade": "CEFET/RJ / Portugal"},
+    {"nome": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI", "url": "https://www.cefet-rj.br/index.php/editais-e-processos-seletivos", "cidade": "CEFET/RJ / Maracanã / Portugal"},
     {"nome": "DIPPG CEFET/RJ — PIBIC & Pesquisa", "url": "https://dippg.cefet-rj.br/", "cidade": "CEFET/RJ (UFCIRJ)"},
+    {"nome": "Fundação COPPETEC (UFRJ) — Bolsas & Projetos P&D", "url": "https://www.coppetec.coppe.ufrj.br/", "cidade": "Ilha do Fundão - RJ"},
     {"nome": "FAPERJ — Editais IC & Inovação (ITI)", "url": "https://www.faperj.br/?id=28.5.7", "cidade": "Estado do Rio de Janeiro"},
-    {"nome": "CNPq — Bolsas & Chamadas Públicas", "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict", "cidade": "Governo Federal / RJ"}
+    {"nome": "CNPq — Bolsas & Chamadas Públicas", "url": "https://www.gov.br/cnpq/pt-br/acesso-a-informacao/acoes-e-programas/programas/programas-ict", "cidade": "Governo Federal / RJ"},
+    {"nome": "CAPES — Programas Internacionais (BRAFITEC / Mobilidade)", "url": "https://www.gov.br/capes/pt-br/acesso-a-informacao/acoes-e-programas/bolsas/bolsas-e-auxilios-internacionais", "cidade": "Brasil / França / Europa"}
 ]
 
 FONTES_PREMIOS = [
-    {"nome": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos", "url": "https://www.crea-rj.org.br/premiocrea/", "cidade": "Rio de Janeiro - RJ", "hub_direto": True},
+    {"nome": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos", "url": "https://www.crea-rj.org.br/premiocrea/", "cidade": "Centro - RJ", "hub_direto": True},
     {"nome": "CNPq / FRM / Shell — Prêmio Jovem Cientista", "url": "https://jovemcientista.cnpq.br/projeto/premio-jovem-cientista", "cidade": "Nacional / Online", "hub_direto": True},
     {"nome": "CNPq — Portal de Prêmios Científicos", "url": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios", "cidade": "Nacional / Online", "hub_direto": False},
     {"nome": "DIPPG CEFET/RJ — JIPP / JIC / SEPEX", "url": "https://dippg.cefet-rj.br/jipp/", "cidade": "CEFET/RJ (UFCIRJ)", "hub_direto": True},
@@ -131,11 +169,11 @@ FONTES_PREMIOS = [
 ]
 
 FONTES_IMERSOES_UNIV = [
-    {"nome": "Parque Tecnológico da UFRJ — Editais & Escola de Inovação", "url": "https://www.parque.ufrj.br/editais/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "Parque Tecnológico da UFRJ — Imersões & Programas", "url": "https://www.parque.ufrj.br/noticias/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "COPPE / UFRJ — Escolas, Inovação & Editais", "url": "https://coppe.ufrj.br/", "cidade": "Rio de Janeiro - RJ (Fundão)"},
-    {"nome": "Instituto Gênesis PUC-Rio — Inovação & Desafios", "url": "https://www.genesis.puc-rio.br/", "cidade": "Rio de Janeiro - RJ"},
-    {"nome": "IME — Inst. Militar de Engenharia (Eventos & Prêmios)", "url": "https://www.ime.eb.mil.br/", "cidade": "Rio de Janeiro - RJ (Urca)"},
+    {"nome": "Parque Tecnológico da UFRJ — Editais & Escola de Inovação", "url": "https://www.parque.ufrj.br/editais/", "cidade": "Ilha do Fundão - RJ"},
+    {"nome": "Parque Tecnológico da UFRJ — Imersões & Programas", "url": "https://www.parque.ufrj.br/noticias/", "cidade": "Ilha do Fundão - RJ"},
+    {"nome": "COPPE / UFRJ — Escolas, Inovação & Editais", "url": "https://coppe.ufrj.br/", "cidade": "Ilha do Fundão - RJ"},
+    {"nome": "Instituto Gênesis PUC-Rio — Inovação & Desafios", "url": "https://www.genesis.puc-rio.br/", "cidade": "Gávea (Zona Sul) - RJ"},
+    {"nome": "IME — Inst. Militar de Engenharia (Eventos & Prêmios)", "url": "https://www.ime.eb.mil.br/", "cidade": "Urca (Zona Sul) - RJ"},
     {"nome": "LNCC (MCTI) — Escolas de Verão & Modelagem Computacional", "url": "https://www.gov.br/lncc/pt-br", "cidade": "Petrópolis - RJ / Online"},
     {"nome": "Inova Unicamp — Desafio Unicamp & Prêmios de Inovação", "url": "https://www.inova.unicamp.br/", "cidade": "Nacional / Unicamp"},
     {"nome": "Poli-USP — Inovação, Desafios & Escolas de Engenharia", "url": "https://www.poli.usp.br/", "cidade": "Nacional / USP"},
@@ -144,11 +182,13 @@ FONTES_IMERSOES_UNIV = [
 
 CERTIFICACOES_LATTES = [
     {"area": "Credly & Fabricantes", "selo": "ANSYS BADGE", "titulo": "ANSYS Innovation Courses — CFD (Fluent), Heat Transfer & FEA", "inst": "ANSYS Inc. (Oficial)", "mod": "EAD • Gratuito com Badge Verificado", "desc": "Física computacional de fluidos, transferência de calor e elementos finitos — base direta para pesquisa e Europa.", "link": "https://courses.ansys.com/"},
-    {"area": "Credly & Fabricantes", "selo": "CREDLY BADGE", "titulo": "Autodesk Learn & Certification — Inventor / Fusion (CAD/CAE)", "inst": "Autodesk (Oficial)", "mod": "EAD • Gratuito (Trilhas + Badge Credly)", "desc": "Modelagem paramétrica 3D, montagens mecânicas e preparação para credenciais oficiais Autodesk.", "link": "https://www.autodesk.com/learn"},
+    {"area": "Credly & Fabricantes", "selo": "CREDLY BADGE", "titulo": "Autodesk Learn & Certification — Inventor / Fusion 360 (CAD/CAE)", "inst": "Autodesk (Oficial)", "mod": "EAD • Gratuito (Trilhas + Badge Credly)", "desc": "Modelagem paramétrica 3D, montagens mecânicas, simulação estrutural e credenciais oficiais Autodesk.", "link": "https://www.autodesk.com/learn"},
     {"area": "Credly & Fabricantes", "selo": "MATHWORKS", "titulo": "MATLAB & Simulink Onramp + Métodos Numéricos", "inst": "MathWorks (Oficial)", "mod": "EAD • Gratuito com Certificado Verificável", "desc": "Aplicação direta em Cálculo Numérico, matrizes, EDOs e modelagem de sistemas térmicos/dinâmicos.", "link": "https://matlabacademy.mathworks.com/"},
+    {"area": "Credly & Fabricantes", "selo": "CAE / CFD", "titulo": "Altair University & OpenFOAM — Simulação Estrutural e Fluidos", "inst": "Altair Engineering / OpenFOAM Foundation", "mod": "EAD • Licença Estudante Gratuita + Cursos", "desc": "Otimização topológica, elementos finitos e CFD open-source para pesquisa científica sem custo de licença.", "link": "https://learn.altair.com/"},
     {"area": "Credly & Fabricantes", "selo": "CSWA PREP", "titulo": "MySolidWorks — Trilha Oficial de CAD 3D & Preparação CSWA", "inst": "Dassault Systèmes / SolidWorks", "mod": "EAD • Conta Estudante", "desc": "Projeto de peças, chapas, montagens e certificação industrial globalmente reconhecida (CSWA).", "link": "https://my.solidworks.com/training"},
-    {"area": "Programação (Credly)", "selo": "CREDLY BADGE", "titulo": "Python Essentials 1 & 2 (Python Institute / Cisco NetAcad)", "inst": "Cisco Networking Academy + OpenEDG", "mod": "EAD • 100% Gratuito com Badge Credly", "desc": "Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.", "link": "https://www.netacad.com/courses/python-essentials-1"},
-    {"area": "Programação (Credly)", "selo": "HARVARD CS50", "titulo": "CS50's Introduction to Programming with Python (CS50P)", "inst": "Harvard University (EUA)", "mod": "EAD • Gratuito com Certificado Oficial CS50", "desc": "Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.", "link": "https://cs50.harvard.edu/python/"},
+    {"area": "Programação & IA", "selo": "CREDLY BADGE", "titulo": "Python Essentials 1 & 2 (Python Institute / Cisco NetAcad)", "inst": "Cisco Networking Academy + OpenEDG", "mod": "EAD • 100% Gratuito com Badge Credly", "desc": "Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.", "link": "https://www.netacad.com/courses/python-essentials-1"},
+    {"area": "Programação & IA", "selo": "HARVARD CS50", "titulo": "CS50's Introduction to Programming with Python (CS50P)", "inst": "Harvard University (EUA)", "mod": "EAD • Gratuito com Certificado Oficial CS50", "desc": "Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.", "link": "https://cs50.harvard.edu/python/"},
+    {"area": "Programação & IA", "selo": "IBM / MSFT / NVIDIA", "titulo": "IBM SkillsBuild, Microsoft Learn & NVIDIA DLI (IA e Dados)", "inst": "IBM • Microsoft • NVIDIA Deep Learning Inst.", "mod": "EAD • Gratuito com Badges e Certificados", "desc": "Trilhas gratuitas de ciência de dados, nuvem e computação acelerada aplicadas à engenharia.", "link": "https://skillsbuild.org/students"},
     {"area": "Instituições de Elite", "selo": "ITA COURSERA", "titulo": "Cursos de Engenharia, Controle e Programação do ITA", "inst": "ITA — Inst. Tecnológico de Aeronáutica", "mod": "EAD • Gratuito via Auxílio Financeiro", "desc": "Cursos oficiais de professores do ITA com certificado nominal verificável para o Lattes.", "link": "https://www.coursera.org/ita"},
     {"area": "Instituições de Elite", "selo": "EUROPA", "titulo": "Solar Energy & Wind Energy Engineering (TU Delft / Polimi)", "inst": "TU Delft (Holanda) • Politecnico di Milano", "mod": "EAD • edX / Polimi Open Knowledge", "desc": "Dimensionamento fotovoltaico, aerodinâmica de turbinas eólicas e transição energética europeia.", "link": "https://www.edx.org/school/delftx"}
 ]
@@ -161,17 +201,81 @@ def normalizar(texto):
     return texto.translate(mapa).lower()
 
 
-def prazo_expirou(prazo_str):
+def classificar_regiao_e_tempo(texto_local):
+    """Identifica o eixo geográfico (Baixada, Zona Norte/Maracanã, Centro, Zona Sul, Remoto) e tempo estimado"""
+    norm = normalizar(texto_local)
+    if "remoto" in norm or "home office" in norm:
+        return "Remoto", "Remoto (0 min deslocamento)"
+    if any(b in norm for b in LOCAIS_BAIXADA):
+        cidade = formatar_cidade(texto_local)
+        return "Baixada Fluminense", f"{cidade} (~15–40 min)"
+    if any(z in norm for z in LOCAIS_ZONA_NORTE):
+        return "Zona Norte / Maracanã", f"{texto_local} (~35–50 min / Eixo Maracanã)"
+    if any(c in norm for c in LOCAIS_CENTRO):
+        return "Centro & Porto", f"{texto_local} (~45–60 min)"
+    if any(s in norm for s in LOCAIS_ZONA_SUL):
+        return "Zona Sul", f"{texto_local} (~60–75 min via Metrô)"
+    if "rio de janeiro" in norm or norm.strip() == "rj":
+        return "Rio de Janeiro (Geral)", "Rio de Janeiro - RJ (~45–65 min)"
+    return "Nacional / Online", texto_local
+
+
+def formatar_cidade(texto_local):
+    norm = normalizar(texto_local)
+    if "remoto" in norm or "home office" in norm:
+        return "Remoto"
+    if "xerem" in norm:
+        return "Duque de Caxias - RJ (Xerém)"
+    if "duque de caxias" in norm or "campos eliseos" in norm:
+        return "Duque de Caxias - RJ"
+    if "nova iguacu" in norm:
+        return "Nova Iguaçu - RJ"
+    if "belford roxo" in norm:
+        return "Belford Roxo - RJ"
+    if "sao joao de meriti" in norm:
+        return "São João de Meriti - RJ"
+    if "nilopolis" in norm:
+        return "Nilópolis - RJ"
+    if "mesquita" in norm:
+        return "Mesquita - RJ"
+    if "queimados" in norm:
+        return "Queimados - RJ"
+    if "itaguai" in norm:
+        return "Itaguaí - RJ"
+    if "mage" in norm:
+        return "Magé - RJ"
+    if "fundao" in norm or "cidade universitaria" in norm:
+        return "Ilha do Fundão - RJ"
+    if "maracana" in norm:
+        return "Maracanã - RJ"
+    if "tijuca" in norm:
+        return "Tijuca - RJ"
+    if "botafogo" in norm:
+        return "Botafogo - RJ"
+    if "gavea" in norm:
+        return "Gávea - RJ"
+    if "rio de janeiro" in norm:
+        return "Rio de Janeiro - RJ"
+    return texto_local
+
+
+def calcular_dias_restantes(prazo_str):
+    """Retorna dias inteiros até a data limite (negativo se venceu) ou None se não houver data"""
     if not prazo_str:
-        return False
+        return None
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", prazo_str)
     if not m:
-        return False
+        return None
     try:
         dt = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))).date()
-        return dt < datetime.now().date()
+        return (dt - datetime.now().date()).days
     except ValueError:
-        return False
+        return None
+
+
+def prazo_expirou(prazo_str):
+    dias = calcular_dias_restantes(prazo_str)
+    return dias is not None and dias < 0
 
 
 def dias_desde(data_str):
@@ -189,15 +293,14 @@ def baixar_url_seguro(url, timeout=15):
         return requests.get(url, headers=HEADERS_HTTP, timeout=timeout, allow_redirects=True, verify=False)
 
 
-def carregar_feedback():
-    if os.path.exists(ARQUIVO_FEEDBACK):
+def carregar_json(caminho, padrao):
+    if os.path.exists(caminho):
         try:
-            with open(ARQUIVO_FEEDBACK, "r", encoding="utf-8") as f:
-                dados = json.load(f)
-                return {"liked": dados.get("liked", []), "disliked": dados.get("disliked", [])}
+            with open(caminho, "r", encoding="utf-8") as f:
+                return json.load(f)
         except Exception as e:
-            print(f"Aviso ao ler feedback.json: {e}")
-    return {"liked": [], "disliked": []}
+            print(f"Aviso ao ler {caminho}: {e}")
+    return padrao
 
 
 def eh_valido_basico(titulo, link="", checar_local=False):
@@ -211,26 +314,9 @@ def eh_valido_basico(titulo, link="", checar_local=False):
         return False
     if REGEX_BLOQUEAR_PERFIL.search(norm_t):
         return False
-    if checar_local and REGEX_OUTROS_LOCAIS.search(f"{norm_t} {norm_l}"):
+    if checar_local and REGEX_OUTROS_ESTADOS.search(f"{norm_t} {norm_l}"):
         return False
     return True
-
-
-def formatar_cidade(texto_local):
-    norm = normalizar(texto_local)
-    if "remoto" in norm or "home office" in norm:
-        return "Remoto"
-    if "duque de caxias" in norm or "xerem" in norm:
-        return "Duque de Caxias - RJ"
-    if "nova iguacu" in norm:
-        return "Nova Iguaçu - RJ"
-    if "belford roxo" in norm:
-        return "Belford Roxo - RJ"
-    if "rio de janeiro" in norm:
-        return "Rio de Janeiro - RJ"
-    if "sao paulo" in norm:
-        return "São Paulo - SP"
-    return texto_local
 
 
 def extrair_metadados(texto_completo):
@@ -357,7 +443,6 @@ async def _ler_vetrio_async(api_id, api_hash, session_str):
                     "anexo_b64": img_b64,
                     "anexo_mime": "image/jpeg" if img_b64 else None
                 })
-    print(f"VETRio: {len(achados)} vagas de Engenharia capturadas ({sum(1 for a in achados if a.get('anexo_b64'))} com imagem para visão da IA).")
     return achados
 
 
@@ -366,12 +451,15 @@ def buscar_vetrio_telegram():
     api_hash = os.environ.get("TG_API_HASH")
     session_str = os.environ.get("TG_SESSION")
     if not (api_id and api_hash and session_str):
-        return []
+        return [], {"fonte": "VETRio (Telegram)", "status": "Inativo", "qtd": 0, "detalhe": "Secrets TG_* ausentes"}
     try:
-        return asyncio.run(_ler_vetrio_async(api_id, api_hash, session_str))
+        itens = asyncio.run(_ler_vetrio_async(api_id, api_hash, session_str))
+        com_img = sum(1 for a in itens if a.get("anexo_b64"))
+        print(f"VETRio: {len(itens)} vagas capturadas ({com_img} com imagem).")
+        return itens, {"fonte": "VETRio (Telegram)", "status": "OK", "qtd": len(itens), "detalhe": f"{com_img} com imagem"}
     except Exception as e:
-        print(f"Aviso Telethon VETRio: {e}")
-        return []
+        print(f"ERRO Telethon VETRio: {e}")
+        return [], {"fonte": "VETRio (Telegram)", "status": "Erro", "qtd": 0, "detalhe": f"{type(e).__name__}: {str(e)[:60]}"}
 
 
 def buscar_gupy():
@@ -403,7 +491,7 @@ def buscar_gupy():
                 norm_cid = normalizar(cid)
                 busca = normalizar(f"{titulo} {desc} {emp}")
                 eh_est = any(k in norm_tit for k in ["estagi", "intern"]) or v.get("type") == "vacancy_type_internship"
-                eh_local = any(c in norm_cid for c in CIDADES_ESTAGIO)
+                eh_local = any(c in norm_cid for c in TODOS_LOCAIS_ESTAGIO) and not REGEX_OUTROS_ESTADOS.search(norm_cid)
                 eh_area = any(t in busca for t in TERMOS_AREA)
                 if eh_est and eh_local and eh_area and eh_valido_basico(titulo):
                     eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica"] + EMPRESAS_ENERGIA_CHAVE)
@@ -422,8 +510,9 @@ def buscar_gupy():
         except Exception as e:
             erros += 1
             print(f"  [Gupy erro] '{q}': {type(e).__name__}")
-    print(f"Gupy Portal v1: {len(encontradas)} vagas no RJ/Baixada/Remoto encontradas ({erros} erros).")
-    return encontradas
+    status = "Erro" if erros == len(consultas) else ("Alerta" if erros > 0 else "OK")
+    print(f"Gupy Portal v1: {len(encontradas)} vagas encontradas ({erros} erros).")
+    return encontradas, {"fonte": "Gupy Portal", "status": status, "qtd": len(encontradas), "detalhe": f"{erros} falhas HTTP" if erros else "Operacional"}
 
 
 def montar_bloco_aprendizado(feedback):
@@ -461,7 +550,6 @@ def montar_bloco_aprendizado(feedback):
 
 
 def balancear_candidatos(candidatos):
-    """Garante espaço justo para Estágios, Bolsas, Prêmios e Imersões Universitárias"""
     limites_cat = {
         "Imersões & Escolas Universitárias": 12,
         "Prêmios Científicos & Inovação": 10,
@@ -483,7 +571,7 @@ def balancear_candidatos(candidatos):
         cont_cat[cat] = cont_cat.get(cat, 0) + 1
     print(
         f"Cota balanceada p/ IA -> Estágios: {cont_aba['estagios']} | Bolsas: {cont_aba['bolsas']} | "
-        f"Prêmios/Imersões/Desafios: {cont_aba['desafios']} (Imersões: {cont_cat.get('Imersões & Escolas Universitárias', 0)})"
+        f"Prêmios/Imersões/Desafios: {cont_aba['desafios']}"
     )
     return saida
 
@@ -502,14 +590,17 @@ def limpar_selo(selo, categoria):
 
 
 def auditar_lote_com_ia(candidatos, feedback):
+    """Audita candidatos em lotes; se um lote falhar (503/429), guarda os itens em pendentes_ia.json em vez de descartar"""
     api_key = os.environ.get("GEMINI_API_KEY")
     aprovados = []
     reprovados_links = set()
+    nao_verificados = []
+
     if not candidatos:
-        return [], reprovados_links
+        return [], reprovados_links, nao_verificados
     if not api_key:
         print("ERRO: GEMINI_API_KEY não encontrada nos Secrets.")
-        return [], reprovados_links
+        return [], reprovados_links, candidatos
 
     links_rejeitados = {i.get("link", "") for i in feedback.get("disliked", [])}
     bloco_aprendizado = montar_bloco_aprendizado(feedback)
@@ -517,7 +608,6 @@ def auditar_lote_com_ia(candidatos, feedback):
     preparados = []
     for c in balancear_candidatos(candidatos):
         if not c.get("link") or c["link"] in links_rejeitados:
-            print(f"[OCULTADO PELO FEEDBACK] {c['titulo'][:50]}")
             continue
         texto_real = c.get("texto_bruto", "")
         url_final = c["link"]
@@ -554,24 +644,25 @@ def auditar_lote_com_ia(candidatos, feedback):
         lote = preparados[inicio:inicio + 4]
         prompt_cab = (
             f"Hoje é {HOJE_STR}. Você é o curador pessoal e auditor ULTRA-RIGOROSO de oportunidades de Vinicius Rocha da Silva.\n"
-            f"PERFIL OFICIAL: Estudante de Engenharia Mecânica na UFCIRJ / CEFET-RJ (Campus Nova Iguaçu), residente em Duque de Caxias - RJ. "
+            f"PERFIL OFICIAL: Estudante de Engenharia Mecânica na UFCIRJ / CEFET-RJ (Campus Nova Iguaçu, com previsão de transferência para o Campus Maracanã), residente em Duque de Caxias - RJ. "
             f"Período acadêmico: concluindo o 2º período em 23/12/2026 e entrando no 3º período em janeiro/2027 (já cursando Mecânica Técnica, Cálculo Numérico, Metrologia e Física II; aprovado em Ciência dos Materiais, Programação I/II e Desenho Mecânico). "
             f"Disponibilidade: TURNO DA MANHÃ LIVRE (aulas seg-sex das 12h50 às 19h55; férias livres entre fim de dezembro e fevereiro).\n"
-            f"Foco máximo: estágios no RJ, Duque de Caxias (Xerém), Nova Iguaçu, Belford Roxo ou Remoto voltados a Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção; "
-            f"Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq), Mobilidade Internacional (Portugal/Europa), Prêmios Científicos/Inovação (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, ABCM) "
-            f"E PROGRAMAS DE IMERSÃO / ESCOLAS DE FÉRIAS / DEEP DIVES / DESAFIOS DE UNIVERSIDADES DE PONTA (Parque Tecnológico da UFRJ, COPPE, PUC-Rio, IME, LNCC, USP/Poli, Inova Unicamp, ITA, Porto Maravalley, Firjan) abertos a graduandos de outras instituições.\n"
+            f"ÁREA GEOGRÁFICA ACEITA PARA ESTÁGIOS: Toda a Baixada Fluminense (Duque de Caxias/Xerém, Nova Iguaçu, Belford Roxo, São João de Meriti, Nilópolis, Mesquita, Queimados, Magé, Itaguaí), Zona Norte / Eixo Maracanã / Ilha do Fundão, Centro / Porto Maravilha, Zona Sul (acesso metrô) ou Remoto.\n"
+            f"Foco técnico: Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Confiabilidade, Termofluidos, CFD, Projetos/Manutenção, Óleo & Gás/Nuclear; "
+            f"Iniciação Científica/Tecnológica (PIBIC, FAPERJ IC/ITI, CNPq, COPPETEC), Mobilidade Internacional (Portugal/França/Europa), Prêmios Científicos/Inovação (CREA-RJ, Jovem Cientista, Finep, JIPP, CREEM, ABCM) "
+            f"e Programas de Imersão / Escolas de Férias / Desafios de universidades de ponta (Parque UFRJ, COPPE, PUC-Rio, IME, LNCC, USP, Unicamp, ITA) abertos a externos.\n"
             f"{bloco_aprendizado}\n"
             f"REGRAS RÍGIDAS DE AUDITORIA:\n"
             f"1. IMAGENS E PDFs ANEXOS: Quando houver imagem (vaga VETRio) ou PDF anexado logo abaixo de um ITEM, LEIA o conteúdo visual para extrair local, período, atividades, bolsa e prazo. NÃO reprove por 'link encurtado' se a imagem trouxer os detalhes.\n"
             f"2. DATAS REAIS: Compare TODA data limite com HOJE ({HOJE_STR}). Se encerrou antes de {HOJE_STR}, marque aprovado=false. Se for edital sem confirmação de prazo >= {HOJE_STR}, fluxo contínuo ou janela 2027, marque aprovado=false.\n"
-            f"3. PERÍODO & TRANSIÇÃO 2027: Como 2026.2 encerra em 23/12/2026, CONSIDERE O ESTUDANTE ELEGÍVEL para qualquer vaga, bolsa, imersão ou edital (inclusive FAPERJ IC/ITI e CNPq) que exija a partir do 1º, 2º OU 3º período — NUNCA reprove por exigir 'a partir do 3º período'. REPROVE apenas exigências a partir do 4º/5º/6º/7º/8º período ou estágio presencial exclusivamente à tarde.\n"
-            f"4. IMERSÕES & PROGRAMAS DE OUTRAS UNIVERSIDADES: APROVE programas de imersão, deep dives (ex.: TechnipFMC/Parque UFRJ), escolas de verão/férias, desafios de inovação e prêmios universitários (UFRJ, COPPE, PUC-Rio, IME, LNCC, USP, Unicamp, ITA) se aceitarem estudantes externos de graduação em Engenharia e forem no RJ, online/híbrido ou imersão curta de férias/premiação nacional. REPROVE se for restrito apenas a alunos internos daquela universidade.\n"
-            f"5. REPROVE páginas genéricas de índice/menu, notícias de vencedores/resultados, pós-graduação exclusiva e áreas sem relação (Civil pura, Naval pura, Saúde, Direito, Artesanato).\n"
+            f"3. PERÍODO & TRANSIÇÃO 2027: Como 2026.2 encerra em 23/12/2026, CONSIDERE O ESTUDANTE ELEGÍVEL para qualquer vaga, bolsa, imersão ou edital (inclusive FAPERJ IC/ITI, CNPq e COPPETEC) que exija a partir do 1º, 2º OU 3º período — NUNCA reprove por exigir 'a partir do 3º período'. REPROVE apenas exigências a partir do 4º/5º/6º/7º/8º período ou estágio presencial exclusivamente à tarde.\n"
+            f"4. IMERSÕES & PROGRAMAS UNIVERSITÁRIOS: APROVE programas de imersão, deep dives, escolas de verão/férias, desafios de inovação e prêmios universitários (UFRJ, COPPE, PUC-Rio, IME, LNCC, USP, Unicamp, ITA) se aceitarem externos de graduação em Engenharia e forem no RJ, online/híbrido ou imersão curta de férias/premiação nacional.\n"
+            f"5. REPROVE páginas genéricas de índice/menu, notícias de vencedores/resultados, pós-graduação exclusiva e áreas sem relação (Civil pura, Saúde, Direito, Artesanato).\n"
             f"6. PONDERAÇÃO: Aplique os feedbacks do usuário respeitando o peso (ponderar/futuro/bloquear).\n"
-            f"7. GRANDE CHANCE (destaque=true): Marque true para oportunidades muito fortes na área de Mecânica/Renováveis/Termofluidos/P&D, imersões corporativas/universitárias de engenharia com premiação ou peso alto no Lattes (ex.: Parque UFRJ, COPPE, USP, Unicamp, ITA, IME, LNCC, ABCM, CREA-RJ). Em 'selo_destaque', escolha UMA etiqueta curta (máx. 20 caracteres), como 'IMERSÃO DE ELITE', 'OURO NO LATTES', 'ENERGIA RENOVÁVEL' ou 'ALTA ADERÊNCIA' (NUNCA escreva a palavra 'ou').\n"
+            f"7. GRANDE CHANCE (destaque=true): Marque true para oportunidades muito fortes na área de Mecânica/Renováveis/Termofluidos/P&D, imersões corporativas/universitárias ou prêmios de alto impacto no Lattes. Em 'selo_destaque', escolha UMA etiqueta curta (máx. 20 caracteres), como 'IMERSÃO DE ELITE', 'OURO NO LATTES', 'ENERGIA RENOVÁVEL' ou 'ALTA ADERÊNCIA' (NUNCA escreva a palavra 'ou').\n"
             f"8. PRAZO E RESUMO: Em 'prazo', coloque 'Até DD/MM/AAAA' ou 'Fluxo contínuo'. Em 'resumo', escreva 1 a 2 frases curtas (máx. 165 caracteres) explicando o escopo ou premiação.\n\n"
             f"Retorne APENAS um JSON array válido:\n"
-            f'[{{"idx": 0, "aprovado": true, "destaque": false, "selo_destaque": "IMERSÃO DE ELITE", "resumo": "Resumo concreto curto", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "período/curso", "bolsa_premio": "valor/prêmio ou Consultar", "local": "cidade/Remoto/Online", "motivo": "motivo curto"}}]\n'
+            f'[{{"idx": 0, "aprovado": true, "destaque": false, "selo_destaque": "OURO NO LATTES", "resumo": "Resumo concreto curto", "prazo": "Até DD/MM/AAAA ou Fluxo contínuo", "requisito": "período/curso", "bolsa_premio": "valor/prêmio ou Consultar", "local": "bairro/cidade/Remoto/Online", "motivo": "motivo curto"}}]\n'
         )
 
         parts = [{"text": prompt_cab}]
@@ -629,12 +720,15 @@ def auditar_lote_com_ia(candidatos, feedback):
                     tag_log = "★ GRANDE CHANCE" if eh_destaque else "APROVADO"
                     print(f"[{tag_log}] {item['titulo'][:55]} -> {v.get('motivo')}")
                     sal_rx, per_rx, prz_rx = item["fallback"]
+                    loc_bruto = v.get("local") or item["local"]
+                    regiao, loc_com_tempo = classificar_regiao_e_tempo(loc_bruto)
                     aprovados.append({
                         "aba": item["aba"],
                         "categoria": item["categoria"],
                         "titulo": item["titulo"],
                         "empresa": item["empresa"],
-                        "local": v.get("local") or item["local"],
+                        "regiao": regiao,
+                        "local": loc_com_tempo,
                         "periodo": v.get("requisito") or per_rx,
                         "salario": v.get("bolsa_premio") or sal_rx,
                         "prazo": v.get("prazo") or prz_rx,
@@ -645,18 +739,24 @@ def auditar_lote_com_ia(candidatos, feedback):
                         "data": HOJE_STR
                     })
             except Exception as e:
-                print(f"Erro ao interpretar JSON do Gemini: {e}")
-        elif resp is not None:
-            print(f"Erro Gemini HTTP {resp.status_code}: {resp.text[:160]}")
+                print(f"Erro ao interpretar JSON do Gemini (salvando lote na válvula): {e}")
+                for item in lote:
+                    item.pop("anexo_b64", None)
+                    nao_verificados.append(item)
+        else:
+            code = resp.status_code if resp is not None else "Timeout"
+            print(f"[VÁLVULA ANTI-503] Lote salvo como não verificado ({code}) para tentar na próxima rodada.")
+            for item in lote:
+                item.pop("anexo_b64", None)
+                nao_verificados.append(item)
 
         time.sleep(3)
 
     aprovados.sort(key=lambda x: not x.get("destaque", False))
-    return aprovados, reprovados_links
+    return aprovados, reprovados_links, nao_verificados
 
 
 def mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback):
-    """Mantém cards já aprovados enquanto o prazo não vencer e o usuário não recusar"""
     links_rejeitados = {i.get("link", "") for i in feedback.get("disliked", [])}
     links_curtidos = {i.get("link", "") for i in feedback.get("liked", [])}
 
@@ -676,6 +776,10 @@ def mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback):
         if not tem_data_futura and lnk not in links_curtidos and dias_desde(v.get("data", "")) > 21:
             print(f"[ANTIGO >21d] Removendo fluxo contínuo antigo: {v.get('titulo', '')[:50]}")
             continue
+        if not v.get("regiao"):
+            reg, loc_t = classificar_regiao_e_tempo(v.get("local", ""))
+            v["regiao"] = reg
+            v["local"] = loc_t
         mapa[lnk] = v
         mantidas += 1
 
@@ -686,20 +790,26 @@ def mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback):
 
     finais = list(mapa.values())
     finais.sort(key=lambda x: (not x.get("destaque", False), x.get("link", "") not in links_curtidos))
-    print(f"Persistência: {mantidas} cards preservados de rodadas anteriores | {len(finais)} ativos no site.")
+    print(f"Persistência: {mantidas} cards preservados | {len(finais)} ativos no site.")
     return finais
 
 
-def coletar_candidatos():
-    candidatos = []
+def coletar_candidatos(pendentes_anteriores):
+    candidatos = list(pendentes_anteriores)
+    saude = []
 
     # 1. Gupy Portal v1
-    candidatos += buscar_gupy()
+    vagas_gupy, st_gupy = buscar_gupy()
+    candidatos += vagas_gupy
+    saude.append(st_gupy)
 
     # 2. Canal Privado VETRio no Telegram (com visão de imagens)
-    candidatos += buscar_vetrio_telegram()
+    vagas_vetrio, st_vetrio = buscar_vetrio_telegram()
+    candidatos += vagas_vetrio
+    saude.append(st_vetrio)
 
     # 3. Nube (Eng. Mecânica RJ & Baixada)
+    vagas_nube = []
     try:
         resp = baixar_url_seguro("https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica", timeout=12)
         if resp.status_code == 200:
@@ -708,17 +818,22 @@ def coletar_candidatos():
                 if "/detalhes-vaga/" in a["href"]:
                     txt = a.get_text(" | ", strip=True)
                     norm = normalizar(f"{txt} {a['href']}")
-                    if any(c in norm for c in CIDADES_ESTAGIO) and eh_valido_basico(txt, a["href"]):
+                    if any(c in norm for c in TODOS_LOCAIS_ESTAGIO) and not REGEX_OUTROS_ESTADOS.search(norm) and eh_valido_basico(txt, a["href"]):
                         link = a["href"] if a["href"].startswith("http") else f"https://www.nube.com.br{a['href']}"
-                        candidatos.append({"aba": "estagios", "categoria": "Agentes (Nube/MUDES/CIEE)", "titulo": txt[:120], "empresa": "Nube — Eng. Mecânica", "local": formatar_cidade(norm), "link": link})
-    except Exception:
-        pass
+                        vagas_nube.append({"aba": "estagios", "categoria": "Agentes (Nube/MUDES/CIEE)", "titulo": txt[:120], "empresa": "Nube — Eng. Mecânica", "local": formatar_cidade(norm), "link": link})
+        saude.append({"fonte": "Nube Mecânica", "status": "OK", "qtd": len(vagas_nube), "detalhe": "Operacional"})
+    except Exception as e:
+        saude.append({"fonte": "Nube Mecânica", "status": "Erro", "qtd": 0, "detalhe": type(e).__name__})
+    candidatos += vagas_nube
 
     # 4. Órgãos Federais, Estaduais, Municipais e Institutos
+    vagas_org = []
+    erros_org = 0
     for f in FONTES_ORGAOS_PUBLICOS:
         try:
             resp = baixar_url_seguro(f["url"], timeout=10)
             if resp.status_code != 200:
+                erros_org += 1
                 continue
             soup = BeautifulSoup(resp.text, "html.parser")
             achados = 0
@@ -727,14 +842,17 @@ def coletar_candidatos():
                 norm = normalizar(txt)
                 href = urllib.parse.urljoin(f["url"], a["href"])
                 if 12 <= len(txt) <= 180 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and any(t in norm for t in ["estagio", "estagiario", "edital", "processo seletivo", "selecao", "engenharia", "mecanica", "inscricoes"]) and eh_valido_basico(txt, href):
-                    candidatos.append({"aba": "estagios", "categoria": "Órgãos Públicos & Estatais", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
+                    vagas_org.append({"aba": "estagios", "categoria": "Órgãos Públicos & Estatais", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
                     achados += 1
                     if achados >= 2:
                         break
         except Exception:
-            pass
+            erros_org += 1
+    candidatos += vagas_org
+    saude.append({"fonte": "Órgãos Públicos & Estatais", "status": "OK" if erros_org < len(FONTES_ORGAOS_PUBLICOS) else "Erro", "qtd": len(vagas_org), "detalhe": f"{len(FONTES_ORGAOS_PUBLICOS)-erros_org}/{len(FONTES_ORGAOS_PUBLICOS)} portais ativos"})
 
-    # 5. Bolsas Graduação & Mobilidade
+    # 5. Bolsas Graduação, COPPETEC, Transferência & Mobilidade
+    vagas_bol = []
     for f in FONTES_BOLSAS:
         try:
             resp = baixar_url_seguro(f["url"], timeout=10)
@@ -746,18 +864,21 @@ def coletar_candidatos():
                 txt = a.get_text(" ", strip=True)
                 norm = normalizar(txt)
                 href = urllib.parse.urljoin(f["url"], a["href"])
-                eh_grad = any(p in norm for p in ["pibic", "pibit", "iniciacao", "bolsa", "graduacao", "intercambio", "dupla diplomacao", "mobilidade", "portugal", "assistencia estudantil", "extensao", "monitoria", "brafitec", "erasmus"])
+                eh_grad = any(p in norm for p in ["pibic", "pibit", "iniciacao", "bolsa", "graduacao", "intercambio", "dupla diplomacao", "mobilidade", "portugal", "assistencia estudantil", "extensao", "monitoria", "brafitec", "erasmus", "transferencia", "projeto", "pesquisa"])
                 tem_ab = any(k in norm for k in ["edital", "chamada", "abertura", "inscric", "selecao", "2026", "2027"])
                 if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and eh_grad and tem_ab and eh_valido_basico(txt, href):
                     eh_mob = any(m in norm for m in ["intercambio", "dupla diplomacao", "mobilidade", "portugal", "exterior", "brafitec", "erasmus"])
-                    candidatos.append({"aba": "bolsas", "categoria": "Mobilidade & Subsistência Exterior" if eh_mob else "PIBIC / FAPERJ / CNPq", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
+                    vagas_bol.append({"aba": "bolsas", "categoria": "Mobilidade & Subsistência Exterior" if eh_mob else "PIBIC / FAPERJ / CNPq", "titulo": txt, "empresa": f["nome"], "local": f["cidade"], "link": href})
                     achados += 1
                     if achados >= 3:
                         break
         except Exception:
             pass
+    candidatos += vagas_bol
+    saude.append({"fonte": "Bolsas & Fomento", "status": "OK", "qtd": len(vagas_bol), "detalhe": f"{len(FONTES_BOLSAS)} portais"})
 
-    # 6. Imersões, Escolas de Férias & Desafios de Universidades de Ponta (UFRJ, COPPE, PUC-Rio, IME, LNCC, USP, Unicamp, ITA)
+    # 6. Imersões, Escolas de Férias & Universidades de Ponta
+    vagas_ime = []
     gatilhos_imersao = [
         "imersao", "deep dive", "escola de inovacao", "escola de verao", "verao", "ferias",
         "bootcamp", "desafio", "hackathon", "premio", "edital", "inscric", "inovacao",
@@ -775,7 +896,7 @@ def coletar_candidatos():
                 norm = normalizar(txt)
                 href = urllib.parse.urljoin(f["url"], a["href"])
                 if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and any(k in norm for k in gatilhos_imersao) and eh_valido_basico(txt, href):
-                    candidatos.append({
+                    vagas_ime.append({
                         "aba": "desafios",
                         "categoria": "Imersões & Escolas Universitárias",
                         "titulo": txt,
@@ -788,12 +909,15 @@ def coletar_candidatos():
                         break
         except Exception:
             pass
+    candidatos += vagas_ime
+    saude.append({"fonte": "Hubs Universitários", "status": "OK", "qtd": len(vagas_ime), "detalhe": f"{len(FONTES_IMERSOES_UNIV)} hubs"})
 
     # 7. Portais Oficiais de Prêmios Científicos, Inovação & Congressos
+    vagas_prm = []
     for f in FONTES_PREMIOS:
         try:
             if f.get("hub_direto"):
-                candidatos.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": f["nome"], "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": f["url"]})
+                vagas_prm.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": f["nome"], "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": f["url"]})
             resp = baixar_url_seguro(f["url"], timeout=10)
             if resp.status_code != 200:
                 continue
@@ -803,24 +927,25 @@ def coletar_candidatos():
                 txt = a.get_text(" ", strip=True)
                 norm = normalizar(txt)
                 href = urllib.parse.urljoin(f["url"], a["href"])
-                tem_gatilho = any(k in norm for k in ["premio", "edital", "regulamento", "inscric", "submiss", "creem", "cobem", "conem", "jipp", "inovacao", "chamada", "2026", "2027"])
+                tem_gatilho = any(k in norm for k in ["premio", "edital", "regulamento", "inscric", "submiss", "creem", "cobem", "conem", "cbens", "jipp", "inovacao", "chamada", "2026", "2027"])
                 if 14 <= len(txt) <= 190 and href.startswith("http") and not any(ig in normalizar(f"{txt} {href}") for ig in IGNORAR_LINKS) and tem_gatilho and eh_valido_basico(txt, href):
-                    candidatos.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": txt, "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": href})
+                    vagas_prm.append({"aba": "desafios", "categoria": "Prêmios Científicos & Inovação", "titulo": txt, "empresa": f["nome"].split("—")[0].strip(), "local": f["cidade"], "link": href})
                     achados += 1
                     if achados >= 2:
                         break
         except Exception:
             pass
+    candidatos += vagas_prm
 
-    # 8. Radar RSS (Energia + Bolsas + Imersões/Escolas Universitárias + Prêmios + Desafios)
+    # 8. Radar RSS
+    vagas_rss = []
     consultas_rss = [
         ('("Rio Energy" OR "ENGIE" OR "TAG" OR "EDP Renewables" OR "EDF Power Solutions" OR "Lightsource bp" OR "Statkraft" OR "Vestas" OR "Siemens Energy" OR "GE Vernova") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Renováveis", "Rio de Janeiro / Remoto", True),
-        ('("Elecnor" OR "MDC Energia" OR "AXIA Energia" OR "Casa dos Ventos" OR "Green Solar" OR "BYD Energy" OR "Huawei Digital Power" OR "Canadian Solar") "estágio" ("engenharia" OR "mecânica" OR "solar") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:14d', "estagios", "Energia Solar & Eólica", "Radar Energia & Integradores", "Rio de Janeiro / Baixada", True),
-        ('("Santander Open Academy" OR "IAESTE" OR "intercâmbio" OR "mobilidade") "graduação" ("inscrições abertas" OR "edital") when:14d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Portugal / Europa", False),
-        ('("Parque Tecnológico da UFRJ" OR "Escola de Inovação" OR "COPPE" OR "TechnipFMC" OR "PUC-Rio" OR "IME" OR "LNCC" OR "Porto Maravalley" OR "Firjan SENAI") ("imersão" OR "deep dive" OR "escola de verão" OR "curso de férias" OR "desafio" OR "prêmio") ("engenharia" OR "graduação" OR "energia" OR "inovação") ("inscrições abertas" OR "edital") when:21d', "desafios", "Imersões & Escolas Universitárias", "Imersão / Hub Universitário RJ", "Rio de Janeiro / Online", False),
+        ('("REDUC" OR "Transpetro" OR "Braskem" OR "White Martins" OR "Linde" OR "Elecnor" OR "Equinor" OR "TotalEnergies" OR "Vallourec" OR "NUCLEP") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "manutenção") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "Itaguaí") when:14d', "estagios", "Indústria & Engenharia", "Polo Industrial Caxias / RJ", "Duque de Caxias / RJ", True),
+        ('("Santander Open Academy" OR "IAESTE" OR "BRAFITEC" OR "DAAD RISE" OR "Mitacs Globalink" OR "intercâmbio") "graduação" ("inscrições abertas" OR "edital" OR "chamada") when:14d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Exterior", False),
+        ('("Parque Tecnológico da UFRJ" OR "Escola de Inovação" OR "COPPE" OR "TechnipFMC" OR "PUC-Rio" OR "IME" OR "LNCC" OR "Porto Maravalley" OR "Firjan SENAI") ("imersão" OR "deep dive" OR "escola de verão" OR "curso de férias" OR "desafio" OR "prêmio") ("engenharia" OR "graduação" OR "energia" OR "inovação") ("inscrições abertas" OR "edital") when:21d', "desafios", "Imersões & Escolas Universitárias", "Imersão / Hub Universitário RJ", "Ilha do Fundão / RJ", False),
         ('("Poli-USP" OR "USP" OR "Inova Unicamp" OR "Desafio Unicamp" OR "ITA" OR "UFMG" OR "UFF" OR "UERJ") ("imersão" OR "escola de verão" OR "desafio" OR "prêmio" OR "bootcamp" OR "maratona") ("engenharia" OR "inovação" OR "energia" OR "tecnologia") ("inscrições abertas" OR "edital") when:21d', "desafios", "Imersões & Escolas Universitárias", "Programa / Prêmio Universitário", "Nacional / Online", False),
-        ('("Prêmio CREA-RJ" OR "Prêmio CREA" OR "Prêmio Jovem Cientista" OR "Prêmio Finep" OR "Prêmio Mercosul" OR "Prêmio de Inovação") ("inscrições abertas" OR "edital" OR "regulamento" OR "submissão") when:21d', "desafios", "Prêmios Científicos & Inovação", "Premiação Científica / Inovação", "RJ / Nacional", False),
-        ('("prêmio universitário" OR "prêmio de engenharia" OR "CREEM" OR "JIPP CEFET" OR "Catalisa ICT") ("inscrições abertas" OR "edital" OR "chamada" OR "submissão") when:21d', "desafios", "Prêmios Científicos & Inovação", "Premiação & Congresso", "RJ / Nacional", False),
+        ('("Prêmio CREA-RJ" OR "Prêmio Jovem Cientista" OR "Prêmio Finep" OR "CREEM" OR "COBEM" OR "CONEM" OR "CBENS" OR "Rio Oil") ("inscrições abertas" OR "edital" OR "submissão" OR "chamada") when:21d', "desafios", "Prêmios Científicos & Inovação", "Premiação & Congresso", "RJ / Nacional", False),
         ('("Schneider Go Green" OR "NASA Space Apps" OR "Shell Eco-marathon" OR "Red Bull Basement" OR "EDP University Challenge" OR "Vale Open Innovation" OR "hackathon energia") ("inscrições abertas" OR "abertas" OR "edital") when:21d', "desafios", "Desafios & Hackathons", "Competição / Inovação Aberta", "Online / RJ / SP", True)
     ]
     for q, aba, cat, org, loc, checar_loc in consultas_rss:
@@ -831,23 +956,204 @@ def coletar_candidatos():
                     t = item.findtext("title", "").split(" - ")[0]
                     l = item.findtext("link", "")
                     if eh_valido_basico(t, l, checar_local=checar_loc):
-                        candidatos.append({"aba": aba, "categoria": cat, "titulo": t, "empresa": org, "local": loc, "link": l})
+                        vagas_rss.append({"aba": aba, "categoria": cat, "titulo": t, "empresa": org, "local": loc, "link": l})
         except Exception:
             pass
+    candidatos += vagas_rss
+    saude.append({"fonte": "Prêmios & RSS", "status": "OK", "qtd": len(vagas_prm) + len(vagas_rss), "detalhe": "Editais & Congressos"})
 
     vistos, filtrados = set(), []
     for c in candidatos:
-        if c["link"] not in vistos:
+        if c.get("link") and c["link"] not in vistos:
             vistos.add(c["link"])
             filtrados.append(c)
-    return filtrados
+    return filtrados, saude
+
+
+def escapar_ics(texto):
+    if not texto:
+        return ""
+    return (
+        texto.replace("\\", "\\\\")
+        .replace(";", "\\;")
+        .replace(",", "\\,")
+        .replace("\r\n", "\\n")
+        .replace("\n", "\\n")
+    )
+
+
+def gerar_ics(itens):
+    """Gera agenda.ics assinável no Google Agenda com prazos reais e lembretes 3d e 1d antes"""
+    agora_utc = datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    linhas = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//RADAR.MEC//Vinicius Rocha//PT",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:RADAR.MEC — Prazos Engenharia",
+        "X-WR-TIMEZONE:America/Sao_Paulo"
+    ]
+
+    eventos_criados = 0
+    for idx, v in enumerate(itens):
+        m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v.get("prazo", ""))
+        if not m:
+            continue
+        try:
+            dt_ini = datetime(int(m.group(3)), int(m.group(2)), int(m.group(1))).date()
+            dt_fim = dt_ini + timedelta(days=1)
+        except ValueError:
+            continue
+
+        uid = f"radarmec-{abs(hash(v.get('link', str(idx))))}@viniciusrochads"
+        resumo_ev = escapar_ics(f"[PRAZO RADAR.MEC] {v['titulo']}")
+        desc_ev = escapar_ics(
+            f"Categoria: {v['categoria']}\n"
+            f"Instituição/Empresa: {v['empresa']}\n"
+            f"Local: {v['local']}\n"
+            f"Requisito: {v['periodo']}\n"
+            f"Valor/Prêmio: {v['salario']}\n"
+            f"Resumo: {v.get('resumo', '')}\n\n"
+            f"Link oficial: {v['link']}"
+        )
+        loc_ev = escapar_ics(v.get("local", ""))
+
+        linhas += [
+            "BEGIN:VEVENT",
+            f"UID:{uid}",
+            f"DTSTAMP:{agora_utc}",
+            f"DTSTART;VALUE=DATE:{dt_ini.strftime('%Y%m%d')}",
+            f"DTEND;VALUE=DATE:{dt_fim.strftime('%Y%m%d')}",
+            f"SUMMARY:{resumo_ev}",
+            f"DESCRIPTION:{desc_ev}",
+            f"LOCATION:{loc_ev}",
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:Prazo do RADAR.MEC encerra em 3 dias!",
+            "TRIGGER:-P3D",
+            "END:VALARM",
+            "BEGIN:VALARM",
+            "ACTION:DISPLAY",
+            "DESCRIPTION:Prazo do RADAR.MEC encerra AMANHÃ!",
+            "TRIGGER:-P1D",
+            "END:VALARM",
+            "END:VEVENT"
+        ]
+        eventos_criados += 1
+
+    # Lembrete recorrente de início de semestre para Equipes de Competição & Empresas Juniores
+    linhas += [
+        "BEGIN:VEVENT",
+        "UID:radarmec-equipes-competicao-semestral@viniciusrochads",
+        f"DTSTAMP:{agora_utc}",
+        "DTSTART;VALUE=DATE:20270210",
+        "DTEND;VALUE=DATE:20270211",
+        "RRULE:FREQ=YEARLY;BYMONTH=2,8;BYMONTHDAY=10",
+        "SUMMARY:[RADAR.MEC] Conferir Processo Seletivo Baja SAE / Fórmula SAE / Aerodesign / EJ",
+        "DESCRIPTION:Início de semestre na UFCIRJ/CEFET-RJ: verificar Instagram e murais das equipes de competição (Baja, Fórmula, Aerodesign) e Empresa Júnior.",
+        "BEGIN:VALARM",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Checar processos seletivos das equipes de competição do CEFET/RJ!",
+        "TRIGGER:-P1D",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ]
+
+    with open(ARQUIVO_ICS, "w", encoding="utf-8", newline="\r\n") as f:
+        f.write("\r\n".join(linhas) + "\r\n")
+    print(f"Agenda ICS atualizada: {eventos_criados} prazos sincronizáveis + lembrete semestral de equipes.")
+
+
+def enviar_email_resumo(novas, urgentes, falhas_saude):
+    """Envia resumo HTML diário por Gmail SMTP quando houver novidades, prazos <= 3d ou falhas"""
+    gmail_user = os.environ.get("GMAIL_USER")
+    gmail_pass = os.environ.get("GMAIL_APP_PASSWORD")
+    if not gmail_user or not gmail_pass:
+        print("Aviso E-mail: GMAIL_USER ou GMAIL_APP_PASSWORD não configurados nos Secrets.")
+        return
+    if not novas and not urgentes and not falhas_saude:
+        print("E-mail diário: nada inédito, urgente ou com falha nesta rodada (envio poupado).")
+        return
+
+    assunto_partes = []
+    if novas:
+        assunto_partes.append(f"{len(novas)} nova(s)")
+    if urgentes:
+        assunto_partes.append(f"{len(urgentes)} fechando em breve")
+    if falhas_saude:
+        assunto_partes.append(f"{len(falhas_saude)} alerta(s) de fonte")
+    assunto = f"⚙️ RADAR.MEC ({HOJE_STR}): " + " • ".join(assunto_partes)
+
+    blocos = [
+        f"<div style='font-family:Arial,sans-serif;max-width:620px;margin:0 auto;background:#0d0d0d;color:#f5f2eb;padding:24px;border-radius:14px'>",
+        f"<h2 style='margin:0 0 8px;color:#ffe14d'>⚙️ RADAR.MEC — Resumo Diário ({HOJE_STR})</h2>",
+        f"<p style='color:#a1a1aa;font-size:14px;margin:0 0 20px'>Engenharia Mecânica • UFCIRJ / Eixo Maracanã &amp; Baixada</p>"
+    ]
+
+    if falhas_saude:
+        blocos.append("<div style='background:#3f1515;border:1px solid #ff7b7b;padding:12px;border-radius:10px;margin-bottom:18px'>")
+        blocos.append("<b style='color:#ff7b7b'>🩺 Atenção — Saúde das Fontes:</b><ul style='margin:6px 0 0;padding-left:18px;font-size:13px'>")
+        for f in falhas_saude:
+            blocos.append(f"<li><b>{html.escape(f['fonte'])}</b>: {html.escape(f['status'])} ({html.escape(f['detalhe'])})</li>")
+        blocos.append("</ul></div>")
+
+    if urgentes:
+        blocos.append("<h3 style='color:#ff7b7b;font-size:15px;margin:18px 0 10px'>⏰ FECHANDO NOS PRÓXIMOS 3 DIAS</h3>")
+        for v in urgentes:
+            d = calcular_dias_restantes(v.get("prazo", ""))
+            etq = "HOJE!" if d == 0 else ("AMANHÃ!" if d == 1 else f"em {d} dias")
+            blocos.append(
+                f"<div style='background:#18181b;border-left:4px solid #ff7b7b;padding:12px;border-radius:8px;margin-bottom:10px'>"
+                f"<div style='font-size:12px;color:#ff7b7b;font-weight:bold'>Encerra {etq} ({html.escape(v['prazo'])})</div>"
+                f"<div style='font-size:15px;font-weight:bold;margin:4px 0'>{html.escape(v['titulo'])}</div>"
+                f"<div style='font-size:13px;color:#a1a1aa'>{html.escape(v['empresa'])} • {html.escape(v['local'])}</div>"
+                f"<a href='{html.escape(v['link'])}' style='display:inline-block;margin-top:8px;color:#ffe14d;font-weight:bold;font-size:13px'>Abrir oportunidade →</a>"
+                f"</div>"
+            )
+
+    if novas:
+        blocos.append("<h3 style='color:#6ee7b7;font-size:15px;margin:18px 0 10px'>🆕 NOVAS OPORTUNIDADES AUDITADAS</h3>")
+        for v in novas[:12]:
+            dest = "✨ GRANDE CHANCE • " if v.get("destaque") else ""
+            borda = "#ffe14d" if v.get("destaque") else "#6ee7b7"
+            blocos.append(
+                f"<div style='background:#18181b;border-left:4px solid {borda};padding:12px;border-radius:8px;margin-bottom:10px'>"
+                f"<div style='font-size:11px;color:{borda};font-weight:bold'>{dest}{html.escape(v['categoria'].upper())}</div>"
+                f"<div style='font-size:15px;font-weight:bold;margin:4px 0'>{html.escape(v['titulo'])}</div>"
+                f"<div style='font-size:13px;color:#d4d4d8;margin-bottom:6px'>{html.escape(v.get('resumo', ''))}</div>"
+                f"<div style='font-size:12px;color:#a1a1aa'>🏢 {html.escape(v['empresa'])} | 📍 {html.escape(v['local'])} | ⏳ {html.escape(v['prazo'])}</div>"
+                f"<a href='{html.escape(v['link'])}' style='display:inline-block;margin-top:8px;color:#ffe14d;font-weight:bold;font-size:13px'>Abrir oportunidade →</a>"
+                f"</div>"
+            )
+
+    blocos.append(
+        f"<div style='margin-top:22px;text-align:center'>"
+        f"<a href='{SITE_URL}' style='background:#ffe14d;color:#0d0d0d;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold;display:inline-block'>Abrir Painel Completo RADAR.MEC</a>"
+        f"</div></div>"
+    )
+
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = assunto
+    msg["From"] = f"RADAR.MEC <{gmail_user}>"
+    msg["To"] = gmail_user
+    msg.attach(MIMEText("".join(blocos), "html", "utf-8"))
+
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
+            server.login(gmail_user, gmail_pass)
+            server.sendmail(gmail_user, gmail_user, msg.as_string())
+        print("E-mail de resumo diário enviado com sucesso via Gmail SMTP!")
+    except Exception as e:
+        print(f"Erro ao enviar e-mail SMTP: {e}")
 
 
 def enviar_telegram(novas):
     token, chat_id = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat_id or not novas:
         return
-    for v in novas[:8]:
+    for v in novas[:6]:
         t = v["titulo"].replace("*", "").replace("_", "").replace("[", "(").replace("]", ")")
         res = (v.get("resumo") or "").replace("*", "").replace("_", "")
         cab = f"✨ *GRANDE CHANCE — {v.get('selo_destaque', 'DESTAQUE')}* ✨" if v.get("destaque") else f"🚨 *Aprovado pela IA ({v['categoria']})*"
@@ -884,8 +1190,8 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-s
 .lg1{background:var(--coral)}.lg2{background:var(--indigo)}.lg3{background:var(--yellow)}.lg4{background:var(--mint)}
 .brand-name{font-family:'Archivo Black',sans-serif;font-size:1.05rem;letter-spacing:.02em}
 .top-actions{display:flex;align-items:center;gap:8px}
-.pill-status{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--ink);font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:6px 11px;border-radius:9px;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white)}
-.pill-status i{width:7px;height:7px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.pill-status{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--ink);font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;padding:6px 10px;border-radius:9px;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white);cursor:pointer}
+.pill-status.warn{background:var(--coral)}
 .icon-btn{width:36px;height:36px;border-radius:9px;border:2px solid var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:transform .12s;text-decoration:none}
 .icon-btn:active{transform:translate(2px,2px)}
 .btn-y{background:var(--yellow);color:var(--ink);box-shadow:2px 2px 0 var(--white)}
@@ -895,25 +1201,27 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-s
 .eyebrow b{width:9px;height:9px;border-radius:50%;background:var(--white);display:inline-block}
 h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;text-transform:uppercase}
 .mark-y{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 12px 4px;margin-top:6px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--white)}
-.hero-desc{color:#d4d4d8;font-size:.98rem;line-height:1.5;max-width:640px;margin:0 0 22px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.cta-main{background:var(--yellow);color:var(--ink);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.cta-sec{background:var(--surface);color:var(--white);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.hero-desc{color:#d4d4d8;font-size:.98rem;line-height:1.5;max-width:650px;margin:0 0 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.cta-main{background:var(--yellow);color:var(--ink);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:11px 16px;border-radius:11px;font-weight:800;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.cta-sec{background:var(--surface);color:var(--white);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:11px 16px;border-radius:11px;font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
 .cta-main:active,.cta-sec:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--white)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-bottom:26px}
-.stat-cell{padding:16px 14px;border-right:2px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-bottom:24px}
+.stat-cell{padding:15px 12px;border-right:2px solid var(--line)}
 .stat-cell:last-child{border-right:none}
-.stat-lbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px;color:var(--white)}
-.stat-gold{color:var(--yellow)}
-.sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px}
-.dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.stat-lbl{font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);margin-top:4px;color:var(--white)}
+.stat-gold{color:var(--yellow)}.stat-red{color:var(--coral)}
+.sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}
+.dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .dock a{background:var(--surface);color:var(--white);border:2px solid var(--line);padding:7px 12px;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:600;transition:.15s}
 .dock a:hover{border-color:var(--yellow);color:var(--yellow)}
-.fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 13px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;cursor:pointer;text-transform:uppercase}
+.fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 12px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;cursor:pointer;text-transform:uppercase}
 .fpill.active{background:var(--yellow);color:var(--ink);border-color:var(--white);box-shadow:2px 2px 0 var(--white)}
 .fpill-gold{border-color:var(--yellow);color:var(--yellow)}
-.fpill-gold.active{background:linear-gradient(120deg,#ffe14d,#fff5b8,#ffe14d);color:var(--ink);box-shadow:0 0 14px rgba(255,225,77,.45)}
+.fpill-gold.active{background:linear-gradient(120deg,#ffe14d,#fff5b8,#ffe14d);color:var(--ink)}
+.fpill-urg{border-color:var(--coral);color:var(--coral)}
+.fpill-urg.active{background:var(--coral);color:var(--ink);border-color:var(--white)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
 .card{position:relative;overflow:hidden;background:var(--surface);border:2px solid var(--white);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
@@ -924,13 +1232,15 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2)}}
 .card.is-destaque{border:2.5px solid var(--yellow);background:linear-gradient(165deg,#211d0f 0%,#161616 42%,#161616 100%);box-shadow:5px 5px 0 var(--yellow),0 0 22px rgba(255,225,77,.18)}
 .card.is-destaque::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,77,.12),transparent);pointer-events:none;animation:shimmer 4.5s infinite}
-.star-banner{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.69rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--white);margin-bottom:12px;text-transform:uppercase;width:fit-content}
+.badges-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.star-banner{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
 .star-banner .sp{display:inline-block;animation:twinkle 1.8s ease-in-out infinite}
+.urg-banner{display:inline-flex;align-items:center;gap:5px;background:var(--coral);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
 
 .c-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .c-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .c-num{font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;color:var(--muted)}
-.tag{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
+.tag{font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
 .t-eng{background:var(--mint)}.t-pub{background:var(--yellow)}.t-ag{background:var(--indigo)}.t-bol{background:var(--cyan)}.t-mob{background:var(--orange)}.t-des{background:var(--coral)}.t-prm{background:var(--pink)}.t-ime{background:var(--lime)}.t-cur{background:var(--cyan)}
 .c-date{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted)}
 .card h3{margin:0 0 5px;font-size:1.05rem;font-weight:800;line-height:1.3;color:var(--white)}
@@ -939,7 +1249,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .card.is-destaque .c-resumo{border-left-color:var(--yellow);background:rgba(255,225,77,.07)}
 .specs{background:#0d0d0d;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:.8rem}
 .specs div{display:flex;justify-content:space-between;gap:10px}
-.specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase}
+.specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.68rem;text-transform:uppercase;flex-shrink:0}
 .specs b{text-align:right;font-weight:600;color:var(--white)}
 .specs .prz{color:var(--yellow);font-weight:700}
 .desc{margin:4px 0 0;color:#d4d4d8;line-height:1.45;font-size:.82rem}
@@ -970,9 +1280,9 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 @media(min-width:640px){.modal-bg{align-items:center}}
-.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:480px;padding:22px}
+.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:480px;padding:22px;max-height:90vh;overflow-y:auto}
 .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.12rem;text-transform:uppercase}
+.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase}
 .m-close{background:transparent;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;font-weight:700}
 .m-desc{font-size:.82rem;color:#d4d4d8;margin:0 0 12px;line-height:1.45}
 .m-sublbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;margin:10px 0 7px}
@@ -989,6 +1299,8 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .m-input:focus{outline:none;border-color:var(--yellow)}
 .m-submit{width:100%;background:var(--white);color:var(--ink);border:none;border-radius:99px;padding:12px;font-weight:800;font-size:.9rem;cursor:pointer}
 .m-submit:hover{background:var(--yellow)}
+.saude-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#1a1a1a;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:.8rem}
+.saude-ok{color:var(--mint);font-weight:700}.saude-err{color:var(--coral);font-weight:700}
 .toast{position:fixed;top:72px;right:18px;z-index:120;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--white);padding:10px 15px;border-radius:10px;font-weight:800;font-size:.82rem;max-width:310px}
 .hidden{display:none!important}
 .vazio{grid-column:1/-1;background:var(--surface);border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
@@ -1002,25 +1314,26 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <span class="brand-name">RADAR.MEC</span>
   </a>
   <div class="top-actions">
-    <span class="pill-status" id="sync-pill"><i></i> IA ATIVA</span>
-    <button class="icon-btn btn-y" onclick="abrirConfig()" title="Configurar Memória da IA">⚙</button>
+    <button class="pill-status __SAUDE_CLS__" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 __SAUDE_BADGE__</button>
+    <button class="icon-btn btn-y" onclick="abrirConfig()" title="Conectar GitHub">⚙</button>
     <a class="icon-btn btn-d" href="https://github.com/__REPO__/actions" target="_blank" title="Abrir GitHub Actions">↗</a>
   </div>
 </header>
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • 2º → 3º PERÍODO (MANHÃ LIVRE) • ATUALIZADO __ATUALIZACAO__</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO __ATUALIZACAO__</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
-    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>imersões universitárias (Parque UFRJ, COPPE, PUC-Rio, IME, USP, Unicamp, ITA)</b>, prêmios e certificações Lattes.</p>
+    <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, bolsas P&amp;D, imersões universitárias, prêmios e certificações Lattes — com resumo diário por e-mail e prazos no Google Agenda.</p>
     <div class="hero-btns">
-      <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / Conectar GitHub</button>
-      <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 Canal VETRio</a>
+      <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / GitHub</button>
+      <button class="cta-sec" onclick="copiarLinkAgenda()">📅 Assinar Google Agenda (.ics)</button>
+      <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 VETRio</a>
     </div>
     <div class="stats-grid">
-      <div class="stat-cell"><div class="stat-lbl">Aprovadas</div><div class="stat-num" id="st-total">__TOTAL__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">Ativas</div><div class="stat-num" id="st-total">__TOTAL__</div></div>
       <div class="stat-cell"><div class="stat-lbl">✨ Grandes Chances</div><div class="stat-num stat-gold" id="st-destaques">__DESTAQUES__</div></div>
-      <div class="stat-cell"><div class="stat-lbl">Feedbacks IA</div><div class="stat-num" id="st-fb">__FB_COUNT__</div></div>
+      <div class="stat-cell"><div class="stat-lbl">⏰ Fecham &le; 7d</div><div class="stat-num stat-red" id="st-urg">__URGENTES__</div></div>
     </div>
   </section>
 
@@ -1028,51 +1341,56 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <div class="sec-tag">01 // ACESSO RÁPIDO AOS PORTAIS, HUBS &amp; PRÊMIOS</div>
     <div class="dock">
       <a href="https://www.parque.ufrj.br/editais/" target="_blank">🚀 Parque UFRJ</a>
+      <a href="https://www.coppetec.coppe.ufrj.br/" target="_blank">🔬 COPPETEC</a>
       <a href="https://www.crea-rj.org.br/premiocrea/" target="_blank">🏆 Prêmio CREA-RJ</a>
       <a href="https://jovemcientista.cnpq.br/projeto/premio-jovem-cientista" target="_blank">🧪 Jovem Cientista</a>
       <a href="https://www.inova.unicamp.br/" target="_blank">💡 Inova Unicamp</a>
-      <a href="https://dippg.cefet-rj.br/jipp/" target="_blank">📄 JIPP CEFET</a>
-      <a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander</a>
-      <a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ</a>
+      <a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ</a>
+      <a href="https://www.faperj.br/?id=28.5.7" target="_blank">📑 FAPERJ</a>
       <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO</a>
-      <a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube</a>
       <a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ</a>
     </div>
 
-    <div class="sec-tag">02 // FILTROS RÁPIDOS</div>
+    <div class="sec-tag">02 // ORDENAÇÃO &amp; PRIORIDADE</div>
     <div class="frow">
-      <button class="fpill fpill-gold" id="btn-so-dest" onclick="toggleSoDestaques(this)">✨ Só Grandes Chances</button>
+      <button class="fpill active" id="ord-dest" onclick="setOrdem('destaque',this)">✨ Destaques Primeiro</button>
+      <button class="fpill" id="ord-prazo" onclick="setOrdem('prazo',this)">⏰ Prazo Mais Próximo</button>
+      <button class="fpill fpill-gold" id="btn-so-dest" onclick="toggleSoDestaques(this)">Só Grandes Chances</button>
+      <button class="fpill fpill-urg" id="btn-so-urg" onclick="toggleSoUrgentes(this)">Só Urgentes (&le;7d)</button>
     </div>
 
     <div id="c-est">
-      <div class="frow" id="fcity">
-        <button class="fpill active" onclick="setCity('todas',this)">Todas Cidades</button>
-        <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio</button>
-        <button class="fpill" onclick="setCity('Duque de Caxias',this)">Caxias</button>
-        <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
-        <button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
-        <button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
+      <div class="sec-tag">03 // CORREDOR DE DESLOCAMENTO (BAIXADA &amp; EIXO MARACANÃ)</div>
+      <div class="frow" id="freg">
+        <button class="fpill active" onclick="setRegiao('todas',this)">Todas Regiões</button>
+        <button class="fpill" onclick="setRegiao('Baixada Fluminense',this)">Baixada</button>
+        <button class="fpill" onclick="setRegiao('Zona Norte / Maracanã',this)">Zona Norte / Maracanã</button>
+        <button class="fpill" onclick="setRegiao('Centro & Porto',this)">Centro &amp; Porto</button>
+        <button class="fpill" onclick="setRegiao('Zona Sul',this)">Zona Sul</button>
+        <button class="fpill" onclick="setRegiao('Remoto',this)">Remoto</button>
       </div>
     </div>
 
     <div id="c-bol" class="hidden">
+      <div class="sec-tag">03 // TIPO DE BOLSA</div>
       <div class="frow" id="fbol">
         <button class="fpill active" onclick="setBolsa('todas',this)">Todas Bolsas</button>
-        <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Portugal</button>
-        <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / CNPq</button>
+        <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Exterior</button>
+        <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / COPPETEC</button>
       </div>
     </div>
 
     <div id="c-des" class="hidden">
+      <div class="sec-tag">03 // IMERSÕES, PRÊMIOS &amp; DESAFIOS</div>
       <div class="frow" id="fdes">
         <button class="fpill active" onclick="setPremio('todas',this)">Todos</button>
-        <button class="fpill" onclick="setPremio('Imersões & Escolas Universitárias',this)">Imersões &amp; Escolas (UFRJ/USP/ITA)</button>
-        <button class="fpill" onclick="setPremio('Prêmios Científicos & Inovação',this)">Prêmios &amp; Congressos (CREA/CNPq)</button>
+        <button class="fpill" onclick="setPremio('Imersões & Escolas Universitárias',this)">Imersões (UFRJ/USP/ITA)</button>
+        <button class="fpill" onclick="setPremio('Prêmios Científicos & Inovação',this)">Prêmios &amp; Congressos</button>
         <button class="fpill" onclick="setPremio('Desafios & Hackathons',this)">Desafios &amp; Hackathons</button>
       </div>
     </div>
 
-    <div class="sec-tag" id="titulo-lista">03 // TODAS AS OPORTUNIDADES AUDITADAS</div>
+    <div class="sec-tag" id="titulo-lista">04 // OPORTUNIDADES AUDITADAS PELA IA</div>
     <div class="grid" id="grid-op">__CARDS_OP__</div>
   </div>
 
@@ -1080,20 +1398,20 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <div class="sec-tag">CERTIFICAÇÕES DE PESO PARA O LATTES &amp; CREDLY</div>
     <div class="frow" id="fcur">
       <button class="fpill active" onclick="setArea('todas',this)">Todas (__CERT_COUNT__)</button>
-      <button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / MATLAB / CAD</button>
-      <button class="fpill" onclick="setArea('Programação (Credly)',this)">Python (Credly/Harvard)</button>
+      <button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / Altair / CAD / MATLAB</button>
+      <button class="fpill" onclick="setArea('Programação & IA',this)">Python / IBM / NVIDIA / MSFT</button>
       <button class="fpill" onclick="setArea('Instituições de Elite',this)">ITA &amp; Europa</button>
     </div>
     <div class="grid">__CARDS_CUR__</div>
   </div>
 
   <section class="cream-box">
-    <div class="cb-badge"><span>IA</span> VISÃO + HUBS UNIVERSITÁRIOS</div>
-    <h2>SEU FEEDBACK AFINA O <span class="mark-c">ALGORITMO.</span></h2>
+    <div class="cb-badge"><span>FASE 1</span> AVISO PROATIVO + AGENDA + SAÚDE</div>
+    <h2>O RADAR AGORA CHAMA <span class="mark-c">VOCÊ.</span></h2>
     <div class="cb-list">
-      <div class="cb-item"><div class="cb-ico">✨</div><div><b>GRANDES CHANCES NO TOPO</b><p>Estágios de Mecânica/Renováveis, imersões de universidades de ponta e prêmios de peso no Lattes sobem com brilho dourado.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">👁️</div><div><b>VISÃO NAS FOTOS &amp; PDFs</b><p>O Gemini lê diretamente as imagens do VETRio e os PDFs dos editais para checar período e prazo exato.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">⚖️</div><div><b>PONDERAÇÃO INTELIGENTE</b><p>Os cards continuam visíveis enquanto estiverem abertos — você escolhe entre ponderar, guardar pro futuro ou bloquear.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📧</div><div><b>RESUMO DIÁRIO NO GMAIL</b><p>Envia e-mail automático com novas oportunidades e alerta vermelho para prazos fechando em até 3 dias.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📅</div><div><b>GOOGLE AGENDA (.ICS)</b><p>Assine uma única vez pelo botão no topo e receba lembretes nativos 3 dias e 1 dia antes do encerramento.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">🛡️</div><div><b>VÁLVULA ANTI-503</b><p>Se a API oscilar, nenhuma vaga é descartada — fica salva na fila para reauditoria na próxima rodada.</p></div></div>
     </div>
   </section>
 </main>
@@ -1110,7 +1428,6 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <div class="modal">
     <div class="m-top"><h3>Feedback para a IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
     <p class="m-desc" id="nope-titulo">Como a IA deve interpretar este feedback?</p>
-
     <div class="m-sublbl">1. Peso da decisão</div>
     <div class="mode-grid" id="mode-grid">
       <button class="mode-btn sel" data-acao="ponderar" onclick="selMode(this)">
@@ -1126,14 +1443,13 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
         <small>Área fora do perfil (ex.: Eng. Civil, notícia, encerrado) — não enviar parecidos.</small>
       </button>
     </div>
-
     <div class="m-sublbl">2. Motivo rápido (opcional)</div>
     <div class="chips" id="nope-chips">
       <button class="chip" onclick="selChip(this)">Prazo encerrado</button>
       <button class="chip" onclick="selChip(this)">Função fora (ex.: vendas/adm)</button>
       <button class="chip" onclick="selChip(this)">Outra engenharia (ex.: Civil)</button>
       <button class="chip" onclick="selChip(this)">Período avançado demais</button>
-      <button class="chip" onclick="selChip(this)">Longe / outra cidade</button>
+      <button class="chip" onclick="selChip(this)">Deslocamento inviável</button>
       <button class="chip" onclick="selChip(this)">Só notícia, não vaga/edital</button>
     </div>
     <input type="text" id="nope-texto" class="m-input" placeholder="Ex.: vendas aqui não, mas em energia solar vale...">
@@ -1144,10 +1460,18 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div id="modal-cfg" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
     <div class="m-top"><h3>Conectar Memória da IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc">Cole seu <b>Token do GitHub</b> (com permissão de escrita em <i>Contents</i> no repositório <b>radar-vagas</b>) para que seus cliques salvem direto no <code>feedback.json</code> e treinem o Gemini.</p>
+    <p class="m-desc">Cole seu <b>Token do GitHub</b> (com permissão de escrita em <i>Contents</i> no repositório <b>radar-vagas</b>) para que seus cliques salvem direto no <code>feedback.json</code>.</p>
     <input type="password" id="cfg-token" class="m-input" placeholder="github_pat_... ou ghp_...">
     <button class="m-submit" onclick="salvarToken()">Salvar conexão neste aparelho</button>
     <p class="m-desc" style="margin-top:12px;margin-bottom:0;font-size:.75rem;color:#a1a1aa" id="cfg-status"></p>
+  </div>
+</div>
+
+<div id="modal-saude" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
+  <div class="modal">
+    <div class="m-top"><h3>🩺 Saúde das Fontes</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc">Diagnóstico da última execução automática (__ATUALIZACAO__):</p>
+    <div>__SAUDE_DETALHES__</div>
   </div>
 </div>
 
@@ -1155,20 +1479,29 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <script>
 const REPO = "__REPO__";
-let aba='todas', city='todas', bolsa='todas', premio='todas', soDestaques=false, acaoSel='ponderar', cardAlvo=null;
+const ICS_URL = "https://viniciusrochads-engmec.github.io/radar-vagas/agenda.ics";
+let aba='todas', regiao='todas', bolsa='todas', premio='todas', soDestaques=false, soUrgentes=false, acaoSel='ponderar', cardAlvo=null;
 let localFB = JSON.parse(localStorage.getItem('radar_fb_v1') || '{"liked":[],"disliked":[]}');
 
 function toast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');
-  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),3400);
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),4200);
 }
 function toB64(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
 function fromB64(b64){const s=atob(b64.replace(/\s/g,''));const b=Uint8Array.from(s,c=>c.charCodeAt(0));return new TextDecoder().decode(b)}
 
+function copiarLinkAgenda(){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(ICS_URL).then(()=>{
+      toast('📅 Link .ics copiado! No Google Agenda: Outras agendas (+) > Do URL > Colar.');
+    }).catch(()=>prompt('Copie este link e adicione no Google Agenda (Outras agendas > Do URL):', ICS_URL));
+  } else {
+    prompt('Copie este link e adicione no Google Agenda (Outras agendas > Do URL):', ICS_URL);
+  }
+}
+
 function atualizarBadgeSync(){
   const tem = !!localStorage.getItem('radar_gh_pat');
-  const pill = document.getElementById('sync-pill');
-  pill.innerHTML = tem ? '<i></i> IA SYNC ON' : '<i></i> LOCAL';
   document.getElementById('cfg-status').textContent = tem ? '🟢 Conectado ao GitHub: cada feedback atualiza feedback.json automaticamente.' : '🟡 Sem token: seus votos funcionam neste navegador, mas ainda não vão para o robô do GitHub.';
 }
 
@@ -1183,8 +1516,6 @@ function aplicarEstadoLocal(){
       const b=card.querySelector('.fb-like'); if(b){b.classList.add('active');b.textContent='👍 Salvo p/ IA';}
     }
   });
-  const totalLocal = likes.size + dislikes.size;
-  document.getElementById('st-fb').textContent = Math.max(Number(document.getElementById('st-fb').textContent), totalLocal);
   atualizarBadgeSync();
 }
 
@@ -1231,7 +1562,6 @@ function curtirCard(btn){
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   card.classList.add('is-liked');
   btn.classList.add('active'); btn.textContent='👍 Salvo p/ IA';
-  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   sincronizarGitHub(item, 'like');
 }
 
@@ -1250,7 +1580,6 @@ function selMode(el){
   document.querySelectorAll('#mode-grid .mode-btn').forEach(b=>b.classList.remove('sel'));
   el.classList.add('sel');
 }
-
 function selChip(el){ el.classList.toggle('sel'); }
 
 function confirmarRejeicao(){
@@ -1266,7 +1595,6 @@ function confirmarRejeicao(){
   localFB.disliked.push(item);
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   cardAlvo.dataset.hidden='1'; cardAlvo.style.display='none';
-  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   fecharModais();
   sincronizarGitHub(item, 'dislike');
 }
@@ -1276,7 +1604,7 @@ function abrirConfig(){
   atualizarBadgeSync();
   document.getElementById('modal-cfg').classList.remove('hidden');
 }
-
+function abrirSaude(){ document.getElementById('modal-saude').classList.remove('hidden'); }
 function salvarToken(){
   const v = document.getElementById('cfg-token').value.trim();
   if(v) localStorage.setItem('radar_gh_pat', v); else localStorage.removeItem('radar_gh_pat');
@@ -1284,17 +1612,17 @@ function salvarToken(){
   fecharModais();
   toast(v ? '🟢 GitHub conectado! Seus feedbacks já treinam a IA.' : 'Token removido deste aparelho.');
 }
-
 function fecharModais(){
   document.getElementById('modal-nope').classList.add('hidden');
   document.getElementById('modal-cfg').classList.add('hidden');
+  document.getElementById('modal-saude').classList.add('hidden');
 }
 
 const TITULOS_ABA = {
-  todas: '03 // TODAS AS OPORTUNIDADES AUDITADAS',
-  estagios: '03 // ESTÁGIOS RJ, BAIXADA & ENERGIA',
-  bolsas: '03 // BOLSAS DE GRADUAÇÃO & MOBILIDADE',
-  desafios: '03 // IMERSÕES, PRÊMIOS & DESAFIOS'
+  todas: '04 // TODAS AS OPORTUNIDADES AUDITADAS',
+  estagios: '04 // ESTÁGIOS BAIXADA & EIXO MARACANÃ/RJ',
+  bolsas: '04 // BOLSAS DE GRADUAÇÃO & MOBILIDADE',
+  desafios: '04 // IMERSÕES, PRÊMIOS & DESAFIOS'
 };
 
 function setAba(a){
@@ -1308,19 +1636,36 @@ function setAba(a){
   if(TITULOS_ABA[a]) document.getElementById('titulo-lista').textContent = TITULOS_ABA[a];
   filtrar();
 }
+
+function setOrdem(tipo, b){
+  document.getElementById('ord-dest').classList.toggle('active', tipo==='destaque');
+  document.getElementById('ord-prazo').classList.toggle('active', tipo==='prazo');
+  const grid = document.getElementById('grid-op');
+  const cards = [...grid.querySelectorAll('.item-din')];
+  if(tipo==='prazo'){
+    cards.sort((a,b)=>Number(a.dataset.dias)-Number(b.dataset.dias));
+  } else {
+    cards.sort((a,b)=>Number(a.dataset.idx)-Number(b.dataset.idx));
+  }
+  cards.forEach(c=>grid.appendChild(c));
+}
+
 function toggleSoDestaques(b){soDestaques=!soDestaques;b.classList.toggle('active',soDestaques);filtrar()}
-function setCity(c,b){city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+function toggleSoUrgentes(b){soUrgentes=!soUrgentes;b.classList.toggle('active',soUrgentes);filtrar()}
+function setRegiao(r,b){regiao=r;document.querySelectorAll('#freg .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setBolsa(bl,b){bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setPremio(pr,b){premio=pr;document.querySelectorAll('#fdes .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+
 function filtrar(){
   document.querySelectorAll('.item-din').forEach(x=>{
     if(x.dataset.hidden==='1'){x.style.display='none';return;}
     const okDest=(!soDestaques || x.dataset.destaque==='1');
+    const okUrg=(!soUrgentes || Number(x.dataset.dias)<=7);
     const okAba=(aba==='todas'||x.dataset.aba===aba);
-    const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));
+    const okReg=(regiao==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.regiao===regiao);
     const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);
     const okDes=(aba!=='desafios'||premio==='todas'||x.dataset.cat===premio);
-    x.style.display=(okDest&&okAba&&okCity&&okBol&&okDes)?'flex':'none';
+    x.style.display=(okDest&&okUrg&&okAba&&okReg&&okBol&&okDes)?'flex':'none';
   });
 }
 function setArea(ar,b){
@@ -1334,7 +1679,7 @@ aplicarEstadoLocal();
 """
 
 
-def gerar_html(itens, feedback):
+def gerar_html(itens, feedback, saude):
     atualizacao = datetime.now().strftime("%d/%m/%Y %H:%M")
     cores = {
         "Energia Solar & Eólica": "t-eng",
@@ -1349,32 +1694,45 @@ def gerar_html(itens, feedback):
 
     cards_op = []
     qtd_destaques = 0
+    qtd_urgentes = 0
     for idx, v in enumerate(itens, 1):
         num = f"{idx:02d}"
         t_esc = html.escape(v["titulo"], quote=True)
         e_esc = html.escape(v["empresa"], quote=True)
         c_esc = html.escape(v["categoria"], quote=True)
+        r_reg = html.escape(v.get("regiao") or "Rio de Janeiro (Geral)", quote=True)
         l_esc = html.escape(v["local"], quote=True)
         u_esc = html.escape(v["link"], quote=True)
         p_esc = html.escape(v["periodo"], quote=True)
         s_esc = html.escape(v["salario"], quote=True)
         z_esc = html.escape(v["prazo"], quote=True)
         r_esc = html.escape(v.get("resumo") or "", quote=True)
+
         eh_dest = bool(v.get("destaque", False))
         if eh_dest:
             qtd_destaques += 1
-        selo_dest = html.escape(limpar_selo(v.get("selo_destaque"), v["categoria"]), quote=True)
-        tag_cls = cores.get(v["categoria"], "t-eng")
 
+        dias_rest = calcular_dias_restantes(v.get("prazo", ""))
+        dias_ord = dias_rest if (dias_rest is not None and dias_rest >= 0) else 999
+        banner_urg = ""
+        if dias_rest is not None and 0 <= dias_rest <= 7:
+            qtd_urgentes += 1
+            txt_urg = "FECHA HOJE!" if dias_rest == 0 else ("FECHA AMANHÃ!" if dias_rest == 1 else f"FECHA EM {dias_rest} DIAS")
+            banner_urg = f'<div class="urg-banner">⏰ {txt_urg}</div>'
+
+        selo_dest = html.escape(limpar_selo(v.get("selo_destaque"), v["categoria"]), quote=True)
+        banner_dest = f'<div class="star-banner"><span class="sp">✨</span><span>{selo_dest}</span></div>' if eh_dest else ""
+        badges_html = f'<div class="badges-top">{banner_dest}{banner_urg}</div>' if (banner_dest or banner_urg) else ""
+
+        tag_cls = cores.get(v["categoria"], "t-eng")
         cls_dest = " is-destaque" if eh_dest else ""
-        banner_dest = f'<div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • {selo_dest}</span><span class="sp">✨</span></div>' if eh_dest else ""
         bloco_res = f'<p class="c-resumo">{r_esc}</p>' if r_esc else ""
 
         cards_op.append(
-            f'<article class="card item-din{cls_dest}" data-destaque="{"1" if eh_dest else "0"}" data-aba="{v["aba"]}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
-            f'<div>{banner_dest}<div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{v["data"]}</span></div>'
+            f'<article class="card item-din{cls_dest}" data-idx="{idx}" data-dias="{dias_ord}" data-destaque="{"1" if eh_dest else "0"}" data-aba="{v["aba"]}" data-regiao="{r_reg}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
+            f'<div>{badges_html}<div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{v["data"]}</span></div>'
             f'<h3>{t_esc}</h3><p class="c-emp">{e_esc}</p>{bloco_res}'
-            f'<div class="specs"><div><span>Local</span><b>{l_esc}</b></div><div><span>Prazo</span><b class="prz">{z_esc}</b></div><div><span>Requisito</span><b>{p_esc}</b></div><div><span>Valor/Prêmio</span><b>{s_esc}</b></div></div></div>'
+            f'<div class="specs"><div><span>Deslocamento</span><b>{l_esc}</b></div><div><span>Prazo</span><b class="prz">{z_esc}</b></div><div><span>Requisito</span><b>{p_esc}</b></div><div><span>Valor/Prêmio</span><b>{s_esc}</b></div></div></div>'
             f'<div class="c-foot"><a href="{u_esc}" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a>'
             f'<div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div>'
             f'</article>'
@@ -1393,14 +1751,27 @@ def gerar_html(itens, feedback):
             f'</article>'
         )
 
-    fb_total = len(feedback.get("liked", [])) + len(feedback.get("disliked", []))
+    erros_saude = [s for s in saude if s["status"] == "Erro"]
+    saude_cls = "warn" if erros_saude else ""
+    saude_badge = f"{len(erros_saude)} FALHA(S)" if erros_saude else "FONTES OK"
+    saude_linhas = []
+    for s in saude:
+        cls_s = "saude-err" if s["status"] == "Erro" else "saude-ok"
+        saude_linhas.append(
+            f'<div class="saude-row"><div><b>{html.escape(s["fonte"])}</b><br><small style="color:#a1a1aa">{html.escape(s["detalhe"])}</small></div>'
+            f'<span class="{cls_s}">{html.escape(s["status"])} ({s["qtd"]})</span></div>'
+        )
+
     pagina = (
         HTML_TEMPLATE
         .replace("__REPO__", REPO_GITHUB)
         .replace("__ATUALIZACAO__", atualizacao)
+        .replace("__SAUDE_CLS__", saude_cls)
+        .replace("__SAUDE_BADGE__", saude_badge)
+        .replace("__SAUDE_DETALHES__", "\n".join(saude_linhas))
         .replace("__TOTAL__", str(len(itens)))
         .replace("__DESTAQUES__", str(qtd_destaques))
-        .replace("__FB_COUNT__", str(fb_total))
+        .replace("__URGENTES__", str(qtd_urgentes))
         .replace("__CERT_COUNT__", str(len(CERTIFICACOES_LATTES)))
         .replace("__CARDS_OP__", html_op)
         .replace("__CARDS_CUR__", "\n".join(cards_cur))
@@ -1411,29 +1782,35 @@ def gerar_html(itens, feedback):
 
 
 def main():
-    feedback = carregar_feedback()
-    antigas = []
-    if os.path.exists(ARQUIVO_DADOS):
-        try:
-            with open(ARQUIVO_DADOS, "r", encoding="utf-8") as f:
-                antigas = json.load(f)
-        except Exception:
-            antigas = []
+    feedback = carregar_json(ARQUIVO_FEEDBACK, {"liked": [], "disliked": []})
+    antigas = carregar_json(ARQUIVO_DADOS, [])
+    pendentes = carregar_json(ARQUIVO_PENDENTES, [])
 
     links_antigos = {v["link"] for v in antigas}
-    candidatos = coletar_candidatos()
-    print(f"Candidatos coletados antes da IA: {len(candidatos)} | Feedback carregado: {len(feedback['liked'])} likes / {len(feedback['disliked'])} feedbacks")
+    candidatos, saude = coletar_candidatos(pendentes)
+    print(f"Candidatos totais (incluindo {len(pendentes)} da válvula): {len(candidatos)}")
 
-    aprovados, reprovados_links = auditar_lote_com_ia(candidatos, feedback)
+    aprovados, reprovados_links, nao_verificados = auditar_lote_com_ia(candidatos, feedback)
     finais = mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback)
+
     ineditas = [v for v in aprovados if v["link"] not in links_antigos]
+    urgentes = [
+        v for v in finais
+        if (calcular_dias_restantes(v.get("prazo", "")) is not None)
+        and (0 <= calcular_dias_restantes(v.get("prazo", "")) <= 3)
+    ]
+    falhas_saude = [s for s in saude if s["status"] == "Erro"]
 
     with open(ARQUIVO_DADOS, "w", encoding="utf-8") as f:
         json.dump(finais, f, ensure_ascii=False, indent=2)
+    with open(ARQUIVO_PENDENTES, "w", encoding="utf-8") as f:
+        json.dump(nao_verificados[:24], f, ensure_ascii=False, indent=2)
 
-    gerar_html(finais, feedback)
+    gerar_ics(finais)
+    gerar_html(finais, feedback, saude)
+    enviar_email_resumo(ineditas, urgentes, falhas_saude)
     enviar_telegram(ineditas)
-    print(f"Concluído! {len(finais)} oportunidades ativas no site ({sum(1 for x in finais if x.get('destaque'))} Grandes Chances | {len(ineditas)} novas hoje).")
+    print(f"Concluído! {len(finais)} ativas | {len(ineditas)} novas | {len(urgentes)} fechando <=3d | {len(nao_verificados)} na válvula.")
 
 
 if __name__ == "__main__":
