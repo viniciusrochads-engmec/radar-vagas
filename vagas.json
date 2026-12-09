@@ -9,9 +9,9 @@
     "periodo": "Ensino Superior em andamento",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos para estágio na maior instituição de P&D do setor elétrico na América Latina.",
+    "resumo": "Banco de talentos para estágio no Cepel, maior instituição de P&D do setor elétrico na América Latina.",
     "checklist": [
-      "Matriculado em nível superior",
+      "Estudante de engenharia ou áreas correlatas",
       "Cadastro no banco de talentos"
     ],
     "destaque": true,
@@ -34,28 +34,6 @@
     "link": "https://abcm.org.br/news/view/1834",
     "data": "08/12/2026",
     "regiao": "Nacional / Online"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "5️⃣ ENGENHARIA, CIÊNCIA DE DADOS, ECONOMIA E AFINS - GENIAL SOLAR 🔗 https://tinyurl.com/v2dpe97d",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Zona Sul",
-    "local": "Botafogo - RJ (~60–75 min via Metrô)",
-    "periodo": "Engenharia, Ciência de Dados, Economia e afins",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Data Analytics & FP&A na Genial Solar (Botafogo). Ótima oportunidade em energias renováveis com Python e dados.",
-    "checklist": [
-      "Graduação em Engenharia ou exatas",
-      "Perfil analítico e raciocínio lógico",
-      "Conhecimento em Python/Excel/BI",
-      "Noções de finanças corporativas"
-    ],
-    "destaque": true,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
-    "link": "https://genial.gupy.io/job/eyJqb2JJZCI6MTI5OTY0NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-    "data": "09/12/2026"
   },
   {
     "aba": "bolsas",
@@ -97,53 +75,16 @@
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
     "periodo": "Estudantes e pesquisadores",
-    "salario": "Consultar",
+    "salario": "Publicação internacional",
     "prazo": "Até 11/01/2027",
-    "resumo": "Submissão de resumos para a 19ª Conferência Anual da Sociedade Internacional para Meios Porosos (InterPore2027) no RJ.",
+    "resumo": "Chamada para submissão de resumos na InterPore2027, conferência internacional de meios porosos sediada no RJ.",
     "checklist": [
       "Submissão de resumo em inglês",
-      "Inscrição via plataforma online"
+      "Pesquisa relevante na área"
     ],
     "destaque": true,
-    "selo_destaque": "IMERSÃO DE ELITE",
+    "selo_destaque": "OURO NO LATTES",
     "link": "https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos",
-    "data": "09/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣1️⃣ ADMISTRAÇÃO, ENGENHARIA E AFINS - OCYAN 🔗 https://tinyurl.com/3br5rnzk",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ensino superior em andamento em Administração ou Engenharia",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em QSMS na Ocyan (Óleo & Gás), focando em SGI, indicadores e normas ISO.",
-    "destaque": true,
-    "selo_destaque": "ÓLEO E GÁS",
-    "link": "https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDU2NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-    "data": "09/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Órgãos Públicos & Estatais",
-    "titulo": "• Programa de Estágio",
-    "empresa": "INB (Indústrias Nucleares do Brasil)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ensino Superior em andamento",
-    "salario": "R$ 1.552,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio na INB para estudantes de nível superior com bolsa de R$ 1.552,00.",
-    "checklist": [
-      "Matriculado em nível superior",
-      "Idade mínima de 18 anos",
-      "Documentação escolar"
-    ],
-    "destaque": true,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://www.inb.gov.br/A-INB/Trabalhe-com-a-INB/Programa-de-Est%C3%A1gio",
     "data": "09/12/2026"
   },
   {
@@ -155,13 +96,12 @@
     "local": "Rio de Janeiro - RJ (~45–65 min)",
     "periodo": "Graduados ou Técnicos",
     "salario": "Consultar",
-    "prazo": "Consultar",
-    "resumo": "Edital FAPERJ de bolsas de inovação tecnológica (INT) para profissionais técnicos ou graduados no RJ.",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Programa de Bolsa de Inovação Tecnológica (INT) da FAPERJ para projetos em MPMEs e ecossistemas de inovação no RJ.",
     "checklist": [
-      "Graduação ou Técnico",
-      "Residir no RJ",
+      "Graduação ou Ensino Médio Técnico",
       "Currículo Lattes atualizado",
-      "Sem outra bolsa ativa"
+      "Residir no Estado do RJ"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
@@ -173,12 +113,17 @@
     "categoria": "Prêmios Científicos & Inovação",
     "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
     "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "Graduação em Engenharia",
-    "salario": "Consultar no edital",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Estudantes e profissionais de engenharia",
+    "salario": "Premiação oficial",
     "prazo": "Fluxo contínuo",
-    "resumo": "Prêmio anual do CREA-RJ para TCCs e trabalhos científicos de estudantes e profissionais de engenharia.",
+    "resumo": "Prêmio anual do Crea-RJ para trabalhos científicos, TCCs e pesquisas de estudantes e profissionais do estado.",
+    "checklist": [
+      "Trabalho científico ou TCC concluído",
+      "Vinculação com instituição de ensino do RJ",
+      "Inscrição conforme regulamento anual"
+    ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.crea-rj.org.br/premiocrea/",
@@ -199,21 +144,5 @@
     "link": "https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens",
     "data": "08/12/2026",
     "regiao": "Rio de Janeiro (Geral)"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período",
-    "salario": "R$ 1.500,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Gerenciamento de Processos no Rio de Janeiro com foco em mapeamento e melhoria contínua.",
-    "destaque": false,
-    "selo_destaque": "PROCESSOS",
-    "link": "https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&entrada_apply=busca-de-vagas",
-    "data": "09/12/2026"
   }
 ]
