@@ -5,13 +5,10 @@ import io
 import json
 import os
 import re
-import smtplib
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
-from email.mime.multipart import MIMEMultipart
-from email.mime.text import MIMEText
 import requests
 import urllib3
 from bs4 import BeautifulSoup
@@ -202,7 +199,6 @@ def normalizar(texto):
 
 
 def classificar_regiao_e_tempo(texto_local):
-    """Identifica o eixo geográfico (Baixada, Zona Norte/Maracanã, Centro, Zona Sul, Remoto) e tempo estimado"""
     norm = normalizar(texto_local)
     if "remoto" in norm or "home office" in norm:
         return "Remoto", "Remoto (0 min deslocamento)"
@@ -260,7 +256,6 @@ def formatar_cidade(texto_local):
 
 
 def calcular_dias_restantes(prazo_str):
-    """Retorna dias inteiros até a data limite (negativo se venceu) ou None se não houver data"""
     if not prazo_str:
         return None
     m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", prazo_str)
@@ -590,7 +585,6 @@ def limpar_selo(selo, categoria):
 
 
 def auditar_lote_com_ia(candidatos, feedback):
-    """Audita candidatos em lotes; se um lote falhar (503/429), guarda os itens em pendentes_ia.json em vez de descartar"""
     api_key = os.environ.get("GEMINI_API_KEY")
     aprovados = []
     reprovados_links = set()
@@ -1042,7 +1036,6 @@ def gerar_ics(itens):
         ]
         eventos_criados += 1
 
-    # Lembrete recorrente de início de semestre para Equipes de Competição & Empresas Juniores
     linhas += [
         "BEGIN:VEVENT",
         "UID:radarmec-equipes-competicao-semestral@viniciusrochads",
@@ -1066,30 +1059,11 @@ def gerar_ics(itens):
     print(f"Agenda ICS atualizada: {eventos_criados} prazos sincronizáveis + lembrete semestral de equipes.")
 
 
-def enviar_email_resumo(novas, urgentes, falhas_saude):
-    """Envia resumo HTML diário por Gmail SMTP quando houver novidades, prazos <= 3d ou falhas"""
-    gmail_user = os.environ.get("GMAIL_USER")
-    gmail_pass = os.environ.get("GMAIL_APP_PASSWORD")
-    if not gmail_user or not gmail_pass:
-        print("Aviso E-mail: GMAIL_USER ou GMAIL_APP_PASSWORD não configurados nos Secrets.")
-        return
-    if not novas and not urgentes and not falhas_saude:
-        print("E-mail diário: nada inédito, urgente ou com falha nesta rodada (envio poupado).")
-        return
-
-    assunto_partes = []
-    if novas:
-        assunto_partes.append(f"{len(novas)} nova(s)")
-    if urgentes:
-        assunto_partes.append(f"{len(urgentes)} fechando em breve")
-    if falhas_saude:
-        assunto_partes.append(f"{len(falhas_saude)} alerta(s) de fonte")
-    assunto = f"⚙️ RADAR.MEC ({HOJE_STR}): " + " • ".join(assunto_partes)
-
+def montar_html_resumo(novas, urgentes, falhas_saude):
     blocos = [
-        f"<div style='font-family:Arial,sans-serif;max-width:620px;margin:0 auto;background:#0d0d0d;color:#f5f2eb;padding:24px;border-radius:14px'>",
+        "<div style='font-family:Arial,sans-serif;max-width:620px;margin:0 auto;background:#0d0d0d;color:#f5f2eb;padding:24px;border-radius:14px'>",
         f"<h2 style='margin:0 0 8px;color:#ffe14d'>⚙️ RADAR.MEC — Resumo Diário ({HOJE_STR})</h2>",
-        f"<p style='color:#a1a1aa;font-size:14px;margin:0 0 20px'>Engenharia Mecânica • UFCIRJ / Eixo Maracanã &amp; Baixada</p>"
+        "<p style='color:#a1a1aa;font-size:14px;margin:0 0 20px'>Engenharia Mecânica • UFCIRJ / Eixo Maracanã &amp; Baixada</p>"
     ]
 
     if falhas_saude:
@@ -1133,20 +1107,113 @@ def enviar_email_resumo(novas, urgentes, falhas_saude):
         f"<a href='{SITE_URL}' style='background:#ffe14d;color:#0d0d0d;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:bold;display:inline-block'>Abrir Painel Completo RADAR.MEC</a>"
         f"</div></div>"
     )
+    return "".join(blocos)
 
-    msg = MIMEMultipart("alternative")
-    msg["Subject"] = assunto
-    msg["From"] = f"RADAR.MEC <{gmail_user}>"
-    msg["To"] = gmail_user
-    msg.attach(MIMEText("".join(blocos), "html", "utf-8"))
+
+def enviar_email_resend(novas, urgentes, falhas_saude):
+    """Envia resumo diário via API do Resend sem precisar de Senha de App do Google"""
+    api_key = os.environ.get("RESEND_API_KEY")
+    email_to = os.environ.get("EMAIL_TO")
+    if not api_key or not email_to:
+        return
+    if not novas and not urgentes and not falhas_saude:
+        print("E-mail Resend: nada inédito, urgente ou com falha nesta rodada.")
+        return
+
+    partes = []
+    if novas:
+        partes.append(f"{len(novas)} nova(s)")
+    if urgentes:
+        partes.append(f"{len(urgentes)} fechando em breve")
+    if falhas_saude:
+        partes.append(f"{len(falhas_saude)} alerta(s) de fonte")
+    assunto = f"⚙️ RADAR.MEC ({HOJE_STR}): " + " • ".join(partes)
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
-            server.login(gmail_user, gmail_pass)
-            server.sendmail(gmail_user, gmail_user, msg.as_string())
-        print("E-mail de resumo diário enviado com sucesso via Gmail SMTP!")
+        resp = requests.post(
+            "https://api.resend.com/emails",
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+            json={
+                "from": "RADAR.MEC <onboarding@resend.dev>",
+                "to": [email_to.strip()],
+                "subject": assunto,
+                "html": montar_html_resumo(novas, urgentes, falhas_saude)
+            },
+            timeout=15
+        )
+        if resp.status_code in (200, 201):
+            print(f"E-mail diário enviado com sucesso via Resend para {email_to}!")
+        else:
+            print(f"Erro Resend HTTP {resp.status_code}: {resp.text[:160]}")
     except Exception as e:
-        print(f"Erro ao enviar e-mail SMTP: {e}")
+        print(f"Erro ao enviar e-mail Resend: {e}")
+
+
+def enviar_ntfy(novas, urgentes, falhas_saude):
+    """Envia notificações push nativas via ntfy.sh direto para o celular/PC"""
+    topico = (os.environ.get("NTFY_TOPIC") or "").strip()
+    if not topico:
+        return
+
+    base_url = f"https://ntfy.sh/{urllib.parse.quote(topico)}"
+
+    def _postar(titulo, corpo, link=SITE_URL, prioridade="default", tags="gear"):
+        try:
+            requests.post(
+                base_url,
+                data=corpo.encode("utf-8"),
+                headers={
+                    "Title": titulo.encode("latin-1", "ignore").decode("latin-1") or "RADAR.MEC",
+                    "Priority": prioridade,
+                    "Tags": tags,
+                    "Click": link
+                },
+                timeout=10
+            )
+        except Exception as e:
+            print(f"Erro ntfy: {e}")
+
+    if falhas_saude:
+        nomes = ", ".join(f["fonte"] for f in falhas_saude)
+        _postar(
+            "RADAR.MEC — Alerta de Saude",
+            f"Fontes com erro na rodada: {nomes}",
+            link=SITE_URL,
+            prioridade="high",
+            tags="warning"
+        )
+
+    if urgentes:
+        linhas_urg = []
+        for v in urgentes[:4]:
+            d = calcular_dias_restantes(v.get("prazo", ""))
+            etq = "HOJE" if d == 0 else ("AMANHA" if d == 1 else f"{d}d")
+            linhas_urg.append(f"[{etq}] {v['titulo'][:65]}")
+        _postar(
+            f"RADAR.MEC — {len(urgentes)} prazo(s) fechando!",
+            "\n".join(linhas_urg),
+            link=urgentes[0].get("link", SITE_URL),
+            prioridade="high",
+            tags="alarm_clock"
+        )
+
+    for v in novas[:5]:
+        eh_dest = bool(v.get("destaque"))
+        prefixo = "GRANDE CHANCE: " if eh_dest else "Nova: "
+        corpo = (
+            f"{v.get('resumo') or v['empresa']}\n"
+            f"Local: {v['local']} | Prazo: {v['prazo']} | Req: {v['periodo']}"
+        )
+        _postar(
+            f"{prefixo}{v['titulo'][:75]}",
+            corpo,
+            link=v.get("link", SITE_URL),
+            prioridade="high" if eh_dest else "default",
+            tags="sparkles,gear" if eh_dest else "gear"
+        )
+
+    if novas or urgentes or falhas_saude:
+        print(f"Notificações push enviadas via ntfy.sh ({len(novas[:5])} novas, {len(urgentes)} urgentes).")
 
 
 def enviar_telegram(novas):
@@ -1324,7 +1391,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <section>
     <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO __ATUALIZACAO__</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
-    <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, bolsas P&amp;D, imersões universitárias, prêmios e certificações Lattes — com resumo diário por e-mail e prazos no Google Agenda.</p>
+    <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, bolsas P&amp;D, imersões universitárias, prêmios e certificações Lattes — com push no celular, e-mail e Google Agenda.</p>
     <div class="hero-btns">
       <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / GitHub</button>
       <button class="cta-sec" onclick="copiarLinkAgenda()">📅 Assinar Google Agenda (.ics)</button>
@@ -1409,7 +1476,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <div class="cb-badge"><span>FASE 1</span> AVISO PROATIVO + AGENDA + SAÚDE</div>
     <h2>O RADAR AGORA CHAMA <span class="mark-c">VOCÊ.</span></h2>
     <div class="cb-list">
-      <div class="cb-item"><div class="cb-ico">📧</div><div><b>RESUMO DIÁRIO NO GMAIL</b><p>Envia e-mail automático com novas oportunidades e alerta vermelho para prazos fechando em até 3 dias.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📲</div><div><b>PUSH &amp; E-MAIL SEM SENHA GOOGLE</b><p>Notificações nativas via ntfy.sh e resumo diário via Resend, sem depender de Senha de App do Google.</p></div></div>
       <div class="cb-item"><div class="cb-ico">📅</div><div><b>GOOGLE AGENDA (.ICS)</b><p>Assine uma única vez pelo botão no topo e receba lembretes nativos 3 dias e 1 dia antes do encerramento.</p></div></div>
       <div class="cb-item"><div class="cb-ico">🛡️</div><div><b>VÁLVULA ANTI-503</b><p>Se a API oscilar, nenhuma vaga é descartada — fica salva na fila para reauditoria na próxima rodada.</p></div></div>
     </div>
@@ -1808,7 +1875,8 @@ def main():
 
     gerar_ics(finais)
     gerar_html(finais, feedback, saude)
-    enviar_email_resumo(ineditas, urgentes, falhas_saude)
+    enviar_ntfy(ineditas, urgentes, falhas_saude)
+    enviar_email_resend(ineditas, urgentes, falhas_saude)
     enviar_telegram(ineditas)
     print(f"Concluído! {len(finais)} ativas | {len(ineditas)} novas | {len(urgentes)} fechando <=3d | {len(nao_verificados)} na válvula.")
 
