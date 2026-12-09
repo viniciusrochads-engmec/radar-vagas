@@ -658,57 +658,132 @@ def buscar_vetrio_telegram():
         return [], {"fonte": "VETRio (Telegram)", "status": "Erro", "qtd": 0, "detalhe": f"{type(e).__name__}: {str(e)[:60]}"}
 
 
-def buscar_gupy():
-    encontradas = []
-    erros = 0
+def _extrair_vagas_next_data(obj, encontradas=None):
+    """Percorre o JSON do __NEXT_DATA__ do portal.gupy.io e coleta os objetos de vaga."""
+    if encontradas is None:
+        encontradas = []
+    if isinstance(obj, dict):
+        if "name" in obj and ("jobUrl" in obj or ("id" in obj and "companyId" in obj)):
+            encontradas.append(obj)
+            return encontradas
+        for valor in obj.values():
+            _extrair_vagas_next_data(valor, encontradas)
+    elif isinstance(obj, list):
+        for item in obj:
+            _extrair_vagas_next_data(item, encontradas)
+    return encontradas
+
+
+def buscar_gupy_portal():
+    """Substitui a API antiga (404) lendo o SSR oficial em portal.gupy.io/job-search."""
     consultas = [
-        "estagio engenharia mecanica",
-        "estagio energia",
-        "estagio manutencao",
-        "estagio projetos mecanicos",
-        "estagiario engenharia",
-        "estagio renovaveis"
+        ("estagio engenharia mecanica", "state=Rio%20de%20Janeiro"),
+        ("estagio energia", "state=Rio%20de%20Janeiro"),
+        ("estagio manutencao", "state=Rio%20de%20Janeiro"),
+        ("estagio projetos mecanicos", "state=Rio%20de%20Janeiro"),
+        ("estagiario engenharia", "state=Rio%20de%20Janeiro"),
+        ("estagio engenharia", "workplaceTypes[]=remote"),
     ]
-    for q in consultas:
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8",
+    }
+
+    candidatos = []
+    urls_vistas = set()
+    erros = 0
+
+    for termo, filtro in consultas:
+        url = f"https://portal.gupy.io/job-search/term={urllib.parse.quote(termo)}&{filtro}"
         try:
-            url = f"https://employability-portal.gupy.io/api/v1/jobs?jobName={urllib.parse.quote(q)}&limit=40&offset=0"
-            resp = baixar_url_seguro(url, timeout=12)
+            resp = requests.get(url, headers=headers, timeout=15)
             if resp.status_code != 200:
+                print(f"[Gupy HTTP {resp.status_code}] busca '{termo}'")
                 erros += 1
-                print(f"  [Gupy HTTP {resp.status_code}] busca '{q}'")
                 continue
-            for v in resp.json().get("data", []):
-                titulo = v.get("name", "")
-                desc = v.get("description", "")
-                emp = v.get("careerPageName", "") or "Gupy"
-                cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
-                prazo_api = v.get("applicationDeadline") or ""
-                norm_tit = normalizar(titulo)
-                norm_cid = normalizar(cid)
-                busca = normalizar(f"{titulo} {desc} {emp}")
-                eh_est = any(k in norm_tit for k in ["estagi", "intern"]) or v.get("type") == "vacancy_type_internship"
-                eh_local = any(c in norm_cid for c in TODOS_LOCAIS_ESTAGIO) and not REGEX_OUTROS_ESTADOS.search(norm_cid)
-                eh_area = any(t in busca for t in TERMOS_AREA)
-                if eh_est and eh_local and eh_area and eh_valido_basico(titulo):
-                    eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica"] + EMPRESAS_ENERGIA_CHAVE)
+
+            soup = BeautifulSoup(resp.text, "html.parser")
+            vagas_raw = []
+
+            # 1) Caminho principal: JSON embutido pelo Next.js
+            script_next = soup.find("script", id="__NEXT_DATA__")
+            if script_next and script_next.string:
+                try:
+                    dados_next = json.loads(script_next.string)
+                    vagas_raw = _extrair_vagas_next_data(dados_next)
+                except Exception as e:
+                    print(f"[Gupy JSON aviso] '{termo}': {e}")
+
+            # 2) Fallback caso a estrutura do __NEXT_DATA__ mude: links diretos no HTML
+            if not vagas_raw:
+                for a in soup.find_all("a", href=True):
+                    href = a["href"]
+                    if "gupy.io/jobs/" in href:
+                        txt_card = a.get_text(" | ", strip=True)
+                        vagas_raw.append({
+                            "name": txt_card[:120],
+                            "description": txt_card,
+                            "careerPageName": "Portal Gupy",
+                            "city": "Rio de Janeiro" if "Rio" in filtro else "Remoto",
+                            "state": "RJ" if "Rio" in filtro else "",
+                            "isRemoteWork": "remote" in filtro,
+                            "jobUrl": href,
+                        })
+
+            for v in vagas_raw:
+                titulo = (v.get("name") or "").strip()
+                link = (v.get("jobUrl") or "").strip()
+                if not titulo or not link or link in urls_vistas:
+                    continue
+
+                desc = v.get("description") or ""
+                empresa = (v.get("careerPageName") or "Empresa Gupy").strip()
+                remoto = v.get("isRemoteWork") or (v.get("workplaceType") == "remote")
+                cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if remoto else ''}".strip()
+                busca = normalizar(f"{titulo} {desc} {empresa}")
+
+                if (
+                    "estag" in normalizar(titulo)
+                    and any(c in normalizar(cid) for c in CIDADES_ESTAGIO)
+                    and any(t in busca for t in TERMOS_AREA)
+                    and eh_valido_basico(titulo, link)
+                ):
+                    eh_ren = any(
+                        k in busca
+                        for k in [
+                            "solar", "eolica", "renovavel", "renovaveis",
+                            "eficiencia energetica", "hidrogenio", "transicao energetica",
+                            "rioenergy", "statkraft", "engie", "edp", "edf", "casadosventos",
+                        ]
+                    )
                     desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
+                    prazo_api = v.get("applicationDeadline") or ""
                     if prazo_api:
-                        desc_limpa = f"Prazo limite oficial Gupy: {prazo_api} | {desc_limpa}"
-                    encontradas.append({
+                        desc_limpa = f"Prazo de inscrição (Gupy): {prazo_api}. {desc_limpa}"
+
+                    urls_vistas.add(link)
+                    candidatos.append({
                         "aba": "estagios",
                         "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia",
                         "titulo": titulo,
-                        "empresa": emp,
+                        "empresa": empresa,
                         "local": formatar_cidade(cid),
-                        "link": v.get("jobUrl", ""),
-                        "texto_bruto": desc_limpa
+                        "link": link,
+                        "texto_bruto": desc_limpa,
                     })
+
         except Exception as e:
+            print(f"[Gupy erro conexão] '{termo}': {e}")
             erros += 1
-            print(f"  [Gupy erro] '{q}': {type(e).__name__}")
-    status = "Erro" if erros == len(consultas) else ("Alerta" if erros > 0 else "OK")
-    print(f"Gupy Portal v1: {len(encontradas)} vagas encontradas ({erros} erros).")
-    return encontradas, {"fonte": "Gupy Portal", "status": status, "qtd": len(encontradas), "detalhe": f"{erros} falhas HTTP" if erros else "Operacional"}
+
+        time.sleep(0.8)
+
+    print(f"Gupy Portal: {len(candidatos)} vagas no RJ/Baixada/Remoto encontradas ({erros} erros).")
+    return candidatos, erros
 
 
 def montar_bloco_aprendizado(feedback):
