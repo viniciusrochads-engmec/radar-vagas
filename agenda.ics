@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//RADAR.MEC//Vinicius Rocha//PT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RADAR.MEC — Prazos Engenharia
+X-WR-TIMEZONE:America/Sao_Paulo
+BEGIN:VEVENT
+UID:radarmec-1609475867422701390@viniciusrochads
+DTSTAMP:20261209T003358Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:[PRAZO RADAR.MEC] ABCM | INFORME ESPECIAL – EDITAIS 2027
+DESCRIPTION:Categoria: Prêmios Científicos & Inovação\nInstituição/Empresa: ABCM\nLocal: Nacional / Online\nRequisito: Graduação em Engenharia Mecânica\nValor/Prêmio: R$ 5.000\,00\nResumo: Prêmios da Associação Brasileira de Engenharia e Ciências Mecânicas para estudantes e pesquisadores em 2027.\n\nLink oficial: https://abcm.org.br/news/view/1834
+LOCATION:Nacional / Online
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prazo do RADAR.MEC encerra em 3 dias!
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prazo do RADAR.MEC encerra AMANHÃ!
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:radarmec-5851634465290462381@viniciusrochads
+DTSTAMP:20261209T003358Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:[PRAZO RADAR.MEC] InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos
+DESCRIPTION:Categoria: Imersões & Escolas Universitárias\nInstituição/Empresa: LNCC (MCTI)\nLocal: Rio de Janeiro - RJ (~45–65 min)\nRequisito: Estudantes e pesquisadores\nValor/Prêmio: Participação em congresso internacional\nResumo: Submissão de resumos para a 19ª Conferência Anual da Sociedade Internacional para Meios Porosos (InterPore2027) no Rio de Janeiro.\n\nLink oficial: https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos
+LOCATION:Rio de Janeiro - RJ (~45–65 min)
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prazo do RADAR.MEC encerra em 3 dias!
+TRIGGER:-P3D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Prazo do RADAR.MEC encerra AMANHÃ!
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:radarmec-equipes-competicao-semestral@viniciusrochads
+DTSTAMP:20261209T003358Z
+DTSTART;VALUE=DATE:20270210
+DTEND;VALUE=DATE:20270211
+RRULE:FREQ=YEARLY;BYMONTH=2,8;BYMONTHDAY=10
+SUMMARY:[RADAR.MEC] Conferir Processo Seletivo Baja SAE / Fórmula SAE / Aerodesign / EJ
+DESCRIPTION:Início de semestre na UFCIRJ/CEFET-RJ: verificar Instagram e murais das equipes de competição (Baja, Fórmula, Aerodesign) e Empresa Júnior.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Checar processos seletivos das equipes de competição do CEFET/RJ!
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

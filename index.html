@@ -23,8 +23,8 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-s
 .lg1{background:var(--coral)}.lg2{background:var(--indigo)}.lg3{background:var(--yellow)}.lg4{background:var(--mint)}
 .brand-name{font-family:'Archivo Black',sans-serif;font-size:1.05rem;letter-spacing:.02em}
 .top-actions{display:flex;align-items:center;gap:8px}
-.pill-status{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--ink);font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;padding:6px 11px;border-radius:9px;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white)}
-.pill-status i{width:7px;height:7px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.pill-status{display:inline-flex;align-items:center;gap:6px;background:var(--mint);color:var(--ink);font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;padding:6px 10px;border-radius:9px;border:2px solid var(--white);box-shadow:2px 2px 0 var(--white);cursor:pointer}
+.pill-status.warn{background:var(--coral)}
 .icon-btn{width:36px;height:36px;border-radius:9px;border:2px solid var(--white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:transform .12s;text-decoration:none}
 .icon-btn:active{transform:translate(2px,2px)}
 .btn-y{background:var(--yellow);color:var(--ink);box-shadow:2px 2px 0 var(--white)}
@@ -34,25 +34,27 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-s
 .eyebrow b{width:9px;height:9px;border-radius:50%;background:var(--white);display:inline-block}
 h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);line-height:.98;letter-spacing:-.02em;margin:0 0 18px;text-transform:uppercase}
 .mark-y{display:inline-block;background:var(--yellow);color:var(--ink);padding:2px 12px 4px;margin-top:6px;transform:rotate(-1.2deg);box-shadow:4px 4px 0 var(--white)}
-.hero-desc{color:#d4d4d8;font-size:.98rem;line-height:1.5;max-width:640px;margin:0 0 22px}
-.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.cta-main{background:var(--yellow);color:var(--ink);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:800;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.cta-sec{background:var(--surface);color:var(--white);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:12px 18px;border-radius:11px;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.hero-desc{color:#d4d4d8;font-size:.98rem;line-height:1.5;max-width:650px;margin:0 0 22px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.cta-main{background:var(--yellow);color:var(--ink);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:11px 16px;border-radius:11px;font-weight:800;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+.cta-sec{background:var(--surface);color:var(--white);border:2px solid var(--white);box-shadow:4px 4px 0 var(--white);padding:11px 16px;border-radius:11px;font-weight:700;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
 .cta-main:active,.cta-sec:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--white)}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-bottom:26px}
-.stat-cell{padding:16px 14px;border-right:2px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--line);border-bottom:2px solid var(--line);margin-bottom:24px}
+.stat-cell{padding:15px 12px;border-right:2px solid var(--line)}
 .stat-cell:last-child{border-right:none}
-.stat-lbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,4vw,2.2rem);margin-top:4px;color:var(--white)}
-.stat-gold{color:var(--yellow)}
-.sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 10px}
-.dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.stat-lbl{font-family:'Space Mono',monospace;font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.stat-num{font-family:'Archivo Black',sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);margin-top:4px;color:var(--white)}
+.stat-gold{color:var(--yellow)}.stat-red{color:var(--coral)}
+.sec-tag{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px}
+.dock,.frow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .dock a{background:var(--surface);color:var(--white);border:2px solid var(--line);padding:7px 12px;border-radius:9px;text-decoration:none;font-size:.8rem;font-weight:600;transition:.15s}
 .dock a:hover{border-color:var(--yellow);color:var(--yellow)}
-.fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 13px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.74rem;font-weight:700;cursor:pointer;text-transform:uppercase}
+.fpill{background:var(--surface);color:var(--muted);border:2px solid var(--line);padding:7px 12px;border-radius:9px;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;cursor:pointer;text-transform:uppercase}
 .fpill.active{background:var(--yellow);color:var(--ink);border-color:var(--white);box-shadow:2px 2px 0 var(--white)}
 .fpill-gold{border-color:var(--yellow);color:var(--yellow)}
-.fpill-gold.active{background:linear-gradient(120deg,#ffe14d,#fff5b8,#ffe14d);color:var(--ink);box-shadow:0 0 14px rgba(255,225,77,.45)}
+.fpill-gold.active{background:linear-gradient(120deg,#ffe14d,#fff5b8,#ffe14d);color:var(--ink)}
+.fpill-urg{border-color:var(--coral);color:var(--coral)}
+.fpill-urg.active{background:var(--coral);color:var(--ink);border-color:var(--white)}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
 .card{position:relative;overflow:hidden;background:var(--surface);border:2px solid var(--white);border-radius:16px;padding:18px;box-shadow:5px 5px 0 var(--white);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
@@ -63,13 +65,15 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 @keyframes twinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.2)}}
 .card.is-destaque{border:2.5px solid var(--yellow);background:linear-gradient(165deg,#211d0f 0%,#161616 42%,#161616 100%);box-shadow:5px 5px 0 var(--yellow),0 0 22px rgba(255,225,77,.18)}
 .card.is-destaque::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,77,.12),transparent);pointer-events:none;animation:shimmer 4.5s infinite}
-.star-banner{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.69rem;font-weight:700;padding:5px 10px;border-radius:8px;border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--white);margin-bottom:12px;text-transform:uppercase;width:fit-content}
+.badges-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.star-banner{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
 .star-banner .sp{display:inline-block;animation:twinkle 1.8s ease-in-out infinite}
+.urg-banner{display:inline-flex;align-items:center;gap:5px;background:var(--coral);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
 
 .c-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 .c-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .c-num{font-family:'Space Mono',monospace;font-size:.82rem;font-weight:700;color:var(--muted)}
-.tag{font-family:'Space Mono',monospace;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
+.tag{font-family:'Space Mono',monospace;font-size:.66rem;font-weight:700;padding:4px 8px;border-radius:6px;border:1.5px solid var(--ink);color:var(--ink);text-transform:uppercase}
 .t-eng{background:var(--mint)}.t-pub{background:var(--yellow)}.t-ag{background:var(--indigo)}.t-bol{background:var(--cyan)}.t-mob{background:var(--orange)}.t-des{background:var(--coral)}.t-prm{background:var(--pink)}.t-ime{background:var(--lime)}.t-cur{background:var(--cyan)}
 .c-date{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted)}
 .card h3{margin:0 0 5px;font-size:1.05rem;font-weight:800;line-height:1.3;color:var(--white)}
@@ -78,7 +82,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .card.is-destaque .c-resumo{border-left-color:var(--yellow);background:rgba(255,225,77,.07)}
 .specs{background:#0d0d0d;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;font-size:.8rem}
 .specs div{display:flex;justify-content:space-between;gap:10px}
-.specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase}
+.specs span{color:var(--muted);font-family:'Space Mono',monospace;font-size:.68rem;text-transform:uppercase;flex-shrink:0}
 .specs b{text-align:right;font-weight:600;color:var(--white)}
 .specs .prz{color:var(--yellow);font-weight:700}
 .desc{margin:4px 0 0;color:#d4d4d8;line-height:1.45;font-size:.82rem}
@@ -109,9 +113,9 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 .modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.84);display:flex;align-items:flex-end;justify-content:center;padding:16px}
 @media(min-width:640px){.modal-bg{align-items:center}}
-.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:480px;padding:22px}
+.modal{background:#121212;color:var(--white);border:2px solid var(--white);box-shadow:6px 6px 0 var(--yellow);border-radius:20px;width:100%;max-width:480px;padding:22px;max-height:90vh;overflow-y:auto}
 .m-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.12rem;text-transform:uppercase}
+.m-top h3{margin:0;font-family:'Archivo Black',sans-serif;font-size:1.1rem;text-transform:uppercase}
 .m-close{background:transparent;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;font-weight:700}
 .m-desc{font-size:.82rem;color:#d4d4d8;margin:0 0 12px;line-height:1.45}
 .m-sublbl{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-transform:uppercase;margin:10px 0 7px}
@@ -128,6 +132,8 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .m-input:focus{outline:none;border-color:var(--yellow)}
 .m-submit{width:100%;background:var(--white);color:var(--ink);border:none;border-radius:99px;padding:12px;font-weight:800;font-size:.9rem;cursor:pointer}
 .m-submit:hover{background:var(--yellow)}
+.saude-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:#1a1a1a;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;font-size:.8rem}
+.saude-ok{color:var(--mint);font-weight:700}.saude-err{color:var(--coral);font-weight:700}
 .toast{position:fixed;top:72px;right:18px;z-index:120;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--white);padding:10px 15px;border-radius:10px;font-weight:800;font-size:.82rem;max-width:310px}
 .hidden{display:none!important}
 .vazio{grid-column:1/-1;background:var(--surface);border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
@@ -141,25 +147,26 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <span class="brand-name">RADAR.MEC</span>
   </a>
   <div class="top-actions">
-    <span class="pill-status" id="sync-pill"><i></i> IA ATIVA</span>
-    <button class="icon-btn btn-y" onclick="abrirConfig()" title="Configurar Memória da IA">⚙</button>
+    <button class="pill-status warn" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 1 FALHA(S)</button>
+    <button class="icon-btn btn-y" onclick="abrirConfig()" title="Conectar GitHub">⚙</button>
     <a class="icon-btn btn-d" href="https://github.com/viniciusrochads-engmec/radar-vagas/actions" target="_blank" title="Abrir GitHub Actions">↗</a>
   </div>
 </header>
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • 2º → 3º PERÍODO (MANHÃ LIVRE) • ATUALIZADO 08/12/2026 21:57</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 09/12/2026 00:33</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
-    <p class="hero-desc">Estágios de Engenharia Mecânica &amp; Energias Renováveis no RJ/Baixada, canal VETRio, bolsas de graduação, <b>imersões universitárias (Parque UFRJ, COPPE, PUC-Rio, IME, USP, Unicamp, ITA)</b>, prêmios e certificações Lattes.</p>
+    <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, bolsas P&amp;D, imersões universitárias, prêmios e certificações Lattes — com push no celular, e-mail e Google Agenda.</p>
     <div class="hero-btns">
-      <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / Conectar GitHub</button>
-      <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 Canal VETRio</a>
+      <button class="cta-main" onclick="abrirConfig()">🧠 Treinar IA / GitHub</button>
+      <button class="cta-sec" onclick="copiarLinkAgenda()">📅 Assinar Google Agenda (.ics)</button>
+      <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank">📲 VETRio</a>
     </div>
     <div class="stats-grid">
-      <div class="stat-cell"><div class="stat-lbl">Aprovadas</div><div class="stat-num" id="st-total">10</div></div>
-      <div class="stat-cell"><div class="stat-lbl">✨ Grandes Chances</div><div class="stat-num stat-gold" id="st-destaques">8</div></div>
-      <div class="stat-cell"><div class="stat-lbl">Feedbacks IA</div><div class="stat-num" id="st-fb">12</div></div>
+      <div class="stat-cell"><div class="stat-lbl">Ativas</div><div class="stat-num" id="st-total">13</div></div>
+      <div class="stat-cell"><div class="stat-lbl">✨ Grandes Chances</div><div class="stat-num stat-gold" id="st-destaques">11</div></div>
+      <div class="stat-cell"><div class="stat-lbl">⏰ Fecham &le; 7d</div><div class="stat-num stat-red" id="st-urg">0</div></div>
     </div>
   </section>
 
@@ -167,88 +174,98 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <div class="sec-tag">01 // ACESSO RÁPIDO AOS PORTAIS, HUBS &amp; PRÊMIOS</div>
     <div class="dock">
       <a href="https://www.parque.ufrj.br/editais/" target="_blank">🚀 Parque UFRJ</a>
+      <a href="https://www.coppetec.coppe.ufrj.br/" target="_blank">🔬 COPPETEC</a>
       <a href="https://www.crea-rj.org.br/premiocrea/" target="_blank">🏆 Prêmio CREA-RJ</a>
       <a href="https://jovemcientista.cnpq.br/projeto/premio-jovem-cientista" target="_blank">🧪 Jovem Cientista</a>
       <a href="https://www.inova.unicamp.br/" target="_blank">💡 Inova Unicamp</a>
-      <a href="https://dippg.cefet-rj.br/jipp/" target="_blank">📄 JIPP CEFET</a>
-      <a href="https://www.santanderopenacademy.com/pt_br/index.html" target="_blank">🌍 Santander</a>
-      <a href="https://www.faperj.br/?id=28.5.7" target="_blank">🔬 FAPERJ</a>
+      <a href="https://www.cefet-rj.br/index.php/editais-e-processos-seletivos" target="_blank">🎓 CEFET/UFCIRJ</a>
+      <a href="https://www.faperj.br/?id=28.5.7" target="_blank">📑 FAPERJ</a>
       <a href="https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio" target="_blank">🏛️ INMETRO</a>
-      <a href="https://www.nube.com.br/vagas-de-estagio/engenharia-mecanica" target="_blank">📋 Nube</a>
       <a href="https://www.firjan.com.br/iel/" target="_blank">🏭 IEL-RJ</a>
     </div>
 
-    <div class="sec-tag">02 // FILTROS RÁPIDOS</div>
+    <div class="sec-tag">02 // ORDENAÇÃO &amp; PRIORIDADE</div>
     <div class="frow">
-      <button class="fpill fpill-gold" id="btn-so-dest" onclick="toggleSoDestaques(this)">✨ Só Grandes Chances</button>
+      <button class="fpill active" id="ord-dest" onclick="setOrdem('destaque',this)">✨ Destaques Primeiro</button>
+      <button class="fpill" id="ord-prazo" onclick="setOrdem('prazo',this)">⏰ Prazo Mais Próximo</button>
+      <button class="fpill fpill-gold" id="btn-so-dest" onclick="toggleSoDestaques(this)">Só Grandes Chances</button>
+      <button class="fpill fpill-urg" id="btn-so-urg" onclick="toggleSoUrgentes(this)">Só Urgentes (&le;7d)</button>
     </div>
 
     <div id="c-est">
-      <div class="frow" id="fcity">
-        <button class="fpill active" onclick="setCity('todas',this)">Todas Cidades</button>
-        <button class="fpill" onclick="setCity('Rio de Janeiro',this)">Rio</button>
-        <button class="fpill" onclick="setCity('Duque de Caxias',this)">Caxias</button>
-        <button class="fpill" onclick="setCity('Nova Iguaçu',this)">Nova Iguaçu</button>
-        <button class="fpill" onclick="setCity('Belford Roxo',this)">Belford Roxo</button>
-        <button class="fpill" onclick="setCity('Remoto',this)">Remoto</button>
+      <div class="sec-tag">03 // CORREDOR DE DESLOCAMENTO (BAIXADA &amp; EIXO MARACANÃ)</div>
+      <div class="frow" id="freg">
+        <button class="fpill active" onclick="setRegiao('todas',this)">Todas Regiões</button>
+        <button class="fpill" onclick="setRegiao('Baixada Fluminense',this)">Baixada</button>
+        <button class="fpill" onclick="setRegiao('Zona Norte / Maracanã',this)">Zona Norte / Maracanã</button>
+        <button class="fpill" onclick="setRegiao('Centro & Porto',this)">Centro &amp; Porto</button>
+        <button class="fpill" onclick="setRegiao('Zona Sul',this)">Zona Sul</button>
+        <button class="fpill" onclick="setRegiao('Remoto',this)">Remoto</button>
       </div>
     </div>
 
     <div id="c-bol" class="hidden">
+      <div class="sec-tag">03 // TIPO DE BOLSA</div>
       <div class="frow" id="fbol">
         <button class="fpill active" onclick="setBolsa('todas',this)">Todas Bolsas</button>
-        <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Portugal</button>
-        <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / CNPq</button>
+        <button class="fpill" onclick="setBolsa('Mobilidade & Subsistência Exterior',this)">Mobilidade &amp; Exterior</button>
+        <button class="fpill" onclick="setBolsa('PIBIC / FAPERJ / CNPq',this)">PIBIC / FAPERJ / COPPETEC</button>
       </div>
     </div>
 
     <div id="c-des" class="hidden">
+      <div class="sec-tag">03 // IMERSÕES, PRÊMIOS &amp; DESAFIOS</div>
       <div class="frow" id="fdes">
         <button class="fpill active" onclick="setPremio('todas',this)">Todos</button>
-        <button class="fpill" onclick="setPremio('Imersões & Escolas Universitárias',this)">Imersões &amp; Escolas (UFRJ/USP/ITA)</button>
-        <button class="fpill" onclick="setPremio('Prêmios Científicos & Inovação',this)">Prêmios &amp; Congressos (CREA/CNPq)</button>
+        <button class="fpill" onclick="setPremio('Imersões & Escolas Universitárias',this)">Imersões (UFRJ/USP/ITA)</button>
+        <button class="fpill" onclick="setPremio('Prêmios Científicos & Inovação',this)">Prêmios &amp; Congressos</button>
         <button class="fpill" onclick="setPremio('Desafios & Hackathons',this)">Desafios &amp; Hackathons</button>
       </div>
     </div>
 
-    <div class="sec-tag" id="titulo-lista">03 // TODAS AS OPORTUNIDADES AUDITADAS</div>
-    <div class="grid" id="grid-op"><article class="card item-din is-destaque" data-destaque="1" data-aba="estagios" data-cat="Órgãos Públicos &amp; Estatais" data-city="Rio de Janeiro - RJ (Fundão)" data-titulo="Programa de Estágios do Cepel" data-empresa="CEPEL (Pesquisa de Energia Elétrica)" data-link="https://estagiocepel.gupy.io/"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • OURO NO LATTES</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">01</span><span class="tag t-pub">Órgãos Públicos &amp; Estatais</span></div><span class="c-date">08/12/2026</span></div><h3>Programa de Estágios do Cepel</h3><p class="c-emp">CEPEL (Pesquisa de Energia Elétrica)</p><p class="c-resumo">Banco de talentos do Cepel, maior instituição de P&amp;D do setor elétrico na América Latina.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ (Fundão)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Graduação em andamento em Engenharias e áreas afins</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://estagiocepel.gupy.io/" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="desafios" data-cat="Prêmios Científicos &amp; Inovação" data-city="Nacional / Online" data-titulo="ABCM | INFORME ESPECIAL – EDITAIS 2027" data-empresa="ABCM" data-link="https://abcm.org.br/news/view/1834"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • PRÊMIO MECÂNICA</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">02</span><span class="tag t-prm">Prêmios Científicos &amp; Inovação</span></div><span class="c-date">08/12/2026</span></div><h3>ABCM | INFORME ESPECIAL – EDITAIS 2027</h3><p class="c-emp">ABCM</p><p class="c-resumo">Prêmios da Associação Brasileira de Engenharia e Ciências Mecânicas para estudantes e pesquisadores em 2027.</p><div class="specs"><div><span>Local</span><b>Nacional / Online</b></div><div><span>Prazo</span><b class="prz">Até 23/04/2027</b></div><div><span>Requisito</span><b>Graduação em Engenharia Mecânica</b></div><div><span>Valor/Prêmio</span><b>R$ 5.000,00</b></div></div></div><div class="c-foot"><a href="https://abcm.org.br/news/view/1834" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="estagios" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ" data-titulo="5️⃣ ENGENHARIA, CIÊNCIA DE DADOS, ECONOMIA E AFINS - GENIAL SOLAR 🔗 https://tinyurl.com/v2dpe97d" data-empresa="VETRio (Telegram)" data-link="https://genial.gupy.io/job/eyJqb2JJZCI6MTI5OTY0NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • ENERGIA RENOVÁVEL</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">03</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">08/12/2026</span></div><h3>5️⃣ ENGENHARIA, CIÊNCIA DE DADOS, ECONOMIA E AFINS - GENIAL SOLAR 🔗 https://tinyurl.com/v2dpe97d</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em Data Analytics &amp; FP&amp;A na Genial Solar, maior empresa de geração solar do RJ.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Engenharia / Ciência de Dados / Economia</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://genial.gupy.io/job/eyJqb2JJZCI6MTI5OTY0NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="bolsas" data-cat="PIBIC / FAPERJ / CNPq" data-city="Estado do Rio de Janeiro" data-titulo="Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)" data-empresa="FAPERJ — Editais IC &amp; Inovação (ITI)" data-link="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • OURO NO LATTES</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">04</span><span class="tag t-bol">PIBIC / FAPERJ / CNPq</span></div><span class="c-date">08/12/2026</span></div><h3>Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)</h3><p class="c-emp">FAPERJ — Editais IC &amp; Inovação (ITI)</p><p class="c-resumo">Bolsa de Iniciação Tecnológica (IT) da FAPERJ para estudantes de graduação em projetos de inovação em empresas e ICTs.</p><div class="specs"><div><span>Local</span><b>Estado do Rio de Janeiro</b></div><div><span>Prazo</span><b class="prz">Consultar edital</b></div><div><span>Requisito</span><b>A partir do 3º período</b></div><div><span>Valor/Prêmio</span><b>Bolsa FAPERJ IT</b></div></div></div><div class="c-foot"><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="bolsas" data-cat="PIBIC / FAPERJ / CNPq" data-city="Estado do Rio de Janeiro" data-titulo="Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)" data-empresa="FAPERJ — Editais IC &amp; Inovação (ITI)" data-link="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • OURO NO LATTES</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">05</span><span class="tag t-bol">PIBIC / FAPERJ / CNPq</span></div><span class="c-date">08/12/2026</span></div><h3>Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)</h3><p class="c-emp">FAPERJ — Editais IC &amp; Inovação (ITI)</p><p class="c-resumo">Bolsa de Iniciação Científica (IC) da FAPERJ para envolver estudantes de graduação em atividades científicas e tecnológicas.</p><div class="specs"><div><span>Local</span><b>Estado do Rio de Janeiro</b></div><div><span>Prazo</span><b class="prz">Consultar edital</b></div><div><span>Requisito</span><b>A partir do 3º período e CR &gt;= 7,0</b></div><div><span>Valor/Prêmio</span><b>Bolsa FAPERJ IC</b></div></div></div><div class="c-foot"><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="desafios" data-cat="Imersões &amp; Escolas Universitárias" data-city="Rio de Janeiro - RJ (Fundão)" data-titulo="Escola de Inovação" data-empresa="Parque Tecnológico da UFRJ" data-link="https://parque.ufrj.br/escola-de-inovacao/"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • IMERSÃO DE ELITE</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">06</span><span class="tag t-ime">Imersões &amp; Escolas Universitárias</span></div><span class="c-date">08/12/2026</span></div><h3>Escola de Inovação</h3><p class="c-emp">Parque Tecnológico da UFRJ</p><p class="c-resumo">Cursos dinâmicos e práticos alinhados a inovação, sustentabilidade e tecnologias emergentes no Parque Tecnológico da UFRJ.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ (Fundão)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Estudantes de graduação</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://parque.ufrj.br/escola-de-inovacao/" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="desafios" data-cat="Imersões &amp; Escolas Universitárias" data-city="Rio de Janeiro - RJ / Windsor Barra" data-titulo="InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos" data-empresa="LNCC (MCTI)" data-link="https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • OURO NO LATTES</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">07</span><span class="tag t-ime">Imersões &amp; Escolas Universitárias</span></div><span class="c-date">08/12/2026</span></div><h3>InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos</h3><p class="c-emp">LNCC (MCTI)</p><p class="c-resumo">Chamada para submissão de resumos para a 19ª Conferência Anual da InterPore no Rio de Janeiro.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ / Windsor Barra</b></div><div><span>Prazo</span><b class="prz">Até 11/01/2027</b></div><div><span>Requisito</span><b>Estudantes de graduação e pesquisadores</b></div><div><span>Valor/Prêmio</span><b>Consultar no edital</b></div></div></div><div class="c-foot"><a href="https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din is-destaque" data-destaque="1" data-aba="estagios" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ" data-titulo="1️⃣1️⃣ ADMISTRAÇÃO, ENGENHARIA E AFINS - OCYAN 🔗 https://tinyurl.com/3br5rnzk" data-empresa="VETRio (Telegram)" data-link="https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDU2NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"><div><div class="star-banner"><span class="sp">✨</span><span>GRANDE CHANCE • ALTA ADERÊNCIA</span><span class="sp">✨</span></div><div class="c-head"><div class="c-left"><span class="c-num">08</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">08/12/2026</span></div><h3>1️⃣1️⃣ ADMISTRAÇÃO, ENGENHARIA E AFINS - OCYAN 🔗 https://tinyurl.com/3br5rnzk</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em QSMS na Ocyan com foco em melhoria contínua e SGI.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Ensino Superior em Administração ou Engenharia</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDU2NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din" data-destaque="0" data-aba="estagios" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ" data-titulo="9️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - FRONERI  🔗 https://tinyurl.com/3kajwmh8" data-empresa="VETRio (Telegram)" data-link="https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens"><div><div class="c-head"><div class="c-left"><span class="c-num">09</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">08/12/2026</span></div><h3>9️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - FRONERI  🔗 https://tinyurl.com/3kajwmh8</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em desenvolvimento de embalagens e suporte a testes industriais e comissionamento de equipamentos na Froneri.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Engenharia de Produção e afins</b></div><div><span>Valor/Prêmio</span><b>A combinar</b></div></div></div><div class="c-foot"><a href="https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
-<article class="card item-din" data-destaque="0" data-aba="estagios" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ" data-titulo="1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x" data-empresa="VETRio (Telegram)" data-link="https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&amp;entrada_apply=busca-de-vagas"><div><div class="c-head"><div class="c-left"><span class="c-num">10</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">08/12/2026</span></div><h3>1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em gerenciamento de processos e melhoria contínua.</p><div class="specs"><div><span>Local</span><b>Rio de Janeiro - RJ</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>A partir do 3º período</b></div><div><span>Valor/Prêmio</span><b>R$ 1.500,00</b></div></div></div><div class="c-foot"><a href="https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&amp;entrada_apply=busca-de-vagas" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article></div>
+    <div class="sec-tag" id="titulo-lista">04 // OPORTUNIDADES AUDITADAS PELA IA</div>
+    <div class="grid" id="grid-op"><article class="card item-din is-destaque" data-idx="1" data-dias="999" data-destaque="1" data-aba="estagios" data-regiao="Zona Norte / Maracanã" data-cat="Órgãos Públicos &amp; Estatais" data-city="Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)" data-titulo="Programa de Estágios do Cepel" data-empresa="CEPEL (Pesquisa de Energia Elétrica)" data-link="https://estagiocepel.gupy.io/"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>ENERGIA RENOVÁVEL</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">01</span><span class="tag t-pub">Órgãos Públicos &amp; Estatais</span></div><span class="c-date">09/12/2026</span></div><h3>Programa de Estágios do Cepel</h3><p class="c-emp">CEPEL (Pesquisa de Energia Elétrica)</p><p class="c-resumo">Maior instituição de P&amp;D do setor elétrico na América Latina, referência em energia e renováveis.</p><div class="specs"><div><span>Deslocamento</span><b>Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Superior em andamento</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://estagiocepel.gupy.io/" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="2" data-dias="135" data-destaque="1" data-aba="desafios" data-regiao="Nacional / Online" data-cat="Prêmios Científicos &amp; Inovação" data-city="Nacional / Online" data-titulo="ABCM | INFORME ESPECIAL – EDITAIS 2027" data-empresa="ABCM" data-link="https://abcm.org.br/news/view/1834"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>PRÊMIO MECÂNICA</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">02</span><span class="tag t-prm">Prêmios Científicos &amp; Inovação</span></div><span class="c-date">08/12/2026</span></div><h3>ABCM | INFORME ESPECIAL – EDITAIS 2027</h3><p class="c-emp">ABCM</p><p class="c-resumo">Prêmios da Associação Brasileira de Engenharia e Ciências Mecânicas para estudantes e pesquisadores em 2027.</p><div class="specs"><div><span>Deslocamento</span><b>Nacional / Online</b></div><div><span>Prazo</span><b class="prz">Até 23/04/2027</b></div><div><span>Requisito</span><b>Graduação em Engenharia Mecânica</b></div><div><span>Valor/Prêmio</span><b>R$ 5.000,00</b></div></div></div><div class="c-foot"><a href="https://abcm.org.br/news/view/1834" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="3" data-dias="999" data-destaque="1" data-aba="estagios" data-regiao="Rio de Janeiro (Geral)" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="5️⃣ ENGENHARIA, CIÊNCIA DE DADOS, ECONOMIA E AFINS - GENIAL SOLAR 🔗 https://tinyurl.com/v2dpe97d" data-empresa="VETRio (Telegram)" data-link="https://genial.gupy.io/job/eyJqb2JJZCI6MTI5OTY0NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>ENERGIA RENOVÁVEL</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">03</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">09/12/2026</span></div><h3>5️⃣ ENGENHARIA, CIÊNCIA DE DADOS, ECONOMIA E AFINS - GENIAL SOLAR 🔗 https://tinyurl.com/v2dpe97d</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em Data Analytics &amp; FP&amp;A na Genial Solar, maior geradora solar do RJ.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Graduação em Engenharia, Ciência de Dados ou afins</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://genial.gupy.io/job/eyJqb2JJZCI6MTI5OTY0NTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="4" data-dias="999" data-destaque="1" data-aba="bolsas" data-regiao="Rio de Janeiro (Geral)" data-cat="PIBIC / FAPERJ / CNPq" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)" data-empresa="FAPERJ — Editais IC &amp; Inovação (ITI)" data-link="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>OURO NO LATTES</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">04</span><span class="tag t-bol">PIBIC / FAPERJ / CNPq</span></div><span class="c-date">08/12/2026</span></div><h3>Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)</h3><p class="c-emp">FAPERJ — Editais IC &amp; Inovação (ITI)</p><p class="c-resumo">Bolsa de Iniciação Tecnológica (IT) da FAPERJ para estudantes de graduação em projetos de inovação em empresas e ICTs.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Consultar edital</b></div><div><span>Requisito</span><b>A partir do 3º período</b></div><div><span>Valor/Prêmio</span><b>Bolsa FAPERJ IT</b></div></div></div><div class="c-foot"><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="5" data-dias="999" data-destaque="1" data-aba="bolsas" data-regiao="Rio de Janeiro (Geral)" data-cat="PIBIC / FAPERJ / CNPq" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)" data-empresa="FAPERJ — Editais IC &amp; Inovação (ITI)" data-link="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>OURO NO LATTES</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">05</span><span class="tag t-bol">PIBIC / FAPERJ / CNPq</span></div><span class="c-date">08/12/2026</span></div><h3>Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)</h3><p class="c-emp">FAPERJ — Editais IC &amp; Inovação (ITI)</p><p class="c-resumo">Bolsa de Iniciação Científica (IC) da FAPERJ para envolver estudantes de graduação em atividades científicas e tecnológicas.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Consultar edital</b></div><div><span>Requisito</span><b>A partir do 3º período e CR &gt;= 7,0</b></div><div><span>Valor/Prêmio</span><b>Bolsa FAPERJ IC</b></div></div></div><div class="c-foot"><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="6" data-dias="33" data-destaque="1" data-aba="desafios" data-regiao="Rio de Janeiro (Geral)" data-cat="Imersões &amp; Escolas Universitárias" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos" data-empresa="LNCC (MCTI)" data-link="https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>IMERSÃO DE ELITE</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">06</span><span class="tag t-ime">Imersões &amp; Escolas Universitárias</span></div><span class="c-date">09/12/2026</span></div><h3>InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos</h3><p class="c-emp">LNCC (MCTI)</p><p class="c-resumo">Submissão de resumos para a 19ª Conferência Anual da Sociedade Internacional para Meios Porosos (InterPore2027) no Rio de Janeiro.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Até 11/01/2027</b></div><div><span>Requisito</span><b>Estudantes e pesquisadores</b></div><div><span>Valor/Prêmio</span><b>Participação em congresso internacional</b></div></div></div><div class="c-foot"><a href="https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="7" data-dias="999" data-destaque="1" data-aba="estagios" data-regiao="Rio de Janeiro (Geral)" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="1️⃣1️⃣ ADMISTRAÇÃO, ENGENHARIA E AFINS - OCYAN 🔗 https://tinyurl.com/3br5rnzk" data-empresa="VETRio (Telegram)" data-link="https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDU2NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>ÓLEO E GÁS</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">07</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">09/12/2026</span></div><h3>1️⃣1️⃣ ADMISTRAÇÃO, ENGENHARIA E AFINS - OCYAN 🔗 https://tinyurl.com/3br5rnzk</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em QSMS na Ocyan (Óleo &amp; Gás), focando em SGI, indicadores e normas ISO.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Ensino superior em andamento em Administração ou Engenharia</b></div><div><span>Valor/Prêmio</span><b>Consultar</b></div></div></div><div class="c-foot"><a href="https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDU2NDQsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="8" data-dias="999" data-destaque="1" data-aba="estagios" data-regiao="Rio de Janeiro (Geral)" data-cat="Órgãos Públicos &amp; Estatais" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="• Programa de Estágio" data-empresa="INB (Indústrias Nucleares do Brasil)" data-link="https://www.inb.gov.br/A-INB/Trabalhe-com-a-INB/Programa-de-Est%C3%A1gio"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>ALTA ADERÊNCIA</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">08</span><span class="tag t-pub">Órgãos Públicos &amp; Estatais</span></div><span class="c-date">09/12/2026</span></div><h3>• Programa de Estágio</h3><p class="c-emp">INB (Indústrias Nucleares do Brasil)</p><p class="c-resumo">Programa de estágio na Indústrias Nucleares do Brasil (INB) para nível superior.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Superior em andamento</b></div><div><span>Valor/Prêmio</span><b>R$ 1.552,00</b></div></div></div><div class="c-foot"><a href="https://www.inb.gov.br/A-INB/Trabalhe-com-a-INB/Programa-de-Est%C3%A1gio" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="9" data-dias="999" data-destaque="1" data-aba="bolsas" data-regiao="Rio de Janeiro (Geral)" data-cat="PIBIC / FAPERJ / CNPq" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)" data-empresa="FAPERJ — Editais IC &amp; Inovação (ITI)" data-link="https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>OURO NO LATTES</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">09</span><span class="tag t-bol">PIBIC / FAPERJ / CNPq</span></div><span class="c-date">09/12/2026</span></div><h3>Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)</h3><p class="c-emp">FAPERJ — Editais IC &amp; Inovação (ITI)</p><p class="c-resumo">Edital FAPERJ para bolsas de inovação tecnológica em projetos de P,D&amp;I, aberto a graduandos no RJ.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Graduação em andamento / Residência no RJ</b></div><div><span>Valor/Prêmio</span><b>Consultar edital</b></div></div></div><div class="c-foot"><a href="https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="10" data-dias="999" data-destaque="1" data-aba="desafios" data-regiao="Centro &amp; Porto" data-cat="Prêmios Científicos &amp; Inovação" data-city="Centro - RJ (~45–60 min)" data-titulo="CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos" data-empresa="CREA-RJ" data-link="https://www.crea-rj.org.br/premiocrea/"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>OURO NO LATTES</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">10</span><span class="tag t-prm">Prêmios Científicos &amp; Inovação</span></div><span class="c-date">09/12/2026</span></div><h3>CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos</h3><p class="c-emp">CREA-RJ</p><p class="c-resumo">Prêmio anual do CREA-RJ para TCCs e trabalhos científicos de estudantes e profissionais de engenharia.</p><div class="specs"><div><span>Deslocamento</span><b>Centro - RJ (~45–60 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Graduação em Engenharia</b></div><div><span>Valor/Prêmio</span><b>Consultar no edital</b></div></div></div><div class="c-foot"><a href="https://www.crea-rj.org.br/premiocrea/" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din is-destaque" data-idx="11" data-dias="999" data-destaque="1" data-aba="desafios" data-regiao="Centro &amp; Porto" data-cat="Prêmios Científicos &amp; Inovação" data-city="Centro - RJ (~45–60 min)" data-titulo="XIII Prêmio Crea-RJ de Trabalhos Científicos e Tecnológicos (2025)" data-empresa="CREA-RJ" data-link="https://www.crea-rj.org.br/wp-content/uploads/2026/08/TRABALHOS-PREMIADOS-XIII-PREMIO-CREA-RJ-TCT-2025-FINAL-PORTAL-planilhao-5.pdf"><div><div class="badges-top"><div class="star-banner"><span class="sp">✨</span><span>OURO NO LATTES</span></div></div><div class="c-head"><div class="c-left"><span class="c-num">11</span><span class="tag t-prm">Prêmios Científicos &amp; Inovação</span></div><span class="c-date">09/12/2026</span></div><h3>XIII Prêmio Crea-RJ de Trabalhos Científicos e Tecnológicos (2025)</h3><p class="c-emp">CREA-RJ</p><p class="c-resumo">Lista de trabalhos premiados do XIII Prêmio Crea-RJ TCT 2025, incluindo destaques em Engenharia Mecânica.</p><div class="specs"><div><span>Deslocamento</span><b>Centro - RJ (~45–60 min)</b></div><div><span>Prazo</span><b class="prz">Encerrado</b></div><div><span>Requisito</span><b>Graduação e Pós-graduação</b></div><div><span>Valor/Prêmio</span><b>Consultar no edital</b></div></div></div><div class="c-foot"><a href="https://www.crea-rj.org.br/wp-content/uploads/2026/08/TRABALHOS-PREMIADOS-XIII-PREMIO-CREA-RJ-TCT-2025-FINAL-PORTAL-planilhao-5.pdf" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din" data-idx="12" data-dias="999" data-destaque="0" data-aba="estagios" data-regiao="Rio de Janeiro (Geral)" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="9️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - FRONERI  🔗 https://tinyurl.com/3kajwmh8" data-empresa="VETRio (Telegram)" data-link="https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens"><div><div class="c-head"><div class="c-left"><span class="c-num">12</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">08/12/2026</span></div><h3>9️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - FRONERI  🔗 https://tinyurl.com/3kajwmh8</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em desenvolvimento de embalagens e suporte a testes industriais e comissionamento de equipamentos na Froneri.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>Engenharia de Produção e afins</b></div><div><span>Valor/Prêmio</span><b>A combinar</b></div></div></div><div class="c-foot"><a href="https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article>
+<article class="card item-din" data-idx="13" data-dias="999" data-destaque="0" data-aba="estagios" data-regiao="Rio de Janeiro (Geral)" data-cat="Agentes (Nube/MUDES/CIEE)" data-city="Rio de Janeiro - RJ (~45–65 min)" data-titulo="1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x" data-empresa="VETRio (Telegram)" data-link="https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&amp;entrada_apply=busca-de-vagas"><div><div class="c-head"><div class="c-left"><span class="c-num">13</span><span class="tag t-ag">Agentes (Nube/MUDES/CIEE)</span></div><span class="c-date">09/12/2026</span></div><h3>1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x</h3><p class="c-emp">VETRio (Telegram)</p><p class="c-resumo">Estágio em Gerenciamento de Processos no Rio de Janeiro com foco em mapeamento e melhoria contínua.</p><div class="specs"><div><span>Deslocamento</span><b>Rio de Janeiro - RJ (~45–65 min)</b></div><div><span>Prazo</span><b class="prz">Fluxo contínuo</b></div><div><span>Requisito</span><b>A partir do 3º período</b></div><div><span>Valor/Prêmio</span><b>R$ 1.500,00</b></div></div></div><div class="c-foot"><a href="https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&amp;entrada_apply=busca-de-vagas" target="_blank" rel="noopener" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div></article></div>
   </div>
 
   <div id="p-cur" class="hidden">
     <div class="sec-tag">CERTIFICAÇÕES DE PESO PARA O LATTES &amp; CREDLY</div>
     <div class="frow" id="fcur">
-      <button class="fpill active" onclick="setArea('todas',this)">Todas (8)</button>
-      <button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / MATLAB / CAD</button>
-      <button class="fpill" onclick="setArea('Programação (Credly)',this)">Python (Credly/Harvard)</button>
+      <button class="fpill active" onclick="setArea('todas',this)">Todas (10)</button>
+      <button class="fpill" onclick="setArea('Credly & Fabricantes',this)">ANSYS / Altair / CAD / MATLAB</button>
+      <button class="fpill" onclick="setArea('Programação & IA',this)">Python / IBM / NVIDIA / MSFT</button>
       <button class="fpill" onclick="setArea('Instituições de Elite',this)">ITA &amp; Europa</button>
     </div>
     <div class="grid"><article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">01</span><span class="tag t-cur">ANSYS BADGE</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>ANSYS Innovation Courses — CFD (Fluent), Heat Transfer &amp; FEA</h3><p class="c-emp">ANSYS Inc. (Oficial)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito com Badge Verificado</b></div><p class="desc">Física computacional de fluidos, transferência de calor e elementos finitos — base direta para pesquisa e Europa.</p></div></div><div class="c-foot"><a href="https://courses.ansys.com/" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">02</span><span class="tag t-cur">CREDLY BADGE</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>Autodesk Learn &amp; Certification — Inventor / Fusion (CAD/CAE)</h3><p class="c-emp">Autodesk (Oficial)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito (Trilhas + Badge Credly)</b></div><p class="desc">Modelagem paramétrica 3D, montagens mecânicas e preparação para credenciais oficiais Autodesk.</p></div></div><div class="c-foot"><a href="https://www.autodesk.com/learn" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">02</span><span class="tag t-cur">CREDLY BADGE</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>Autodesk Learn &amp; Certification — Inventor / Fusion 360 (CAD/CAE)</h3><p class="c-emp">Autodesk (Oficial)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito (Trilhas + Badge Credly)</b></div><p class="desc">Modelagem paramétrica 3D, montagens mecânicas, simulação estrutural e credenciais oficiais Autodesk.</p></div></div><div class="c-foot"><a href="https://www.autodesk.com/learn" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
 <article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">03</span><span class="tag t-cur">MATHWORKS</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>MATLAB &amp; Simulink Onramp + Métodos Numéricos</h3><p class="c-emp">MathWorks (Oficial)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito com Certificado Verificável</b></div><p class="desc">Aplicação direta em Cálculo Numérico, matrizes, EDOs e modelagem de sistemas térmicos/dinâmicos.</p></div></div><div class="c-foot"><a href="https://matlabacademy.mathworks.com/" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">04</span><span class="tag t-cur">CSWA PREP</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>MySolidWorks — Trilha Oficial de CAD 3D &amp; Preparação CSWA</h3><p class="c-emp">Dassault Systèmes / SolidWorks</p><div class="specs"><div><span>Formato</span><b>EAD • Conta Estudante</b></div><p class="desc">Projeto de peças, chapas, montagens e certificação industrial globalmente reconhecida (CSWA).</p></div></div><div class="c-foot"><a href="https://my.solidworks.com/training" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Programação (Credly)"><div><div class="c-head"><div class="c-left"><span class="c-num">05</span><span class="tag t-cur">CREDLY BADGE</span></div><span class="c-date">Programação (Credly)</span></div><h3>Python Essentials 1 &amp; 2 (Python Institute / Cisco NetAcad)</h3><p class="c-emp">Cisco Networking Academy + OpenEDG</p><div class="specs"><div><span>Formato</span><b>EAD • 100% Gratuito com Badge Credly</b></div><p class="desc">Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.</p></div></div><div class="c-foot"><a href="https://www.netacad.com/courses/python-essentials-1" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Programação (Credly)"><div><div class="c-head"><div class="c-left"><span class="c-num">06</span><span class="tag t-cur">HARVARD CS50</span></div><span class="c-date">Programação (Credly)</span></div><h3>CS50&#x27;s Introduction to Programming with Python (CS50P)</h3><p class="c-emp">Harvard University (EUA)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito com Certificado Oficial CS50</b></div><p class="desc">Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.</p></div></div><div class="c-foot"><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Instituições de Elite"><div><div class="c-head"><div class="c-left"><span class="c-num">07</span><span class="tag t-cur">ITA COURSERA</span></div><span class="c-date">Instituições de Elite</span></div><h3>Cursos de Engenharia, Controle e Programação do ITA</h3><p class="c-emp">ITA — Inst. Tecnológico de Aeronáutica</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito via Auxílio Financeiro</b></div><p class="desc">Cursos oficiais de professores do ITA com certificado nominal verificável para o Lattes.</p></div></div><div class="c-foot"><a href="https://www.coursera.org/ita" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
-<article class="card card-cur" data-area="Instituições de Elite"><div><div class="c-head"><div class="c-left"><span class="c-num">08</span><span class="tag t-cur">EUROPA</span></div><span class="c-date">Instituições de Elite</span></div><h3>Solar Energy &amp; Wind Energy Engineering (TU Delft / Polimi)</h3><p class="c-emp">TU Delft (Holanda) • Politecnico di Milano</p><div class="specs"><div><span>Formato</span><b>EAD • edX / Polimi Open Knowledge</b></div><p class="desc">Dimensionamento fotovoltaico, aerodinâmica de turbinas eólicas e transição energética europeia.</p></div></div><div class="c-foot"><a href="https://www.edx.org/school/delftx" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article></div>
+<article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">04</span><span class="tag t-cur">CAE / CFD</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>Altair University &amp; OpenFOAM — Simulação Estrutural e Fluidos</h3><p class="c-emp">Altair Engineering / OpenFOAM Foundation</p><div class="specs"><div><span>Formato</span><b>EAD • Licença Estudante Gratuita + Cursos</b></div><p class="desc">Otimização topológica, elementos finitos e CFD open-source para pesquisa científica sem custo de licença.</p></div></div><div class="c-foot"><a href="https://learn.altair.com/" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Credly &amp; Fabricantes"><div><div class="c-head"><div class="c-left"><span class="c-num">05</span><span class="tag t-cur">CSWA PREP</span></div><span class="c-date">Credly &amp; Fabricantes</span></div><h3>MySolidWorks — Trilha Oficial de CAD 3D &amp; Preparação CSWA</h3><p class="c-emp">Dassault Systèmes / SolidWorks</p><div class="specs"><div><span>Formato</span><b>EAD • Conta Estudante</b></div><p class="desc">Projeto de peças, chapas, montagens e certificação industrial globalmente reconhecida (CSWA).</p></div></div><div class="c-foot"><a href="https://my.solidworks.com/training" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Programação &amp; IA"><div><div class="c-head"><div class="c-left"><span class="c-num">06</span><span class="tag t-cur">CREDLY BADGE</span></div><span class="c-date">Programação &amp; IA</span></div><h3>Python Essentials 1 &amp; 2 (Python Institute / Cisco NetAcad)</h3><p class="c-emp">Cisco Networking Academy + OpenEDG</p><div class="specs"><div><span>Formato</span><b>EAD • 100% Gratuito com Badge Credly</b></div><p class="desc">Fundamentos sólidos de Python com insígnia digital verificável no Credly e LinkedIn.</p></div></div><div class="c-foot"><a href="https://www.netacad.com/courses/python-essentials-1" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Programação &amp; IA"><div><div class="c-head"><div class="c-left"><span class="c-num">07</span><span class="tag t-cur">HARVARD CS50</span></div><span class="c-date">Programação &amp; IA</span></div><h3>CS50&#x27;s Introduction to Programming with Python (CS50P)</h3><p class="c-emp">Harvard University (EUA)</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito com Certificado Oficial CS50</b></div><p class="desc">Automação, tratamento de dados, regex e testes unitários em Python com peso internacional no Lattes.</p></div></div><div class="c-foot"><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Programação &amp; IA"><div><div class="c-head"><div class="c-left"><span class="c-num">08</span><span class="tag t-cur">IBM / MSFT / NVIDIA</span></div><span class="c-date">Programação &amp; IA</span></div><h3>IBM SkillsBuild, Microsoft Learn &amp; NVIDIA DLI (IA e Dados)</h3><p class="c-emp">IBM • Microsoft • NVIDIA Deep Learning Inst.</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito com Badges e Certificados</b></div><p class="desc">Trilhas gratuitas de ciência de dados, nuvem e computação acelerada aplicadas à engenharia.</p></div></div><div class="c-foot"><a href="https://skillsbuild.org/students" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Instituições de Elite"><div><div class="c-head"><div class="c-left"><span class="c-num">09</span><span class="tag t-cur">ITA COURSERA</span></div><span class="c-date">Instituições de Elite</span></div><h3>Cursos de Engenharia, Controle e Programação do ITA</h3><p class="c-emp">ITA — Inst. Tecnológico de Aeronáutica</p><div class="specs"><div><span>Formato</span><b>EAD • Gratuito via Auxílio Financeiro</b></div><p class="desc">Cursos oficiais de professores do ITA com certificado nominal verificável para o Lattes.</p></div></div><div class="c-foot"><a href="https://www.coursera.org/ita" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article>
+<article class="card card-cur" data-area="Instituições de Elite"><div><div class="c-head"><div class="c-left"><span class="c-num">10</span><span class="tag t-cur">EUROPA</span></div><span class="c-date">Instituições de Elite</span></div><h3>Solar Energy &amp; Wind Energy Engineering (TU Delft / Polimi)</h3><p class="c-emp">TU Delft (Holanda) • Politecnico di Milano</p><div class="specs"><div><span>Formato</span><b>EAD • edX / Polimi Open Knowledge</b></div><p class="desc">Dimensionamento fotovoltaico, aerodinâmica de turbinas eólicas e transição energética europeia.</p></div></div><div class="c-foot"><a href="https://www.edx.org/school/delftx" target="_blank" rel="noopener" class="btn-open"><span>ACESSAR OFICIAL</span><span>→</span></a></div></article></div>
   </div>
 
   <section class="cream-box">
-    <div class="cb-badge"><span>IA</span> VISÃO + HUBS UNIVERSITÁRIOS</div>
-    <h2>SEU FEEDBACK AFINA O <span class="mark-c">ALGORITMO.</span></h2>
+    <div class="cb-badge"><span>FASE 1</span> AVISO PROATIVO + AGENDA + SAÚDE</div>
+    <h2>O RADAR AGORA CHAMA <span class="mark-c">VOCÊ.</span></h2>
     <div class="cb-list">
-      <div class="cb-item"><div class="cb-ico">✨</div><div><b>GRANDES CHANCES NO TOPO</b><p>Estágios de Mecânica/Renováveis, imersões de universidades de ponta e prêmios de peso no Lattes sobem com brilho dourado.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">👁️</div><div><b>VISÃO NAS FOTOS &amp; PDFs</b><p>O Gemini lê diretamente as imagens do VETRio e os PDFs dos editais para checar período e prazo exato.</p></div></div>
-      <div class="cb-item"><div class="cb-ico">⚖️</div><div><b>PONDERAÇÃO INTELIGENTE</b><p>Os cards continuam visíveis enquanto estiverem abertos — você escolhe entre ponderar, guardar pro futuro ou bloquear.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📲</div><div><b>PUSH &amp; E-MAIL SEM SENHA GOOGLE</b><p>Notificações nativas via ntfy.sh e resumo diário via Resend, sem depender de Senha de App do Google.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">📅</div><div><b>GOOGLE AGENDA (.ICS)</b><p>Assine uma única vez pelo botão no topo e receba lembretes nativos 3 dias e 1 dia antes do encerramento.</p></div></div>
+      <div class="cb-item"><div class="cb-ico">🛡️</div><div><b>VÁLVULA ANTI-503</b><p>Se a API oscilar, nenhuma vaga é descartada — fica salva na fila para reauditoria na próxima rodada.</p></div></div>
     </div>
   </section>
 </main>
@@ -265,7 +282,6 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <div class="modal">
     <div class="m-top"><h3>Feedback para a IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
     <p class="m-desc" id="nope-titulo">Como a IA deve interpretar este feedback?</p>
-
     <div class="m-sublbl">1. Peso da decisão</div>
     <div class="mode-grid" id="mode-grid">
       <button class="mode-btn sel" data-acao="ponderar" onclick="selMode(this)">
@@ -281,14 +297,13 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
         <small>Área fora do perfil (ex.: Eng. Civil, notícia, encerrado) — não enviar parecidos.</small>
       </button>
     </div>
-
     <div class="m-sublbl">2. Motivo rápido (opcional)</div>
     <div class="chips" id="nope-chips">
       <button class="chip" onclick="selChip(this)">Prazo encerrado</button>
       <button class="chip" onclick="selChip(this)">Função fora (ex.: vendas/adm)</button>
       <button class="chip" onclick="selChip(this)">Outra engenharia (ex.: Civil)</button>
       <button class="chip" onclick="selChip(this)">Período avançado demais</button>
-      <button class="chip" onclick="selChip(this)">Longe / outra cidade</button>
+      <button class="chip" onclick="selChip(this)">Deslocamento inviável</button>
       <button class="chip" onclick="selChip(this)">Só notícia, não vaga/edital</button>
     </div>
     <input type="text" id="nope-texto" class="m-input" placeholder="Ex.: vendas aqui não, mas em energia solar vale...">
@@ -299,10 +314,24 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div id="modal-cfg" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
     <div class="m-top"><h3>Conectar Memória da IA</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc">Cole seu <b>Token do GitHub</b> (com permissão de escrita em <i>Contents</i> no repositório <b>radar-vagas</b>) para que seus cliques salvem direto no <code>feedback.json</code> e treinem o Gemini.</p>
+    <p class="m-desc">Cole seu <b>Token do GitHub</b> (com permissão de escrita em <i>Contents</i> no repositório <b>radar-vagas</b>) para que seus cliques salvem direto no <code>feedback.json</code>.</p>
     <input type="password" id="cfg-token" class="m-input" placeholder="github_pat_... ou ghp_...">
     <button class="m-submit" onclick="salvarToken()">Salvar conexão neste aparelho</button>
     <p class="m-desc" style="margin-top:12px;margin-bottom:0;font-size:.75rem;color:#a1a1aa" id="cfg-status"></p>
+  </div>
+</div>
+
+<div id="modal-saude" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
+  <div class="modal">
+    <div class="m-top"><h3>🩺 Saúde das Fontes</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc">Diagnóstico da última execução automática (09/12/2026 00:33):</p>
+    <div><div class="saude-row"><div><b>Gupy Portal</b><br><small style="color:#a1a1aa">6 falhas HTTP</small></div><span class="saude-err">Erro (0)</span></div>
+<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">14 com imagem</small></div><span class="saude-ok">OK (14)</span></div>
+<div class="saude-row"><div><b>Nube Mecânica</b><br><small style="color:#a1a1aa">Operacional</small></div><span class="saude-ok">OK (0)</span></div>
+<div class="saude-row"><div><b>Órgãos Públicos &amp; Estatais</b><br><small style="color:#a1a1aa">13/24 portais ativos</small></div><span class="saude-ok">OK (6)</span></div>
+<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6 portais</small></div><span class="saude-ok">OK (6)</span></div>
+<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">9 hubs</small></div><span class="saude-ok">OK (14)</span></div>
+<div class="saude-row"><div><b>Prêmios &amp; RSS</b><br><small style="color:#a1a1aa">Editais &amp; Congressos</small></div><span class="saude-ok">OK (29)</span></div></div>
   </div>
 </div>
 
@@ -310,20 +339,29 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <script>
 const REPO = "viniciusrochads-engmec/radar-vagas";
-let aba='todas', city='todas', bolsa='todas', premio='todas', soDestaques=false, acaoSel='ponderar', cardAlvo=null;
+const ICS_URL = "https://viniciusrochads-engmec.github.io/radar-vagas/agenda.ics";
+let aba='todas', regiao='todas', bolsa='todas', premio='todas', soDestaques=false, soUrgentes=false, acaoSel='ponderar', cardAlvo=null;
 let localFB = JSON.parse(localStorage.getItem('radar_fb_v1') || '{"liked":[],"disliked":[]}');
 
 function toast(msg){
   const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');
-  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),3400);
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.add('hidden'),4200);
 }
 function toB64(str){const b=new TextEncoder().encode(str);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)}
 function fromB64(b64){const s=atob(b64.replace(/\s/g,''));const b=Uint8Array.from(s,c=>c.charCodeAt(0));return new TextDecoder().decode(b)}
 
+function copiarLinkAgenda(){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(ICS_URL).then(()=>{
+      toast('📅 Link .ics copiado! No Google Agenda: Outras agendas (+) > Do URL > Colar.');
+    }).catch(()=>prompt('Copie este link e adicione no Google Agenda (Outras agendas > Do URL):', ICS_URL));
+  } else {
+    prompt('Copie este link e adicione no Google Agenda (Outras agendas > Do URL):', ICS_URL);
+  }
+}
+
 function atualizarBadgeSync(){
   const tem = !!localStorage.getItem('radar_gh_pat');
-  const pill = document.getElementById('sync-pill');
-  pill.innerHTML = tem ? '<i></i> IA SYNC ON' : '<i></i> LOCAL';
   document.getElementById('cfg-status').textContent = tem ? '🟢 Conectado ao GitHub: cada feedback atualiza feedback.json automaticamente.' : '🟡 Sem token: seus votos funcionam neste navegador, mas ainda não vão para o robô do GitHub.';
 }
 
@@ -338,8 +376,6 @@ function aplicarEstadoLocal(){
       const b=card.querySelector('.fb-like'); if(b){b.classList.add('active');b.textContent='👍 Salvo p/ IA';}
     }
   });
-  const totalLocal = likes.size + dislikes.size;
-  document.getElementById('st-fb').textContent = Math.max(Number(document.getElementById('st-fb').textContent), totalLocal);
   atualizarBadgeSync();
 }
 
@@ -386,7 +422,6 @@ function curtirCard(btn){
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   card.classList.add('is-liked');
   btn.classList.add('active'); btn.textContent='👍 Salvo p/ IA';
-  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   sincronizarGitHub(item, 'like');
 }
 
@@ -405,7 +440,6 @@ function selMode(el){
   document.querySelectorAll('#mode-grid .mode-btn').forEach(b=>b.classList.remove('sel'));
   el.classList.add('sel');
 }
-
 function selChip(el){ el.classList.toggle('sel'); }
 
 function confirmarRejeicao(){
@@ -421,7 +455,6 @@ function confirmarRejeicao(){
   localFB.disliked.push(item);
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   cardAlvo.dataset.hidden='1'; cardAlvo.style.display='none';
-  document.getElementById('st-fb').textContent = Number(document.getElementById('st-fb').textContent) + 1;
   fecharModais();
   sincronizarGitHub(item, 'dislike');
 }
@@ -431,7 +464,7 @@ function abrirConfig(){
   atualizarBadgeSync();
   document.getElementById('modal-cfg').classList.remove('hidden');
 }
-
+function abrirSaude(){ document.getElementById('modal-saude').classList.remove('hidden'); }
 function salvarToken(){
   const v = document.getElementById('cfg-token').value.trim();
   if(v) localStorage.setItem('radar_gh_pat', v); else localStorage.removeItem('radar_gh_pat');
@@ -439,17 +472,17 @@ function salvarToken(){
   fecharModais();
   toast(v ? '🟢 GitHub conectado! Seus feedbacks já treinam a IA.' : 'Token removido deste aparelho.');
 }
-
 function fecharModais(){
   document.getElementById('modal-nope').classList.add('hidden');
   document.getElementById('modal-cfg').classList.add('hidden');
+  document.getElementById('modal-saude').classList.add('hidden');
 }
 
 const TITULOS_ABA = {
-  todas: '03 // TODAS AS OPORTUNIDADES AUDITADAS',
-  estagios: '03 // ESTÁGIOS RJ, BAIXADA & ENERGIA',
-  bolsas: '03 // BOLSAS DE GRADUAÇÃO & MOBILIDADE',
-  desafios: '03 // IMERSÕES, PRÊMIOS & DESAFIOS'
+  todas: '04 // TODAS AS OPORTUNIDADES AUDITADAS',
+  estagios: '04 // ESTÁGIOS BAIXADA & EIXO MARACANÃ/RJ',
+  bolsas: '04 // BOLSAS DE GRADUAÇÃO & MOBILIDADE',
+  desafios: '04 // IMERSÕES, PRÊMIOS & DESAFIOS'
 };
 
 function setAba(a){
@@ -463,19 +496,36 @@ function setAba(a){
   if(TITULOS_ABA[a]) document.getElementById('titulo-lista').textContent = TITULOS_ABA[a];
   filtrar();
 }
+
+function setOrdem(tipo, b){
+  document.getElementById('ord-dest').classList.toggle('active', tipo==='destaque');
+  document.getElementById('ord-prazo').classList.toggle('active', tipo==='prazo');
+  const grid = document.getElementById('grid-op');
+  const cards = [...grid.querySelectorAll('.item-din')];
+  if(tipo==='prazo'){
+    cards.sort((a,b)=>Number(a.dataset.dias)-Number(b.dataset.dias));
+  } else {
+    cards.sort((a,b)=>Number(a.dataset.idx)-Number(b.dataset.idx));
+  }
+  cards.forEach(c=>grid.appendChild(c));
+}
+
 function toggleSoDestaques(b){soDestaques=!soDestaques;b.classList.toggle('active',soDestaques);filtrar()}
-function setCity(c,b){city=c;document.querySelectorAll('#fcity .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+function toggleSoUrgentes(b){soUrgentes=!soUrgentes;b.classList.toggle('active',soUrgentes);filtrar()}
+function setRegiao(r,b){regiao=r;document.querySelectorAll('#freg .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setBolsa(bl,b){bolsa=bl;document.querySelectorAll('#fbol .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
 function setPremio(pr,b){premio=pr;document.querySelectorAll('#fdes .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');filtrar()}
+
 function filtrar(){
   document.querySelectorAll('.item-din').forEach(x=>{
     if(x.dataset.hidden==='1'){x.style.display='none';return;}
     const okDest=(!soDestaques || x.dataset.destaque==='1');
+    const okUrg=(!soUrgentes || Number(x.dataset.dias)<=7);
     const okAba=(aba==='todas'||x.dataset.aba===aba);
-    const okCity=(city==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.city.includes(city));
+    const okReg=(regiao==='todas'||(aba!=='estagios'&&aba!=='todas')||x.dataset.aba!=='estagios'||x.dataset.regiao===regiao);
     const okBol=(aba!=='bolsas'||bolsa==='todas'||x.dataset.cat===bolsa);
     const okDes=(aba!=='desafios'||premio==='todas'||x.dataset.cat===premio);
-    x.style.display=(okDest&&okAba&&okCity&&okBol&&okDes)?'flex':'none';
+    x.style.display=(okDest&&okUrg&&okAba&&okReg&&okBol&&okDes)?'flex':'none';
   });
 }
 function setArea(ar,b){
