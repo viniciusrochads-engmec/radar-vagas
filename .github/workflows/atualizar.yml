@@ -41,7 +41,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Radar Vagas Bot"
-          git add vagas.json pendentes_ia.json historico_editais.json index.html
-          git commit -m "Atualização automática de vagas (Fase 2)" || exit 0
+          git add vagas.json futuras.json pendentes_ia.json historico_editais.json perfil.json index.html
+          git commit -m "Atualização automática de vagas (Fase 3)" || exit 0
           git pull --rebase
           git push
