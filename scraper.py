@@ -658,57 +658,151 @@ def buscar_vetrio_telegram():
         return [], {"fonte": "VETRio (Telegram)", "status": "Erro", "qtd": 0, "detalhe": f"{type(e).__name__}: {str(e)[:60]}"}
 
 
+EMPRESAS_GUPY_ALVO = [
+    "rioenergy", "engiebrasil", "tag", "edpbrasil", "enel", "edf-renewables",
+    "casadosventos", "elecnordobrasil", "mdcenergia", "axiaenergia", "statkraft",
+    "aurenenergia", "voltalia", "neoenergia", "serenaenergia", "omegaenergia",
+    "weg", "aeris", "equinor", "totalenergies", "prio", "braskem", "vibraenergia",
+    "raizen", "ternium", "whitemartins", "eletrobras", "light", "naturgy",
+    "subsea7", "technipfmc", "modec", "sbm-offshore", "vallourec"
+]
+
+
+def _extrair_vagas_next_data(obj, encontrado_lista):
+    """Percorre o JSON __NEXT_DATA__ das páginas *.gupy.io em busca de objetos de vaga"""
+    if isinstance(obj, dict):
+        if "name" in obj and ("isRemoteWork" in obj or "jobUrl" in obj or "careerPageName" in obj):
+            encontrado_lista.append(obj)
+        for v in obj.values():
+            _extrair_vagas_next_data(v, encontrado_lista)
+    elif isinstance(obj, list):
+        for item in obj:
+            _extrair_vagas_next_data(item, encontrado_lista)
+
+
 def buscar_gupy():
     encontradas = []
-    erros = 0
-    consultas = [
-        "estagio engenharia mecanica",
-        "estagio energia",
-        "estagio manutencao",
-        "estagio projetos mecanicos",
-        "estagiario engenharia",
-        "estagio renovaveis"
-    ]
-    for q in consultas:
+    vistos_gupy = set()
+    codigos_erro = set()
+
+    def _adicionar_vaga(titulo, desc, emp, cid, link, prazo_api=""):
+        if not link or link in vistos_gupy:
+            return
+        norm_tit = normalizar(titulo)
+        norm_cid = normalizar(cid)
+        busca = normalizar(f"{titulo} {desc} {emp}")
+        eh_est = any(k in norm_tit for k in ["estagi", "intern"])
+        eh_local = any(c in norm_cid for c in TODOS_LOCAIS_ESTAGIO) and not REGEX_OUTROS_ESTADOS.search(norm_cid)
+        eh_area = any(t in busca for t in TERMOS_AREA)
+        if eh_est and eh_local and eh_area and eh_valido_basico(titulo, link):
+            vistos_gupy.add(link)
+            eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica"] + EMPRESAS_ENERGIA_CHAVE)
+            desc_limpa = BeautifulSoup(desc or "", "html.parser").get_text(" ", strip=True)
+            if prazo_api:
+                desc_limpa = f"Prazo limite oficial Gupy: {prazo_api} | {desc_limpa}"
+            encontradas.append({
+                "aba": "estagios",
+                "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia",
+                "titulo": titulo,
+                "empresa": emp,
+                "local": formatar_cidade(cid),
+                "link": link,
+                "texto_bruto": desc_limpa
+            })
+
+    # Camada 1: API do Portal Gupy com cabeçalhos de origem
+    headers_gupy = dict(HEADERS_HTTP)
+    headers_gupy["Origin"] = "https://portal.gupy.io"
+    headers_gupy["Referer"] = "https://portal.gupy.io/"
+
+    for q in ["estagio engenharia mecanica", "estagio energia", "estagio manutencao", "estagio renovaveis"]:
         try:
             url = f"https://employability-portal.gupy.io/api/v1/jobs?jobName={urllib.parse.quote(q)}&limit=40&offset=0"
-            resp = baixar_url_seguro(url, timeout=12)
-            if resp.status_code != 200:
-                erros += 1
-                print(f"  [Gupy HTTP {resp.status_code}] busca '{q}'")
-                continue
-            for v in resp.json().get("data", []):
-                titulo = v.get("name", "")
-                desc = v.get("description", "")
-                emp = v.get("careerPageName", "") or "Gupy"
-                cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
-                prazo_api = v.get("applicationDeadline") or ""
-                norm_tit = normalizar(titulo)
-                norm_cid = normalizar(cid)
-                busca = normalizar(f"{titulo} {desc} {emp}")
-                eh_est = any(k in norm_tit for k in ["estagi", "intern"]) or v.get("type") == "vacancy_type_internship"
-                eh_local = any(c in norm_cid for c in TODOS_LOCAIS_ESTAGIO) and not REGEX_OUTROS_ESTADOS.search(norm_cid)
-                eh_area = any(t in busca for t in TERMOS_AREA)
-                if eh_est and eh_local and eh_area and eh_valido_basico(titulo):
-                    eh_ren = any(k in busca for k in ["solar", "eolica", "renovavel", "renovaveis", "eficiencia energetica", "hidrogenio", "transicao energetica"] + EMPRESAS_ENERGIA_CHAVE)
-                    desc_limpa = BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)
-                    if prazo_api:
-                        desc_limpa = f"Prazo limite oficial Gupy: {prazo_api} | {desc_limpa}"
-                    encontradas.append({
-                        "aba": "estagios",
-                        "categoria": "Energia Solar & Eólica" if eh_ren else "Indústria & Engenharia",
-                        "titulo": titulo,
-                        "empresa": emp,
-                        "local": formatar_cidade(cid),
-                        "link": v.get("jobUrl", ""),
-                        "texto_bruto": desc_limpa
-                    })
+            resp = requests.get(url, headers=headers_gupy, timeout=12)
+            if resp.status_code == 200:
+                for v in resp.json().get("data", []):
+                    cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
+                    _adicionar_vaga(
+                        v.get("name", ""),
+                        v.get("description", ""),
+                        v.get("careerPageName", "") or "Gupy",
+                        cid,
+                        v.get("jobUrl", ""),
+                        v.get("applicationDeadline") or ""
+                    )
+            else:
+                codigos_erro.add(f"API:{resp.status_code}")
         except Exception as e:
-            erros += 1
-            print(f"  [Gupy erro] '{q}': {type(e).__name__}")
-    status = "Erro" if erros == len(consultas) else ("Alerta" if erros > 0 else "OK")
-    print(f"Gupy Portal v1: {len(encontradas)} vagas encontradas ({erros} erros).")
-    return encontradas, {"fonte": "Gupy Portal", "status": status, "qtd": len(encontradas), "detalhe": f"{erros} falhas HTTP" if erros else "Operacional"}
+            codigos_erro.add(f"API:{type(e).__name__}")
+
+    # Camada 2: Páginas de carreira *.gupy.io (lendo __NEXT_DATA__ do HTML)
+    paginas_ok = 0
+    for sub in EMPRESAS_GUPY_ALVO:
+        try:
+            resp = baixar_url_seguro(f"https://{sub}.gupy.io/", timeout=8)
+            if resp.status_code != 200:
+                continue
+            paginas_ok += 1
+            soup = BeautifulSoup(resp.text, "html.parser")
+            tag_next = soup.find("script", id="__NEXT_DATA__")
+            if not tag_next or not tag_next.string:
+                continue
+            brutas = []
+            _extrair_vagas_next_data(json.loads(tag_next.string), brutas)
+            for v in brutas:
+                jid = v.get("id")
+                link_v = v.get("jobUrl") or (f"https://{sub}.gupy.io/jobs/{jid}" if jid else f"https://{sub}.gupy.io/")
+                cid = f"{v.get('city', '')} {v.get('state', '')} {'remoto' if v.get('isRemoteWork') else ''}"
+                _adicionar_vaga(
+                    v.get("name", ""),
+                    v.get("description", ""),
+                    v.get("careerPageName") or sub.upper(),
+                    cid,
+                    link_v,
+                    v.get("applicationDeadline") or ""
+                )
+        except Exception:
+            pass
+
+    # Camada 3: Fallback RSS indexado (site:gupy.io/jobs)
+    consultas_gupy_rss = [
+        'site:gupy.io/jobs ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "manutenção" OR "projetos") ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu" OR "remoto") when:21d',
+        'site:gupy.io/jobs ("estágio" OR "estagiário") ("energia" OR "solar" OR "eólica" OR "renováveis" OR "offshore") ("Rio de Janeiro" OR "remoto") when:21d'
+    ]
+    rss_ok = 0
+    for q_rss in consultas_gupy_rss:
+        try:
+            resp = baixar_url_seguro(f"https://news.google.com/rss/search?q={urllib.parse.quote(q_rss)}&hl=pt-BR&gl=BR&ceid=BR:pt-419", timeout=10)
+            if resp.status_code == 200:
+                rss_ok += 1
+                for item in ET.fromstring(resp.content).findall(".//item")[:5]:
+                    titulo_raw = item.findtext("title", "").split(" - Gupy")[0].strip()
+                    partes_t = titulo_raw.split(" - ")
+                    titulo_v = partes_t[0].strip()
+                    emp_v = partes_t[1].strip() if len(partes_t) > 1 else "Gupy"
+                    link_v = item.findtext("link", "")
+                    if link_v and link_v not in vistos_gupy and eh_valido_basico(titulo_v, link_v):
+                        vistos_gupy.add(link_v)
+                        encontradas.append({
+                            "aba": "estagios",
+                            "categoria": "Energia Solar & Eólica" if any(k in normalizar(f"{titulo_v} {emp_v}") for k in ["solar", "eolica", "energia", "renovav"] + EMPRESAS_ENERGIA_CHAVE) else "Indústria & Engenharia",
+                            "titulo": titulo_v,
+                            "empresa": f"{emp_v} (Gupy)",
+                            "local": "Rio de Janeiro / Baixada / Remoto",
+                            "link": link_v
+                        })
+        except Exception:
+            pass
+
+    if encontradas or paginas_ok > 0 or rss_ok > 0:
+        status = "OK"
+        detalhe = f"{paginas_ok} páginas *.gupy.io + RSS ativo" + (f" ({', '.join(sorted(codigos_erro))})" if codigos_erro else "")
+    else:
+        status = "Erro"
+        detalhe = ", ".join(sorted(codigos_erro)) or "Sem resposta"
+
+    print(f"Gupy (3 camadas): {len(encontradas)} vagas encontradas | {detalhe}")
+    return encontradas, {"fonte": "Gupy Portal", "status": status, "qtd": len(encontradas), "detalhe": detalhe}
 
 
 def montar_bloco_aprendizado(feedback):
