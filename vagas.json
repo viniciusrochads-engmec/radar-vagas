@@ -6,18 +6,19 @@
     "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
     "regiao": "Zona Norte / Maracanã",
     "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Ensino Superior em andamento",
+    "periodo": "Estudante de graduação (Engenharia)",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos para estágio no Cepel, maior instituição de P&D do setor elétrico na América Latina.",
+    "resumo": "Banco de talentos para estágio no Centro de Pesquisas de Energia Elétrica (Cepel), maior ICT de P&D do setor elétrico na América Latina.",
     "checklist": [
-      "Estudante de engenharia ou áreas correlatas",
-      "Cadastro no banco de talentos"
+      "Cadastro no Banco de Talentos",
+      "Estar cursando graduação compatível",
+      "Disponibilidade para estágio"
     ],
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://estagiocepel.gupy.io/",
-    "data": "09/12/2026"
+    "data": "10/12/2026"
   },
   {
     "aba": "desafios",
@@ -68,45 +69,25 @@
     "regiao": "Rio de Janeiro (Geral)"
   },
   {
-    "aba": "desafios",
-    "categoria": "Imersões & Escolas Universitárias",
-    "titulo": "InterPore2027 abre chamada para submissão de resumos e fortalece a participação do Brasil na ciência internacional de meios porosos",
-    "empresa": "LNCC (MCTI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Estudantes e pesquisadores",
-    "salario": "Publicação internacional",
-    "prazo": "Até 11/01/2027",
-    "resumo": "Chamada para submissão de resumos na InterPore2027, conferência internacional de meios porosos sediada no RJ.",
-    "checklist": [
-      "Submissão de resumo em inglês",
-      "Pesquisa relevante na área"
-    ],
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.gov.br/lncc/pt-br/assuntos/noticias/ultimas-noticias-1/interpore2027-abre-chamada-para-submissao-de-resumos-e-fortalece-a-participacao-do-brasil-na-ciencia-internacional-de-meios-porosos",
-    "data": "09/12/2026"
-  },
-  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Graduados ou Técnicos",
-    "salario": "Consultar",
+    "periodo": "Graduação em andamento (2º/3º período) ou Técnico",
+    "salario": "Consultar tabela FAPERJ",
     "prazo": "Fluxo contínuo",
-    "resumo": "Programa de Bolsa de Inovação Tecnológica (INT) da FAPERJ para projetos em MPMEs e ecossistemas de inovação no RJ.",
+    "resumo": "Programa de bolsas da FAPERJ para inovação tecnológica em empresas e ambientes de inovação no RJ.",
     "checklist": [
-      "Graduação ou Ensino Médio Técnico",
-      "Currículo Lattes atualizado",
-      "Residir no Estado do RJ"
+      "Ensino médio técnico ou graduação",
+      "Residir no Estado do Rio de Janeiro",
+      "Currículo Lattes atualizado"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "09/12/2026"
+    "data": "10/12/2026"
   },
   {
     "aba": "desafios",
@@ -130,19 +111,23 @@
     "data": "09/12/2026"
   },
   {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "9️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - FRONERI  🔗 https://tinyurl.com/3kajwmh8",
-    "empresa": "VETRio (Telegram)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Engenharia de Produção e afins",
-    "salario": "A combinar",
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Escola de Inovação",
+    "empresa": "Parque Tecnológico da UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Estudante ou profissional",
+    "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em desenvolvimento de embalagens e suporte a testes industriais e comissionamento de equipamentos na Froneri.",
-    "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://www.vagas.com.br/vagas/v2845708/estagio-em-desenvolvimento-de-embalagens",
-    "data": "08/12/2026",
-    "regiao": "Rio de Janeiro (Geral)"
+    "resumo": "Escola de Inovação do Parque Tecnológico da UFRJ oferece cursos práticos em inovação, tecnologia e sustentabilidade.",
+    "checklist": [
+      "Profissionais ou estudantes interessados em i",
+      "Disponibilidade para acompanhar as capacitaçõ"
+    ],
+    "destaque": true,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://parque.ufrj.br/escola-de-inovacao/",
+    "data": "10/12/2026"
   }
 ]
