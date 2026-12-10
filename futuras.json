@@ -6,16 +6,17 @@
     "empresa": "VETRio (Telegram)",
     "regiao": "Zona Norte / Maracanã",
     "local": "Barra da Tijuca - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Cursando do 4º ao 6º período",
+    "periodo": "4º ao 6º período (Engenharias)",
     "salario": "R$ 1.700,00",
     "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Engenharia na Barra da Tijuca. Exige a partir do 4º período e horário incompatível (08h às 15h).",
+    "resumo": "Estágio em Engenharia na Barra da Tijuca voltado para controle de obras, exigindo 4º ao 6º período.",
     "checklist": [
-      "Cursando do 4º ao 6º período",
-      "Disponibilidade das 08h às 15h"
+      "Cursando 4º ao 6º período",
+      "Engenharia e afins",
+      "Disponibilidade 08h às 15h"
     ],
     "destaque": false,
-    "selo_destaque": "ENGENHARIA CIVIL",
+    "selo_destaque": "OBRAS E PROJETOS",
     "link": "https://ciee.app/detalhes-vaga/6321908",
     "data": "10/12/2026"
   },
@@ -232,17 +233,17 @@
     "titulo": "Programa Capes-Brafagri abre edital para intercâmbio na França",
     "empresa": "Fomento Externo / Mobilidade",
     "regiao": "Nacional / Online",
-    "local": "França / Brasil",
-    "periodo": "Engenharias (geralmente a partir do 4º/5º período)",
+    "local": "França",
+    "periodo": "Engenharias (geralmente 4º+ período)",
     "salario": "Bolsa Capes / Brafagri",
-    "prazo": "Consultar edital vigência 2027",
-    "resumo": "Programa Capes-Brafagri para intercâmbio na França voltado a engenharias (consórcio CAPES).",
+    "prazo": "Consultar",
+    "resumo": "Programa de intercâmbio Capes-Brafagri para engenharias na França.",
     "checklist": [
-      "Estar matriculado em curso participante do Br",
-      "Bom desempenho acadêmico"
+      "Estudante de engenharia",
+      "Período avançado"
     ],
     "destaque": false,
-    "selo_destaque": "INTERCÂMBIO",
+    "selo_destaque": "FUTURO",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQczlKYldicWlyUEdMVE9tTi0zY2o2YjlPaWc3dUtPWUNmbjg3TEVRR3NpSG1wMm95QWRFOXVtSF9mWWIzYVl0MWIwZndYa0IwVzNqNnAzaEZEamVURzRIUEpsaGZ4R1hKLUJfVll4Z1ZobTVIc0p2S1o3TmxVU2VCRGw1bEF0Rzcwd3QzYnRpcDFZS0hSclQyRVBlU044djA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "10/12/2026"
   },
@@ -251,19 +252,19 @@
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "7️⃣ ENG. CIVIL, ENG. ELÉTRICA, ENG. INDUSTRIAL OU ENG. MECÂNICA - FLOWSERVE 🔗 https://tinyurl.com/5pd5e9rd",
     "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Período avançado (4º ano)",
+    "regiao": "Nacional / Online",
+    "local": "Campo Grande e região - RJ",
+    "periodo": "Início do 4º ano / período avançado",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Estágio na Flowserve em Manutenção industrial, aceita Eng. Mecânica mas exige período avançado.",
+    "resumo": "Estágio na Flowserve em Manutenção Industrial para Eng. Mecânica, exigindo período avançado e residência próxima.",
     "checklist": [
-      "Cursando até o início do 4º ano",
-      "Excel intermediário",
-      "Residir em Campo Grande ou região"
+      "Cursando 4º ano em diante",
+      "Engenharia Mecânica ou correlatas",
+      "Excel intermediário"
     ],
     "destaque": false,
-    "selo_destaque": "FUTURO ALVO",
+    "selo_destaque": "MANUTENÇÃO",
     "link": "https://tinyurl.com/5pd5e9rd",
     "data": "10/12/2026"
   },
@@ -384,6 +385,47 @@
     "destaque": false,
     "selo_destaque": "MESTRADO MECÂNICA",
     "link": "https://abcm.org.br/news/view/1835",
+    "data": "10/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "1️⃣1️⃣ ADM., COMÉRCIO EXTERIOR, ENGENHARIA DE PRODUÇÃO, RI - R$ 1.643,30 🔗 https://tinyurl.com/a7wnpsck",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Nacional / Online",
+    "local": "Barreto (Niterói) - RJ",
+    "periodo": "4º ao 6º período de Engenharia",
+    "salario": "R$ 1.643,30",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Estágio em multinacional de óleo e gás em Niterói com foco em suprimentos e compras.",
+    "checklist": [
+      "Cursando entre 4º e 6º período de Engenharia",
+      "Excel e Inglês intermediários"
+    ],
+    "destaque": false,
+    "selo_destaque": "EMPRESA ALVO",
+    "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85753",
+    "data": "10/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "Mobilidade & Subsistência Exterior",
+    "titulo": "Edital Interno nº 08/2025 - Intercâmbio Estudantil",
+    "empresa": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI",
+    "regiao": "Nacional / Online",
+    "local": "Portugal / CEFET-RJ",
+    "periodo": "CRA >= 7.0 e período avançado",
+    "salario": "R$ 2.500,00",
+    "prazo": "Até 31/12/2025",
+    "resumo": "Edital de intercâmbio estudantil para institutos portugueses com bolsas de R$ 2.500,00 por mês.",
+    "checklist": [
+      "CRA igual ou superior a 7,0",
+      "Matriculado em Engenharia Mecânica",
+      "Nacionalidade brasileira"
+    ],
+    "destaque": false,
+    "selo_destaque": "FUTURO INTERCÂMBIO",
+    "link": "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
     "data": "10/12/2026"
   }
 ]
