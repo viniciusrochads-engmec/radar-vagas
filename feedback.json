@@ -161,6 +161,16 @@
       "data": "09/12/2026",
       "acao": "ponderar",
       "motivo": "Outra engenharia (ex.: Civil)"
+    },
+    {
+      "titulo": "Escola de Inovação",
+      "empresa": "Parque Tecnológico da UFRJ",
+      "categoria": "Imersões & Escolas Universitárias",
+      "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+      "link": "https://parque.ufrj.br/escola-de-inovacao/",
+      "data": "10/12/2026",
+      "acao": "futuro",
+      "motivo": "eles pedem que a coclusão do curso seja em 2028"
     }
   ],
   "funil": {}
