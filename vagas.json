@@ -6,18 +6,18 @@
     "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
     "regiao": "Zona Norte / Maracanã",
     "local": "Ilha do Fundão, Rio de Janeiro - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Estudantes de Engenharia / P&D",
+    "periodo": "Estudantes de graduação",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos do Cepel para estágio em P&D e setor elétrico na Ilha do Fundão, excelente para Engenharia Mecânica.",
+    "resumo": "Banco de talentos do Cepel, maior ICT de P&D do setor elétrico na América Latina, localizado na Ilha do Fundão.",
     "checklist": [
       "Cadastro no Banco de Talentos",
-      "Disponibilidade para estágio no RJ"
+      "Disponibilidade para estágio no Rio de Janeir"
     ],
     "destaque": true,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "selo_destaque": "GRANDE CHANCE",
     "link": "https://estagiocepel.gupy.io/",
-    "data": "10/12/2026"
+    "data": "11/12/2026"
   },
   {
     "aba": "desafios",
@@ -74,19 +74,19 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Graduação em andamento ou completa",
-    "salario": "Consultar edital",
-    "prazo": "Consultar",
-    "resumo": "Edital FAPERJ para Bolsa de Inovação Tecnológica (INT) em projetos de P,D&I no RJ, aberto para graduandos.",
+    "periodo": "Graduação ou Técnico",
+    "salario": "Conforme tabela FAPERJ",
+    "prazo": "Consultar edital",
+    "resumo": "Edital FAPERJ para bolsas de inovação tecnológica (INT) voltadas a graduados e técnicos em projetos de P,D&I no RJ.",
     "checklist": [
-      "Graduação em instituição reconhecida pelo MEC",
-      "Residir no Estado do Rio de Janeiro",
       "Currículo Lattes atualizado",
-      "Cadastro SisFAPERJ atualizado"
+      "Cadastro SisFAPERJ",
+      "Residir no Estado do RJ",
+      "Não acumular com outra bolsa"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "10/12/2026"
+    "data": "11/12/2026"
   }
 ]
