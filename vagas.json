@@ -5,17 +5,17 @@
     "titulo": "Programa de Estágios do Cepel",
     "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
     "regiao": "Zona Norte / Maracanã",
-    "local": "Ilha do Fundão, Rio de Janeiro - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Estudantes de graduação",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Graduação em andamento",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos do Cepel, maior ICT de P&D do setor elétrico na América Latina, localizado na Ilha do Fundão.",
+    "resumo": "Banco de talentos do Cepel, maior centro de P&D do setor elétrico da América Latina. Ótimo para futuros projetos em energia.",
     "checklist": [
       "Cadastro no Banco de Talentos",
-      "Disponibilidade para estágio no Rio de Janeir"
+      "Currículo atualizado"
     ],
     "destaque": true,
-    "selo_destaque": "GRANDE CHANCE",
+    "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://estagiocepel.gupy.io/",
     "data": "11/12/2026"
   },
@@ -74,19 +74,59 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Graduação ou Técnico",
-    "salario": "Conforme tabela FAPERJ",
-    "prazo": "Consultar edital",
-    "resumo": "Edital FAPERJ para bolsas de inovação tecnológica (INT) voltadas a graduados e técnicos em projetos de P,D&I no RJ.",
+    "periodo": "Técnico ou Graduado em Instituição reconhecida pelo MEC",
+    "salario": "Consultar tabela FAPERJ",
+    "prazo": "Fluxo contínuo / 2026",
+    "resumo": "Programa Bolsa de Inovação Tecnológica (INT) da FAPERJ para profissionais técnicos, graduados e pós em P,D&I.",
     "checklist": [
+      "Ensino técnico ou graduação completa/cursando",
+      "Residir no Estado do Rio de Janeiro",
       "Currículo Lattes atualizado",
-      "Cadastro SisFAPERJ",
-      "Residir no Estado do RJ",
-      "Não acumular com outra bolsa"
+      "Não acumular outra bolsa"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "11/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
+    "empresa": "CREA-RJ",
+    "regiao": "Centro & Porto",
+    "local": "Centro - RJ (~45–60 min)",
+    "periodo": "Estudantes e profissionais",
+    "salario": "Premiação estadual",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Premiação anual do Crea-RJ para valorizar trabalhos científicos, TCCs e pesquisas de estudantes e profissionais do estado.",
+    "checklist": [
+      "Trabalho científico ou TCC",
+      "Vínculo com instituição de ensino do RJ"
+    ],
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.crea-rj.org.br/premiocrea/",
+    "data": "11/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
+    "empresa": "CNPq / FRM / Shell",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Online",
+    "periodo": "Estudante de Graduação",
+    "salario": "Premiação em dinheiro",
+    "prazo": "Acompanhar edições futuras",
+    "resumo": "Divulgação dos habilitados na categoria Ensino Superior do 32º Prêmio Jovem Cientista, incluindo estudantes da UFRJ.",
+    "checklist": [
+      "Projeto científico",
+      "Vínculo com ensino superior"
+    ],
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
     "data": "11/12/2026"
   }
 ]
