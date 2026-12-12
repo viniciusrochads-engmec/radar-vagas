@@ -1,13 +1,4 @@
 {
-  "crea-rj xiii premio crea-rj de trabalhos cientificos e tecnologicos (2025)": {
-    "titulo": "XIII Prêmio Crea-RJ de Trabalhos Científicos e Tecnológicos (2025)",
-    "empresa": "CREA-RJ",
-    "categoria": "Prêmios Científicos & Inovação",
-    "mes_janela": "Dezembro",
-    "ultimo_prazo": "Encerrado",
-    "link": "https://www.crea-rj.org.br/wp-content/uploads/2026/08/TRABALHOS-PREMIADOS-XIII-PREMIO-CREA-RJ-TCT-2025-FINAL-PORTAL-planilhao-5.pdf",
-    "arquivado_em": "09/12/2026"
-  },
   "crea-rj crea-rj — premio de trabalhos cientificos e tecnologicos": {
     "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
     "empresa": "CREA-RJ",
@@ -26,15 +17,6 @@
     "link": "https://jovemcientista.cnpq.br/projeto/premio-jovem-cientista",
     "arquivado_em": "10/12/2026"
   },
-  "cnpq / frm / shell resultado das inscricoes pre-selecionadas": {
-    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
-    "empresa": "CNPq / FRM / Shell",
-    "categoria": "Prêmios Científicos & Inovação",
-    "mes_janela": "Dezembro",
-    "ultimo_prazo": "Acompanhar edições futuras",
-    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
-    "arquivado_em": "12/12/2026"
-  },
   "_emails_enviados": [
     "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
@@ -47,5 +29,118 @@
     "https://www.crea-rj.org.br/premiocrea/",
     "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
     "https://abcm.org.br/news/view/1834"
-  ]
+  ],
+  "_gupy_slugs": {
+    "engiebrasil": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "tag": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "edpbrasil": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "enel": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "edf-renewables": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "elecnordobrasil": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "mdcenergia": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "statkraft": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "voltalia": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "neoenergia": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "serenaenergia": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "omegaenergia": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "equinor": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "totalenergies": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "braskem": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "raizen": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "ternium": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "whitemartins": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "light": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "naturgy": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "subsea7": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "technipfmc": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "modec": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "sbm-offshore": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    },
+    "vallourec": {
+      "falhas": 1,
+      "ultima": "12/12/2026"
+    }
+  },
+  "_monitor": {
+    "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
+      "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
+      "visto": "12/12/2026"
+    },
+    "https://www.cepel.br/trabalhe-conosco/": {
+      "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
+      "visto": "12/12/2026"
+    }
+  },
+  "_ult_falhas": []
 }

@@ -207,26 +207,6 @@
     "data": "11/12/2026"
   },
   {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
-    "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ / Online (~45–60 min)",
-    "periodo": "Estudantes e profissionais de nível superior",
-    "salario": "Premiação em dinheiro/medalha",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Premiação anual do Crea-RJ para TCCs e pesquisas científicas de estudantes de engenharia.",
-    "checklist": [
-      "Trabalho científico ou TCC concluído",
-      "Vínculo com instituição de ensino no RJ"
-    ],
-    "destaque": false,
-    "selo_destaque": "PRÊMIO CREA-RJ",
-    "link": "https://www.crea-rj.org.br/premiocrea/",
-    "data": "10/12/2026"
-  },
-  {
     "aba": "bolsas",
     "categoria": "Mobilidade & Subsistência Exterior",
     "titulo": "Programa Capes-Brafagri abre edital para intercâmbio na França",
@@ -452,42 +432,21 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣5️⃣ ENGENHARIA INDUSTRIAL, MECÂNICA, ELÉTRICA, DE AUTOMAÇÃO OU DE PRODUÇÃO - MESSER GASES 🔗 https://tinyurl.com/bddpp",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Engenharias / Formatura jul/2028+",
-    "salario": "Compatível com o mercado",
-    "prazo": "Até 06/01/2027",
-    "resumo": "Programa de estágio industrial da Messer Gases. Exige formatura a partir de julho de 2028.",
-    "checklist": [
-      "Cursando Engenharia Mecânica",
-      "Formatura a partir de jul/2028",
-      "Disponibilidade para 6h/dia"
-    ],
-    "destaque": false,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
-    "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "9️⃣ ENGENHARIA DA COMPUTAÇÃO, CIÊNCIA DE DADOS E AFINS - SHELL 🔗 https://tinyurl.com/mustvw6f",
     "empresa": "VETRio (Telegram)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Eng. Computação, Ciência de Dados e afins (a partir do período compatível com 2028)",
-    "salario": "Compatível com o mercado",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio na Shell para estudantes com formatura a partir de dezembro de 2028.",
+    "periodo": "Engenharia da Computação, Ciência de Dados e afins",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Vaga de estágio em inovação digital e dados na Shell exigindo formatura em 2028.",
     "checklist": [
-      "Cursando graduação",
-      "Previsão de formatura a partir de dez/2028",
-      "Inglês avançado"
+      "Inglês avançado",
+      "Previsão de formatura a partir de dezembro/20",
+      "Disponibilidade até 2 anos"
     ],
     "destaque": false,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "selo_destaque": "FUTURO",
     "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
     "data": "12/12/2026"
   },
@@ -496,19 +455,15 @@
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "8️⃣ ENGENHARIA AMBIENTAL, ENGENHARIA HÍDRICA - R$ 2.146,80 🔗 https://tinyurl.com/5fzcxw67",
     "empresa": "VETRio (Telegram)",
-    "regiao": "Nacional / Online",
-    "local": "Niterói - RJ",
-    "periodo": "4º ao 6º período de Engenharia",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "4º ao 6º período",
     "salario": "R$ 2.146,80",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em estaleiro na Ponta d'Areia (Niterói) com foco em meio ambiente e SGI, exigindo do 4º ao 6º período.",
-    "checklist": [
-      "Cursando do 4º ao 6º período de Engenharia",
-      "Pacote Office intermediário (Excel)",
-      "Disponibilidade presencial em Niterói"
-    ],
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
     "destaque": false,
-    "selo_destaque": "ENGENHARIA NAVAL",
+    "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85764",
     "data": "12/12/2026"
   },
@@ -551,106 +506,5 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQ1hhdE5zeE56SWtVdE1RYWgwU1Q3THJES0cxOWdMLWR6NzZiNno4UEZoa1N3MnNnVmNKUy1mRUU5UFExWjhkN0lReUVfR2tDZ2FxbFVDclJUWUhQYS1ISVlGb3p1U2QtUXlhYXFORkp5alZuQmxCMDNOYUZLSEp5VnUyNWxZdlpXZmRnMXZRYXRZZG1vWURwdzBQVW9EMUtXQk1UeEFOWjJLZjA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "11/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣3️⃣ ENGENHARIA DE TELECOMUNICAÇÕES - TIM 🔗 https://tinyurl.com/5ada8ank",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "4º/5º+ período (formatura em 2028)",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio exclusivo para mulheres em Engenharia de Telecomunicações na TIM, exigindo formatura em 2028.",
-    "checklist": [
-      "Cursando Engenharia de Telecomunicações",
-      "Previsão de formatura entre jun/28 e dez/28",
-      "Residir no Rio de Janeiro"
-    ],
-    "destaque": false,
-    "selo_destaque": "ENGENHARIA",
-    "link": "https://programadeestagiostem.gupy.io/job/eyJqb2JJZCI6MTMwMTg0NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "Publications & Submissions",
-    "empresa": "ASME Competitions",
-    "regiao": "Nacional / Online",
-    "local": "Global / Online",
-    "periodo": "Estudante ou Profissional de Engenharia",
-    "salario": "Visibilidade Acadêmica",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Portal de publicações e submissões da ASME voltado a engenheiros mecânicos e pesquisadores de projetos avançados.",
-    "checklist": [
-      "Artigo científico ou projeto",
-      "Filiação ASME"
-    ],
-    "destaque": false,
-    "selo_destaque": "PUBLICAÇÃO TÉCNICA",
-    "link": "https://www.asme.org/publications-submissions",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣1️⃣ ADM., COMÉRCIO EXTERIOR, ENGENHARIA DE PRODUÇÃO, RI - R$ 1.643,30 🔗 https://tinyurl.com/a7wnpsck",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Nacional / Online",
-    "local": "Barreto (Niterói) - RJ",
-    "periodo": "4º ao 6º período de Engenharia de Produção e afins",
-    "salario": "R$ 1.643,30",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Administração/Engenharia na região de Niterói. Exige entre o 4º e o 6º período, podendo ser considerado futuramente.",
-    "checklist": [
-      "Cursando entre 4º e 6º período",
-      "Inglês e Excel intermediários"
-    ],
-    "destaque": false,
-    "selo_destaque": "PERÍODO DISTANTE",
-    "link": "https://tinyurl.com/a7wnpsck",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
-    "empresa": "CNPq / FRM / Shell",
-    "regiao": "Nacional / Online",
-    "local": "Nacional / Online",
-    "periodo": "Ensino Superior (período avançado)",
-    "salario": "Consultar",
-    "prazo": "Encerrado",
-    "resumo": "32º Prêmio Jovem Cientista para ensino superior; verifique se a sua pesquisa e período atendem aos requisitos avançados.",
-    "checklist": [
-      "Comprovante de matrícula",
-      "Projeto de pesquisa"
-    ],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "Finep Inovação e Pesquisa",
-    "empresa": "Finep",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Pesquisadores / Empresas / ICTs",
-    "salario": "Financiamento / Edital",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Portal institucional da Finep com chamadas públicas de financiamento e inovação voltadas para empresas, ICTs e pesquisadores.",
-    "checklist": [
-      "Empresa ou ICT constituída",
-      "Projeto de inovação tecnológica"
-    ],
-    "destaque": false,
-    "selo_destaque": "INOVAÇÃO E P&D",
-    "link": "https://www.finep.gov.br/home",
-    "data": "12/12/2026"
   }
 ]

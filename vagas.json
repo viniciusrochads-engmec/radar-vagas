@@ -20,54 +20,6 @@
     "data": "12/12/2026"
   },
   {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "ABCM | INFORME ESPECIAL – EDITAIS 2027",
-    "empresa": "ABCM",
-    "local": "Nacional / Online",
-    "periodo": "Graduação em Engenharia Mecânica",
-    "salario": "R$ 5.000,00",
-    "prazo": "Até 23/04/2027",
-    "resumo": "Prêmios da Associação Brasileira de Engenharia e Ciências Mecânicas para estudantes e pesquisadores em 2027.",
-    "destaque": true,
-    "selo_destaque": "PRÊMIO MECÂNICA",
-    "link": "https://abcm.org.br/news/view/1834",
-    "data": "08/12/2026",
-    "regiao": "Nacional / Online"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período",
-    "salario": "Bolsa FAPERJ IT",
-    "prazo": "Consultar edital",
-    "resumo": "Bolsa de Iniciação Tecnológica (IT) da FAPERJ para estudantes de graduação em projetos de inovação em empresas e ICTs.",
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "08/12/2026",
-    "regiao": "Rio de Janeiro (Geral)"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período e CR >= 7,0",
-    "salario": "Bolsa FAPERJ IC",
-    "prazo": "Consultar edital",
-    "resumo": "Bolsa de Iniciação Científica (IC) da FAPERJ para envolver estudantes de graduação em atividades científicas e tecnológicas.",
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
-    "data": "08/12/2026",
-    "regiao": "Rio de Janeiro (Geral)"
-  },
-  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
@@ -87,26 +39,6 @@
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
     "data": "12/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
-    "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "Estudantes e profissionais",
-    "salario": "Premiação estadual",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Premiação anual do Crea-RJ para valorizar trabalhos científicos, TCCs e pesquisas de estudantes e profissionais do estado.",
-    "checklist": [
-      "Trabalho científico ou TCC",
-      "Vínculo com instituição de ensino do RJ"
-    ],
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.crea-rj.org.br/premiocrea/",
-    "data": "11/12/2026"
   },
   {
     "aba": "desafios",
@@ -151,6 +83,61 @@
     "data": "12/12/2026"
   },
   {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "A partir do 3º período",
+    "salario": "Bolsa FAPERJ IT",
+    "prazo": "Consultar edital",
+    "resumo": "Bolsa de Iniciação Tecnológica (IT) da FAPERJ para estudantes de graduação em projetos de inovação em empresas e ICTs.",
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "08/12/2026",
+    "regiao": "Rio de Janeiro (Geral)",
+    "verificado": "12/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "A partir do 3º período e CR >= 7,0",
+    "salario": "Bolsa FAPERJ IC",
+    "prazo": "Consultar edital",
+    "resumo": "Bolsa de Iniciação Científica (IC) da FAPERJ para envolver estudantes de graduação em atividades científicas e tecnológicas.",
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
+    "data": "08/12/2026",
+    "regiao": "Rio de Janeiro (Geral)",
+    "verificado": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
+    "empresa": "CREA-RJ",
+    "regiao": "Centro & Porto",
+    "local": "Centro - RJ (~45–60 min)",
+    "periodo": "Estudantes e profissionais",
+    "salario": "Premiação estadual",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Premiação anual do Crea-RJ para valorizar trabalhos científicos, TCCs e pesquisas de estudantes e profissionais do estado.",
+    "checklist": [
+      "Trabalho científico ou TCC",
+      "Vínculo com instituição de ensino do RJ"
+    ],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.crea-rj.org.br/premiocrea/",
+    "data": "11/12/2026",
+    "verificado": "12/12/2026"
+  },
+  {
     "aba": "desafios",
     "categoria": "Desafios & Hackathons",
     "titulo": "Desafio Global de Sustentabilidade está com inscrições abertas a graduandos e pós-graduandos da América do Sul",
@@ -165,7 +152,7 @@
       "Estar matriculado na graduação",
       "Proposta de inovação sustentável"
     ],
-    "destaque": true,
+    "destaque": false,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026"
@@ -177,40 +164,18 @@
     "empresa": "VETRio (Telegram)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Engenharia Mecânica / Industrial (formatura pós jul/2028)",
-    "salario": "Compatível com o mercado",
+    "periodo": "Engenharia Mecânica / Exatas",
+    "salario": "Consultar",
     "prazo": "Até 06/01/2027",
-    "resumo": "Estágio em engenharia na Messer Gases (produção, manutenção e projetos), ideal para o perfil no RJ.",
+    "resumo": "Estágio em Engenharia Mecânica na Messer Gases no Rio de Janeiro com foco na produção e qualidade.",
     "checklist": [
-      "Cursando Engenharia",
-      "Previsão de formatura a partir de jul/2028",
-      "Disponibilidade de 6h/dia"
+      "Pacote Office, Power BI e Copilot",
+      "Cursando graduação",
+      "Disponibilidade 6h/dia"
     ],
-    "destaque": true,
-    "selo_destaque": "ENERGIA & INDÚSTRIA",
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "Mobilidade & Subsistência Exterior",
-    "titulo": "Edital Interno nº 08/2025 - Intercâmbio Estudantil",
-    "empresa": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI",
-    "regiao": "Zona Norte / Maracanã",
-    "local": "Portugal / CEFET-RJ Maracanã (~35–50 min / Eixo Maracanã)",
-    "periodo": "Engenharia Mecânica / CRA >= 7.0",
-    "salario": "R$ 2.500,00 / mês",
-    "prazo": "Até 31/12/2026",
-    "resumo": "Intercâmbio estudantil para institutos portugueses com bolsa do CEFET-RJ de R$ 2.500,00/mês para Engenharia Mecânica.",
-    "checklist": [
-      "Nacionalidade brasileira",
-      "Matriculado no CEFET-RJ",
-      "CRA >= 7,0",
-      "Disciplinas a cursar"
-    ],
-    "destaque": true,
-    "selo_destaque": "IMERSÃO DE ELITE",
-    "link": "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
     "data": "12/12/2026"
   }
 ]
