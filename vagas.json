@@ -83,40 +83,6 @@
     "data": "12/12/2026"
   },
   {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período",
-    "salario": "Bolsa FAPERJ IT",
-    "prazo": "Consultar edital",
-    "resumo": "Bolsa de Iniciação Tecnológica (IT) da FAPERJ para estudantes de graduação em projetos de inovação em empresas e ICTs.",
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "08/12/2026",
-    "regiao": "Rio de Janeiro (Geral)",
-    "verificado": "12/12/2026"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período e CR >= 7,0",
-    "salario": "Bolsa FAPERJ IC",
-    "prazo": "Consultar edital",
-    "resumo": "Bolsa de Iniciação Científica (IC) da FAPERJ para envolver estudantes de graduação em atividades científicas e tecnológicas.",
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
-    "data": "08/12/2026",
-    "regiao": "Rio de Janeiro (Geral)",
-    "verificado": "12/12/2026"
-  },
-  {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
     "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
@@ -176,6 +142,23 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para projetos de edifícios de energia zero",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 26 de março",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://engenhariae.com.br/energia/solar-decathlon-brasil-2027-abre-inscricoes-para-projetos-de-edificios-de-energia-zero",
     "data": "12/12/2026"
   }
 ]
