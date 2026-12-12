@@ -23,15 +23,12 @@ jobs:
       - name: Rodar busca de vagas
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           IMAP_HOST: ${{ secrets.IMAP_HOST }}
           IMAP_USER: ${{ secrets.IMAP_USER }}
           IMAP_PASS: ${{ secrets.IMAP_PASS }}
           IMAP_FOLDER: ${{ secrets.IMAP_FOLDER }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
@@ -42,6 +39,6 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "Radar Vagas Bot"
           git add vagas.json futuras.json pendentes_ia.json historico_editais.json perfil.json index.html
-          git commit -m "Atualização automática de vagas (Fase 3)" || exit 0
+          git commit -m "Atualização automática de vagas e resumo diário" || exit 0
           git pull --rebase
           git push
