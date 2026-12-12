@@ -2,12 +2,20 @@ name: Atualizar Radar de Vagas
 
 on:
   schedule:
-    - cron: '0 11,21 * * *'
+    - cron: '0 11,21 * * *'   # 08h e 18h (Brasília)
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-vagas
+  cancel-in-progress: false
 
 jobs:
   atualizar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Baixar código do repositório
         uses: actions/checkout@v4
@@ -16,9 +24,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
 
       - name: Instalar bibliotecas
-        run: pip install requests beautifulsoup4 telethon pypdf
+        run: pip install -r requirements.txt
+
+      - name: Testes (informativo, não bloqueia)
+        continue-on-error: true
+        run: |
+          pip install pytest
+          python -m pytest -q test_scraper.py
 
       - name: Rodar busca de vagas
         env:
@@ -32,13 +47,31 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
+          PERFIL_JSON: ${{ secrets.PERFIL_JSON }}
         run: python scraper.py
 
       - name: Publicar vagas novas no site
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "Radar Vagas Bot"
-          git add vagas.json futuras.json pendentes_ia.json historico_editais.json perfil.json index.html
+          git add vagas.json futuras.json pendentes_ia.json historico_editais.json cache_reprovados.json index.html radar.ics
           git commit -m "Atualização automática de vagas e resumo diário" || exit 0
-          git pull --rebase
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Avisar por e-mail se o robô quebrou
+        if: failure()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$RESEND_API_KEY" ] && [ -n "$EMAIL_TO" ]; then
+            curl -s -X POST https://api.resend.com/emails \
+              -H "Authorization: Bearer $RESEND_API_KEY" \
+              -H "Content-Type: application/json" \
+              -d "{\"from\":\"onboarding@resend.dev\",\"to\":[\"$EMAIL_TO\"],\"subject\":\"RADAR.MEC: o robô falhou\",\"html\":\"<p>A execução falhou. Veja o log: <a href='$RUN_URL'>$RUN_URL</a></p>\"}" >/dev/null || true
+          fi
