@@ -15,7 +15,7 @@ import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 import requests
 import urllib3
@@ -2050,58 +2050,6 @@ def previsoes_proximo_mes(historico, limite=5):
     achados.sort(key=lambda x: x[0])
     return [h for _, h in achados][:limite]
 
-def _ics_escape(s):
-    return (s or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r", "").replace("\n", "\\n")
-
-def _ics_fold(linha):
-    b = linha.encode("utf-8")
-    if len(b) <= 75:
-        return linha
-    partes, atual, limite = [], b"", 75
-    for ch in linha:
-        cb = ch.encode("utf-8")
-        if len(atual) + len(cb) > limite:
-            partes.append(atual.decode("utf-8"))
-            atual, limite = b"", 74
-        atual += cb
-    partes.append(atual.decode("utf-8"))
-    return "\r\n ".join(partes)
-
-def gerar_ics(itens, hoje=None):
-    """Calendário (.ics) com o prazo de cada card ativo e lembretes 3 dias antes, 1 dia antes e no dia."""
-    hoje = hoje or agora().date()
-    stamp = agora().astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//RADAR.MEC//PT-BR//", "CALSCALE:GREGORIAN",
-         "METHOD:PUBLISH", "X-WR-CALNAME:RADAR.MEC — Prazos", "X-WR-TIMEZONE:America/Sao_Paulo",
-         "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
-    for v in itens:
-        m = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v.get("prazo", "") or "")
-        if not m:
-            continue
-        try:
-            dt = date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
-        except ValueError:
-            continue
-        if dt < hoje:
-            continue
-        uid = hashlib.sha1((v.get("link") or v.get("titulo", "")).encode("utf-8")).hexdigest()[:20] + "@radar-mec"
-        titulo = (v.get("titulo", "") or "")[:90]
-        desc = f"{v.get('empresa', '')} — {v.get('resumo', '')}\n{v.get('link', '')}"
-        L += ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}",
-              f"DTSTART;VALUE=DATE:{dt.strftime('%Y%m%d')}",
-              f"DTEND;VALUE=DATE:{(dt + timedelta(days=1)).strftime('%Y%m%d')}",
-              f"SUMMARY:{_ics_escape('⏰ Prazo: ' + titulo)}",
-              f"DESCRIPTION:{_ics_escape(desc)}"]
-        if (v.get("link") or "").startswith("http"):
-            L.append(f"URL:{v['link']}")
-        L += ["STATUS:CONFIRMED", "TRANSP:TRANSPARENT"]
-        for trigger, texto in (("-P2DT15H", "Faltam 3 dias"), ("-PT15H", "Falta 1 dia"), ("PT9H", "Prazo termina hoje")):
-            L += ["BEGIN:VALARM", f"TRIGGER:{trigger}", "ACTION:DISPLAY",
-                  f"DESCRIPTION:{_ics_escape(texto + ': ' + titulo)}", "END:VALARM"]
-        L.append("END:VEVENT")
-    L.append("END:VCALENDAR")
-    return "\r\n".join(_ics_fold(x) for x in L) + "\r\n"
-
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="pt-BR">
@@ -2291,7 +2239,6 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
       <button class="cta-sec" onclick="abrirFuturas()">⏳ Radar Futuro (__FUTURAS_COUNT__)</button>
       <button class="cta-sec" onclick="abrirHistorico()">🗓️ Editais Anuais (__HISTORICO_COUNT__)</button>
       <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank" rel="noopener noreferrer">📲 VETRio</a>
-      <a class="cta-sec" href="__ICS_WEBCAL__">📅 Calendário de prazos</a>
     </div>
     <div class="stats-grid">
       <div class="stat-cell"><div class="stat-lbl">Ativas</div><div class="stat-num" id="st-total">__TOTAL__</div></div>
@@ -2938,7 +2885,6 @@ def gerar_html(itens, feedback, saude, historico, futuras):
         )
     hist_html = "\n".join(hist_linhas) if hist_linhas else '<p class="m-desc" style="color:#a1a1aa">Nenhum edital encerrado arquivado ainda.</p>'
 
-    host_path = SITE_URL.split("://", 1)[-1]
     pagina = (
         HTML_TEMPLATE
         .replace("__REPO__", REPO_GITHUB)
@@ -2955,7 +2901,6 @@ def gerar_html(itens, feedback, saude, historico, futuras):
         .replace("__DESTAQUES__", str(qtd_destaques))
         .replace("__URGENTES__", str(qtd_urgentes))
         .replace("__CERT_COUNT__", str(len(CERTIFICACOES_LATTES)))
-        .replace("__ICS_WEBCAL__", "webcal://" + host_path + "radar.ics")
         .replace("__CARDS_OP__", html_op)
         .replace("__CARDS_LABS__", "\n".join(cards_labs))
         .replace("__CARDS_CUR__", "\n".join(cards_cur))
@@ -3023,8 +2968,6 @@ def main():
     escrever_json(ARQUIVO_CACHE_REP, cache_rep)
 
     gerar_html(finais, feedback, saude, historico, futuras_finais)
-    with open(saida("radar.ics"), "w", encoding="utf-8", newline="") as f:
-        f.write(gerar_ics(finais))
     print(f"Concluído! {len(finais)} ativas | {len(futuras_finais)} no Radar Futuro | {len(nao_verificados)} na válvula.")
 
 
