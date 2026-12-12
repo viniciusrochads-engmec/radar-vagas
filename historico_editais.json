@@ -25,5 +25,25 @@
     "ultimo_prazo": "Consulte o edital vigente",
     "link": "https://jovemcientista.cnpq.br/projeto/premio-jovem-cientista",
     "arquivado_em": "10/12/2026"
-  }
+  },
+  "cnpq / frm / shell resultado das inscricoes pre-selecionadas": {
+    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
+    "empresa": "CNPq / FRM / Shell",
+    "categoria": "Prêmios Científicos & Inovação",
+    "mes_janela": "Dezembro",
+    "ultimo_prazo": "Acompanhar edições futuras",
+    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
+    "arquivado_em": "12/12/2026"
+  },
+  "_emails_enviados": [
+    "https://www.crea-rj.org.br/premiocrea/",
+    "https://abcm.org.br/news/view/1834",
+    "https://news.google.com/rss/articles/CBMiygFBVV95cUxQemFyRGpsbTZuMjlEcFAzcHMtS0M2VHhYWTNRSHUxX2ZISHlPMzVKT3hFNzItTmZINXVLanJDN2FqamQxdFhrdFJ5Y2dDTndmVUdYVHJNUkdvWnJ6UWhnN2RaaEVSYU4tM0xJeGhZQlFCbmxjVEFaSEFVX3BPUFIyTmNEdWpkRFQxMS10a2ZyX2RaeENxR1pZR3JiZFdsbWc5RGRuVFFGYVJ5OUFqUGtpUDJhaEVwaXBnSjk0WG5IR0gtaXI5UVdCNXh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
+    "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "https://efests.asme.org/innovative-additive-manufacturing",
+    "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "https://estagiocepel.gupy.io/"
+  ]
 }

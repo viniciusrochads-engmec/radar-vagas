@@ -4,20 +4,21 @@
     "categoria": "Órgãos Públicos & Estatais",
     "titulo": "Programa de Estágios do Cepel",
     "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
-    "regiao": "Zona Norte / Maracanã",
-    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Graduação em andamento",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Estudante de Engenharia",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos do Cepel, maior centro de P&D do setor elétrico da América Latina. Ótimo para futuros projetos em energia.",
+    "resumo": "Banco de talentos do Cepel, maior centro de P&D do setor elétrico da América Latina, ideal para o perfil do estudante.",
     "checklist": [
       "Cadastro no Banco de Talentos",
-      "Currículo atualizado"
+      "Histórico escolar atualizado",
+      "Currículo focado em engenharia"
     ],
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://estagiocepel.gupy.io/",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "desafios",
@@ -74,20 +75,19 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Técnico ou Graduado em Instituição reconhecida pelo MEC",
+    "periodo": "Técnico ou Graduando",
     "salario": "Consultar tabela FAPERJ",
-    "prazo": "Fluxo contínuo / 2026",
-    "resumo": "Programa Bolsa de Inovação Tecnológica (INT) da FAPERJ para profissionais técnicos, graduados e pós em P,D&I.",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Bolsa de Inovação Tecnológica (INT) da FAPERJ para atuação em P,D&I em ambientes de inovação e empresas no RJ.",
     "checklist": [
-      "Ensino técnico ou graduação completa/cursando",
+      "Graduação ou Ensino Médio Técnico",
       "Residir no Estado do Rio de Janeiro",
-      "Currículo Lattes atualizado",
-      "Não acumular outra bolsa"
+      "Currículo Lattes atualizado"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "desafios",
@@ -112,21 +112,63 @@
   {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
-    "empresa": "CNPq / FRM / Shell",
+    "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
+    "empresa": "ASME Competitions",
     "regiao": "Nacional / Online",
-    "local": "Nacional / Online",
-    "periodo": "Estudante de Graduação",
-    "salario": "Premiação em dinheiro",
-    "prazo": "Acompanhar edições futuras",
-    "resumo": "Divulgação dos habilitados na categoria Ensino Superior do 32º Prêmio Jovem Cientista, incluindo estudantes da UFRJ.",
+    "local": "Global / Online",
+    "periodo": "Graduação em Engenharia",
+    "salario": "Premiação Global",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Competição global de manufatura aditiva e CAD 3D da ASME, ideal para estudantes de Engenharia Mecânica.",
     "checklist": [
-      "Projeto científico",
-      "Vínculo com ensino superior"
+      "Estudante de graduação",
+      "Projeto em CAD/Impressão 3D",
+      "Inscrição no ASME IAM3D"
     ],
     "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
-    "data": "11/12/2026"
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://efests.asme.org/innovative-additive-manufacturing",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / Nacional",
+    "periodo": "Estudantes de graduação",
+    "salario": "Premiação e Destaque no Lattes",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Competição de projetos de edificações eficientes e energia solar, ideal para engenharia e renováveis.",
+    "checklist": [
+      "Equipe universitária",
+      "Projeto de eficiência energética",
+      "Inscrição online"
+    ],
+    "destaque": true,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQemFyRGpsbTZuMjlEcFAzcHMtS0M2VHhYWTNRSHUxX2ZISHlPMzVKT3hFNzItTmZINXVLanJDN2FqamQxdFhrdFJ5Y2dDTndmVUdYVHJNUkdvWnJ6UWhnN2RaaEVSYU4tM0xJeGhZQlFCbmxjVEFaSEFVX3BPUFIyTmNEdWpkRFQxMS10a2ZyX2RaeENxR1pZR3JiZFdsbWc5RGRuVFFGYVJ5OUFqUGtpUDJhaEVwaXBnSjk0WG5IR0gtaXI5UVdCNXh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Desafio Global de Sustentabilidade está com inscrições abertas a graduandos e pós-graduandos da América do Sul",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online",
+    "periodo": "Graduandos em geral",
+    "salario": "Prêmio/Inovação",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Desafio voltado a graduandos focado em sustentabilidade e inovação na América do Sul.",
+    "checklist": [
+      "Matrícula ativa na graduação",
+      "Proposta de sustentabilidade"
+    ],
+    "destaque": true,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "data": "12/12/2026"
   }
 ]

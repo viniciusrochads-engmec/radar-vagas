@@ -232,20 +232,20 @@
     "titulo": "Programa Capes-Brafagri abre edital para intercâmbio na França",
     "empresa": "Fomento Externo / Mobilidade",
     "regiao": "Nacional / Online",
-    "local": "França",
-    "periodo": "Graduação em Engenharia (geralmente a partir do 4º período)",
-    "salario": "Bolsa Capes / Brafagri",
+    "local": "França / Exterior",
+    "periodo": "A partir do 4º ou 5º período",
+    "salario": "Bolsa de manutenção + passagens",
     "prazo": "Consultar edital",
-    "resumo": "Intercâmbio acadêmico para engenharias na França via Capes-Brafagri.",
+    "resumo": "Programa Capes-Brafagri de intercâmbio na França para engenharias. Exige período mais avançado da graduação.",
     "checklist": [
       "Estar matriculado em engenharia",
-      "Bom rendimento acadêmico",
-      "Proficiência na língua francesa"
+      "Bom histórico escolar",
+      "Proficiência no idioma francês"
     ],
     "destaque": false,
     "selo_destaque": "MOBILIDADE",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQczlKYldicWlyUEdMVE9tTi0zY2o2YjlPaWc3dUtPWUNmbjg3TEVRR3NpSG1wMm95QWRFOXVtSF9mWWIzYVl0MWIwZndYa0IwVzNqNnAzaEZEamVURzRIUEpsaGZ4R1hKLUJfVll4Z1ZobTVIc0p2S1o3TmxVU2VCRGw1bEF0Rzcwd3QzYnRpcDFZS0hSclQyRVBlU044djA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "estagios",
@@ -393,20 +393,20 @@
     "titulo": "1️⃣1️⃣ ADM., COMÉRCIO EXTERIOR, ENGENHARIA DE PRODUÇÃO, RI - R$ 1.643,30 🔗 https://tinyurl.com/a7wnpsck",
     "empresa": "VETRio (Telegram)",
     "regiao": "Nacional / Online",
-    "local": "Barreto, Niterói - RJ",
+    "local": "Barreto (Niterói) - RJ",
     "periodo": "4º ao 6º período",
     "salario": "R$ 1.643,30",
     "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em suprimentos e compras para engenharia em Niterói. Exige do 4º ao 6º período (estudante atualmente no 2º período).",
+    "resumo": "Estágio em suprimentos e compras em multinacional de óleo e gás em Niterói, exigindo do 4º ao 6º período.",
     "checklist": [
       "Cursando do 4º ao 6º período",
-      "Excel intermediário",
-      "Inglês intermediário"
+      "Inglês intermediário",
+      "Excel intermediário"
     ],
     "destaque": false,
-    "selo_destaque": "MULTINACIONAL O&G",
+    "selo_destaque": "MULTINACIONAL",
     "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85753",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "bolsas",
@@ -414,21 +414,20 @@
     "titulo": "Edital Interno nº 08/2025 - Intercâmbio Estudantil",
     "empresa": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI",
     "regiao": "Nacional / Online",
-    "local": "Portugal (IPB / IPPortalegre / IPVC)",
-    "periodo": "CRA >= 7,0 e período avançado (exige disciplinas pendentes)",
-    "salario": "R$ 2.500,00 por mês",
-    "prazo": "Encerrado (Edital 08/2025)",
-    "resumo": "Edital de intercâmbio do CEFET/RJ para institutos portugueses, incluindo Engenharia Mecânica (IPB, IPPortalegre e IPVC).",
+    "local": "Portugal / CEFET-RJ",
+    "periodo": "CRA >= 7.0 e períodos avançados",
+    "salario": "R$ 2.500,00 / mês",
+    "prazo": "Encerrado",
+    "resumo": "Intercâmbio estudantil para institutos portugueses com bolsas do CEFET/RJ. Exige CRA mínimo de 7,0 (atual do aluno é 5,25).",
     "checklist": [
       "Nacionalidade brasileira",
-      "Matriculado no CEFET/RJ em curso elegível",
-      "CRA igual ou superior a 7,0",
-      "Disciplinas a cursar ao término"
+      "Matriculado em Engenharia Mecânica",
+      "CRA igual ou superior a 7,0"
     ],
     "destaque": false,
-    "selo_destaque": "DUPLA DIPLOMAÇÃO",
+    "selo_destaque": "MOBILIDADE INT.",
     "link": "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "estagios",
@@ -457,41 +456,40 @@
     "empresa": "VETRio (Telegram)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Formação a partir de julho/2028",
-    "salario": "Consultar",
+    "periodo": "Engenharias / Formatura jul/2028+",
+    "salario": "Compatível com o mercado",
     "prazo": "Até 06/01/2027",
-    "resumo": "Programa de Estágio 2027 da Messer Gases para Engenharia Mecânica e Industrial.",
+    "resumo": "Programa de estágio industrial da Messer Gases. Exige formatura a partir de julho de 2028.",
     "checklist": [
-      "Cursando graduação em Exatas",
-      "Formação a partir de julho/2028",
-      "6h diárias"
+      "Cursando Engenharia Mecânica",
+      "Formatura a partir de jul/2028",
+      "Disponibilidade para 6h/dia"
     ],
     "destaque": false,
-    "selo_destaque": "FUTURO ALVO",
+    "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "9️⃣ ENGENHARIA DA COMPUTAÇÃO, CIÊNCIA DE DADOS E AFINS - SHELL 🔗 https://tinyurl.com/mustvw6f",
+    "titulo": "1️⃣3️⃣ ENGENHARIAS, CIÊNCIA DA COMPUTAÇÃO E AFINS - SHELL 🔗 https://tinyurl.com/ry7nc4fp",
     "empresa": "VETRio (Telegram)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Previsão de formatura a partir de dez/2028 (período distante)",
-    "salario": "Compatível ao mercado",
+    "periodo": "Engenharias / Inglês Avançado / Format. dez/2028+",
+    "salario": "Compatível com o mercado",
     "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio da Shell no Rio de Janeiro (Ventura), exigindo previsão de formatura a partir de dezembro de 2028 e inglês avançado.",
+    "resumo": "Programa de estágio da Shell no Rio de Janeiro. Exige formatura a partir de dezembro de 2028 e inglês avançado.",
     "checklist": [
-      "Estar cursando graduação",
-      "Previsão de formatura a partir de dez/2028",
-      "Inglês avançado/fluente",
-      "Disponibilidade para modelo híbrido"
+      "Cursando Engenharia",
+      "Inglês avançado",
+      "Formatura a partir de dez/2028"
     ],
     "destaque": false,
-    "selo_destaque": "EMPRESA ALVO",
+    "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "estagios",
@@ -499,20 +497,20 @@
     "titulo": "8️⃣ ENGENHARIA AMBIENTAL, ENGENHARIA HÍDRICA - R$ 2.146,80 🔗 https://tinyurl.com/5fzcxw67",
     "empresa": "VETRio (Telegram)",
     "regiao": "Nacional / Online",
-    "local": "Ponta D'Areia, Niterói - RJ",
-    "periodo": "4º ao 6º período",
+    "local": "Niterói - RJ",
+    "periodo": "4º ao 6º período de Engenharia",
     "salario": "R$ 2.146,80",
     "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em engenharia ambiental e sustentabilidade em estaleiro em Niterói. Exige do 4º ao 6º período.",
+    "resumo": "Estágio em estaleiro na Ponta d'Areia (Niterói) com foco em meio ambiente e SGI, exigindo do 4º ao 6º período.",
     "checklist": [
-      "Cursando do 4º ao 6º período",
-      "Pacote Office / Excel intermediário",
-      "Disponibilidade para 6h diárias"
+      "Cursando do 4º ao 6º período de Engenharia",
+      "Pacote Office intermediário (Excel)",
+      "Disponibilidade presencial em Niterói"
     ],
     "destaque": false,
-    "selo_destaque": "ESTALEIRO NAVAL",
+    "selo_destaque": "ENGENHARIA NAVAL",
     "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85764",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "desafios",
@@ -553,5 +551,46 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQ1hhdE5zeE56SWtVdE1RYWgwU1Q3THJES0cxOWdMLWR6NzZiNno4UEZoa1N3MnNnVmNKUy1mRUU5UFExWjhkN0lReUVfR2tDZ2FxbFVDclJUWUhQYS1ISVlGb3p1U2QtUXlhYXFORkp5alZuQmxCMDNOYUZLSEp5VnUyNWxZdlpXZmRnMXZRYXRZZG1vWURwdzBQVW9EMUtXQk1UeEFOWjJLZjA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "11/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "1️⃣3️⃣ ENGENHARIA DE TELECOMUNICAÇÕES - TIM 🔗 https://tinyurl.com/5ada8ank",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "4º/5º+ período (formatura em 2028)",
+    "salario": "Consultar",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Programa de estágio exclusivo para mulheres em Engenharia de Telecomunicações na TIM, exigindo formatura em 2028.",
+    "checklist": [
+      "Cursando Engenharia de Telecomunicações",
+      "Previsão de formatura entre jun/28 e dez/28",
+      "Residir no Rio de Janeiro"
+    ],
+    "destaque": false,
+    "selo_destaque": "ENGENHARIA",
+    "link": "https://programadeestagiostem.gupy.io/job/eyJqb2JJZCI6MTMwMTg0NTgsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Publications & Submissions",
+    "empresa": "ASME Competitions",
+    "regiao": "Nacional / Online",
+    "local": "Global / Online",
+    "periodo": "Estudante ou Profissional de Engenharia",
+    "salario": "Visibilidade Acadêmica",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Portal de publicações e submissões da ASME voltado a engenheiros mecânicos e pesquisadores de projetos avançados.",
+    "checklist": [
+      "Artigo científico ou projeto",
+      "Filiação ASME"
+    ],
+    "destaque": false,
+    "selo_destaque": "PUBLICAÇÃO TÉCNICA",
+    "link": "https://www.asme.org/publications-submissions",
+    "data": "12/12/2026"
   }
 ]
