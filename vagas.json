@@ -4,16 +4,15 @@
     "categoria": "Órgãos Públicos & Estatais",
     "titulo": "Programa de Estágios do Cepel",
     "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Estudante de Engenharia",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Estudantes de graduação compatíveis com P&D no setor elétrico",
     "salario": "Consultar",
     "prazo": "Fluxo contínuo",
-    "resumo": "Banco de talentos do Cepel, maior centro de P&D do setor elétrico da América Latina, ideal para o perfil do estudante.",
+    "resumo": "Banco de talentos do Cepel, maior centro de P&D do setor elétrico na América Latina e prioridade do perfil.",
     "checklist": [
       "Cadastro no Banco de Talentos",
-      "Histórico escolar atualizado",
-      "Currículo focado em engenharia"
+      "Histórico escolar"
     ],
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVEL",
@@ -75,14 +74,14 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Técnico ou Graduando",
-    "salario": "Consultar tabela FAPERJ",
+    "periodo": "Graduado ou Técnico em SP/RJ",
+    "salario": "Bolsa FAPERJ INT",
     "prazo": "Fluxo contínuo",
-    "resumo": "Bolsa de Inovação Tecnológica (INT) da FAPERJ para atuação em P,D&I em ambientes de inovação e empresas no RJ.",
+    "resumo": "Programa Bolsa de Inovação Tecnológica (INT) da FAPERJ para graduados e técnicos em projetos de P,D&I no RJ.",
     "checklist": [
-      "Graduação ou Ensino Médio Técnico",
-      "Residir no Estado do Rio de Janeiro",
-      "Currículo Lattes atualizado"
+      "Graduação ou Técnico concluído",
+      "Currículo Lattes atualizado",
+      "Residir no RJ"
     ],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
@@ -116,14 +115,14 @@
     "empresa": "ASME Competitions",
     "regiao": "Nacional / Online",
     "local": "Global / Online",
-    "periodo": "Graduação em Engenharia",
-    "salario": "Premiação Global",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Competição global de manufatura aditiva e CAD 3D da ASME, ideal para estudantes de Engenharia Mecânica.",
+    "periodo": "Graduação em Engenharia Mecânica ou afins",
+    "salario": "Prêmio internacional / Visibilidade Lattes",
+    "prazo": "Consultar edital atual",
+    "resumo": "Competição global de manufatura aditiva 3D da ASME, ideal para estudantes com vivência em prototipagem e impressão 3D.",
     "checklist": [
-      "Estudante de graduação",
-      "Projeto em CAD/Impressão 3D",
-      "Inscrição no ASME IAM3D"
+      "Projeto em CAD 3D",
+      "Proposta de Manufatura Aditiva",
+      "Equipe estudantil"
     ],
     "destaque": true,
     "selo_destaque": "IMERSÃO DE ELITE",
@@ -136,15 +135,15 @@
     "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
     "empresa": "Competição Global / Inovação",
     "regiao": "Nacional / Online",
-    "local": "Online / Nacional",
-    "periodo": "Estudantes de graduação",
-    "salario": "Premiação e Destaque no Lattes",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Competição de projetos de edificações eficientes e energia solar, ideal para engenharia e renováveis.",
+    "local": "Nacional / Online",
+    "periodo": "Estudantes de Graduação",
+    "salario": "Premiação / Apoio a Projetos",
+    "prazo": "Consultar edital",
+    "resumo": "Competição internacional de projetos de habitação sustentável e eficiência energética (Solar Decathlon).",
     "checklist": [
-      "Equipe universitária",
-      "Projeto de eficiência energética",
-      "Inscrição online"
+      "Formar equipe universitária",
+      "Projeto de arquitetura e engenharia",
+      "Foco em eficiência energética"
     ],
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVEL",
@@ -157,18 +156,61 @@
     "titulo": "Desafio Global de Sustentabilidade está com inscrições abertas a graduandos e pós-graduandos da América do Sul",
     "empresa": "Competição Global / Inovação",
     "regiao": "Nacional / Online",
-    "local": "Online",
+    "local": "Online / América do Sul",
     "periodo": "Graduandos em geral",
-    "salario": "Prêmio/Inovação",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Desafio voltado a graduandos focado em sustentabilidade e inovação na América do Sul.",
+    "salario": "Consultar",
+    "prazo": "Consultar",
+    "resumo": "Desafio global de sustentabilidade para graduandos da América do Sul com foco em inovação e projetos sustentáveis.",
     "checklist": [
-      "Matrícula ativa na graduação",
-      "Proposta de sustentabilidade"
+      "Estar matriculado na graduação",
+      "Proposta de inovação sustentável"
+    ],
+    "destaque": true,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "1️⃣5️⃣ ENGENHARIA INDUSTRIAL, MECÂNICA, ELÉTRICA, DE AUTOMAÇÃO OU DE PRODUÇÃO - MESSER GASES 🔗 https://tinyurl.com/bddpp",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Engenharia Mecânica / Industrial (formatura pós jul/2028)",
+    "salario": "Compatível com o mercado",
+    "prazo": "Até 06/01/2027",
+    "resumo": "Estágio em engenharia na Messer Gases (produção, manutenção e projetos), ideal para o perfil no RJ.",
+    "checklist": [
+      "Cursando Engenharia",
+      "Previsão de formatura a partir de jul/2028",
+      "Disponibilidade de 6h/dia"
+    ],
+    "destaque": true,
+    "selo_destaque": "ENERGIA & INDÚSTRIA",
+    "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "Mobilidade & Subsistência Exterior",
+    "titulo": "Edital Interno nº 08/2025 - Intercâmbio Estudantil",
+    "empresa": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Portugal / CEFET-RJ Maracanã (~35–50 min / Eixo Maracanã)",
+    "periodo": "Engenharia Mecânica / CRA >= 7.0",
+    "salario": "R$ 2.500,00 / mês",
+    "prazo": "Até 31/12/2026",
+    "resumo": "Intercâmbio estudantil para institutos portugueses com bolsa do CEFET-RJ de R$ 2.500,00/mês para Engenharia Mecânica.",
+    "checklist": [
+      "Nacionalidade brasileira",
+      "Matriculado no CEFET-RJ",
+      "CRA >= 7,0",
+      "Disciplinas a cursar"
     ],
     "destaque": true,
     "selo_destaque": "IMERSÃO DE ELITE",
-    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+    "link": "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
     "data": "12/12/2026"
   }
 ]

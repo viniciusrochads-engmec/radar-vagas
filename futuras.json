@@ -232,18 +232,18 @@
     "titulo": "Programa Capes-Brafagri abre edital para intercâmbio na França",
     "empresa": "Fomento Externo / Mobilidade",
     "regiao": "Nacional / Online",
-    "local": "França / Exterior",
-    "periodo": "A partir do 4º ou 5º período",
-    "salario": "Bolsa de manutenção + passagens",
+    "local": "Brasil / França",
+    "periodo": "Engenharia (período avançado)",
+    "salario": "Auxílio Capes + Mensalidade",
     "prazo": "Consultar edital",
-    "resumo": "Programa Capes-Brafagri de intercâmbio na França para engenharias. Exige período mais avançado da graduação.",
+    "resumo": "Intercâmbio na França para engenharias. Costuma exigir período mais avançado da graduação (geralmente a partir do 4º ou 5º período).",
     "checklist": [
-      "Estar matriculado em engenharia",
-      "Bom histórico escolar",
-      "Proficiência no idioma francês"
+      "Estar matriculado em Engenharia",
+      "Bom rendimento acadêmico (CR)",
+      "Proficiência em francês ou inglês"
     ],
     "destaque": false,
-    "selo_destaque": "MOBILIDADE",
+    "selo_destaque": "FUTURO EDITAL",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQczlKYldicWlyUEdMVE9tTi0zY2o2YjlPaWc3dUtPWUNmbjg3TEVRR3NpSG1wMm95QWRFOXVtSF9mWWIzYVl0MWIwZndYa0IwVzNqNnAzaEZEamVURzRIUEpsaGZ4R1hKLUJfVll4Z1ZobTVIc0p2S1o3TmxVU2VCRGw1bEF0Rzcwd3QzYnRpcDFZS0hSclQyRVBlU044djA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026"
   },
@@ -436,18 +436,18 @@
     "empresa": "Polo Industrial Caxias / RJ",
     "regiao": "Baixada Fluminense",
     "local": "Duque de Caxias - RJ (~15–40 min)",
-    "periodo": "Estudantes de Engenharia (várias fases)",
+    "periodo": "Engenharias a partir do 4º/5º período",
     "salario": "Compatível com o mercado",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de Estágio 2027 da Braskem com vagas industriais, excelente alvo para o polo industrial de Duque de Caxias em períodos futuros.",
+    "prazo": "Consultar edital",
+    "resumo": "Programa de Estágio Braskem 2027 com vagas em múltiplos estados, exigindo habitualmente períodos mais avançados.",
     "checklist": [
-      "Cursando ensino superior",
-      "Previsão de formatura adequada"
+      "Cursando Ensino Superior",
+      "Previsão de formatura compatível"
     ],
     "destaque": false,
-    "selo_destaque": "GRANDE EMPRESA",
+    "selo_destaque": "INDÚSTRIA PESADA",
     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNaU1TTXdsajJOU21pdVRzdGFFWkl6VGUxYzgzMXduYkdkWjhjS0M3aVRteHFvRm9rMXdoaUZ3cDBJRkMzZmRTbmJQbEhqcWlaSERydXRqZVIzR3ZRanFoaDVIWjJQRWJ6TWdlX0tmelpmS2NsOEtLMUhGam4zZU5fejQ1b1gyU2VpdnJJWUFwcF9MVWNSX2VVYnBGVUlkZ01NR2h4WGkyQVlENGhnOXBBdUU3dTRVYTZDRl8wWkppSWNlRy1VTEdPUHBOR0ZTZGZL?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    "data": "11/12/2026"
+    "data": "12/12/2026"
   },
   {
     "aba": "estagios",
@@ -473,21 +473,21 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣3️⃣ ENGENHARIAS, CIÊNCIA DA COMPUTAÇÃO E AFINS - SHELL 🔗 https://tinyurl.com/ry7nc4fp",
+    "titulo": "9️⃣ ENGENHARIA DA COMPUTAÇÃO, CIÊNCIA DE DADOS E AFINS - SHELL 🔗 https://tinyurl.com/mustvw6f",
     "empresa": "VETRio (Telegram)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Engenharias / Inglês Avançado / Format. dez/2028+",
+    "periodo": "Eng. Computação, Ciência de Dados e afins (a partir do período compatível com 2028)",
     "salario": "Compatível com o mercado",
     "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio da Shell no Rio de Janeiro. Exige formatura a partir de dezembro de 2028 e inglês avançado.",
+    "resumo": "Programa de estágio na Shell para estudantes com formatura a partir de dezembro de 2028.",
     "checklist": [
-      "Cursando Engenharia",
-      "Inglês avançado",
-      "Formatura a partir de dez/2028"
+      "Cursando graduação",
+      "Previsão de formatura a partir de dez/2028",
+      "Inglês avançado"
     ],
     "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
+    "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
     "data": "12/12/2026"
   },
@@ -591,6 +591,66 @@
     "destaque": false,
     "selo_destaque": "PUBLICAÇÃO TÉCNICA",
     "link": "https://www.asme.org/publications-submissions",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "1️⃣1️⃣ ADM., COMÉRCIO EXTERIOR, ENGENHARIA DE PRODUÇÃO, RI - R$ 1.643,30 🔗 https://tinyurl.com/a7wnpsck",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Nacional / Online",
+    "local": "Barreto (Niterói) - RJ",
+    "periodo": "4º ao 6º período de Engenharia de Produção e afins",
+    "salario": "R$ 1.643,30",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Estágio em Administração/Engenharia na região de Niterói. Exige entre o 4º e o 6º período, podendo ser considerado futuramente.",
+    "checklist": [
+      "Cursando entre 4º e 6º período",
+      "Inglês e Excel intermediários"
+    ],
+    "destaque": false,
+    "selo_destaque": "PERÍODO DISTANTE",
+    "link": "https://tinyurl.com/a7wnpsck",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "RESULTADO DAS INSCRIÇÕES PRÉ-SELECIONADAS",
+    "empresa": "CNPq / FRM / Shell",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Online",
+    "periodo": "Ensino Superior (período avançado)",
+    "salario": "Consultar",
+    "prazo": "Encerrado",
+    "resumo": "32º Prêmio Jovem Cientista para ensino superior; verifique se a sua pesquisa e período atendem aos requisitos avançados.",
+    "checklist": [
+      "Comprovante de matrícula",
+      "Projeto de pesquisa"
+    ],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://midia.frm.org.br/drupal/public/media/documento/2026-10/Resultado%20de%20An%C3%A1lise%20de%20Elegibilidade%20-%20ES.pdf?VersionId=sFpQj5JjhH8BAjDYJ9MtjZqV1mHbIh7c",
+    "data": "12/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Finep Inovação e Pesquisa",
+    "empresa": "Finep",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Pesquisadores / Empresas / ICTs",
+    "salario": "Financiamento / Edital",
+    "prazo": "Fluxo contínuo",
+    "resumo": "Portal institucional da Finep com chamadas públicas de financiamento e inovação voltadas para empresas, ICTs e pesquisadores.",
+    "checklist": [
+      "Empresa ou ICT constituída",
+      "Projeto de inovação tecnológica"
+    ],
+    "destaque": false,
+    "selo_destaque": "INOVAÇÃO E P&D",
+    "link": "https://www.finep.gov.br/home",
     "data": "12/12/2026"
   }
 ]
