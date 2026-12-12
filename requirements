@@ -1,0 +1,7 @@
+requests
+beautifulsoup4
+urllib3
+telethon
+pypdf
+googlenewsdecoder
+tzdata
