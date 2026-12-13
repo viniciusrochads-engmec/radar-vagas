@@ -65,6 +65,23 @@
   },
   {
     "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Prêmio Jovem Cientista 2026: inscrições prorrogadas para 14/08",
+    "empresa": "CNPq",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Online",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 14 de agosto",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-jovem-cientista-2026-inscricoes-foram-prorrogadas-para-14-de-agosto",
+    "data": "13/12/2026"
+  },
+  {
+    "aba": "desafios",
     "categoria": "Desafios & Hackathons",
     "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
     "empresa": "Competição Global / Inovação",
@@ -79,7 +96,7 @@
       "Projeto de arquitetura e engenharia",
       "Foco em eficiência energética"
     ],
-    "destaque": true,
+    "destaque": false,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQemFyRGpsbTZuMjlEcFAzcHMtS0M2VHhYWTNRSHUxX2ZISHlPMzVKT3hFNzItTmZINXVLanJDN2FqamQxdFhrdFJ5Y2dDTndmVUdYVHJNUkdvWnJ6UWhnN2RaaEVSYU4tM0xJeGhZQlFCbmxjVEFaSEFVX3BPUFIyTmNEdWpkRFQxMS10a2ZyX2RaeENxR1pZR3JiZFdsbWc5RGRuVFFGYVJ5OUFqUGtpUDJhaEVwaXBnSjk0WG5IR0gtaXI5UVdCNXh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026",
