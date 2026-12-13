@@ -38,7 +38,8 @@
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
   },
   {
     "aba": "desafios",
@@ -59,7 +60,8 @@
     "destaque": true,
     "selo_destaque": "IMERSÃO DE ELITE",
     "link": "https://efests.asme.org/innovative-additive-manufacturing",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
   },
   {
     "aba": "desafios",
@@ -80,7 +82,8 @@
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQemFyRGpsbTZuMjlEcFAzcHMtS0M2VHhYWTNRSHUxX2ZISHlPMzVKT3hFNzItTmZINXVLanJDN2FqamQxdFhrdFJ5Y2dDTndmVUdYVHJNUkdvWnJ6UWhnN2RaaEVSYU4tM0xJeGhZQlFCbmxjVEFaSEFVX3BPUFIyTmNEdWpkRFQxMS10a2ZyX2RaeENxR1pZR3JiZFdsbWc5RGRuVFFGYVJ5OUFqUGtpUDJhaEVwaXBnSjk0WG5IR0gtaXI5UVdCNXh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
   },
   {
     "aba": "desafios",
@@ -101,7 +104,7 @@
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.crea-rj.org.br/premiocrea/",
     "data": "11/12/2026",
-    "verificado": "12/12/2026"
+    "verificado": "13/12/2026"
   },
   {
     "aba": "desafios",
@@ -121,7 +124,8 @@
     "destaque": false,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
   },
   {
     "aba": "estagios",
@@ -142,7 +146,8 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://estagiomesser.99jobs.com/?utm_source=99jobs&utm_medium=story&utm_campaign=estagiomesser2027&fbclid=P",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
   },
   {
     "aba": "desafios",
@@ -159,6 +164,24 @@
     "destaque": false,
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://engenhariae.com.br/energia/solar-decathlon-brasil-2027-abre-inscricoes-para-projetos-de-edificios-de-energia-zero",
-    "data": "12/12/2026"
+    "data": "12/12/2026",
+    "verificado": "13/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "COBEF 2027 - Submissões abertas!",
+    "empresa": "ABCM",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Engenharia Mecânica",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://abcm.org.br/news/view/1820",
+    "data": "13/12/2026"
   }
 ]
