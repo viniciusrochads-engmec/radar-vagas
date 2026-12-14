@@ -22,28 +22,6 @@
   {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
-    "empresa": "ASME Competitions",
-    "regiao": "Nacional / Online",
-    "local": "Global / Online",
-    "periodo": "Graduação em Engenharia Mecânica ou afins",
-    "salario": "Prêmio internacional / Visibilidade Lattes",
-    "prazo": "Consultar edital atual",
-    "resumo": "Competição global de manufatura aditiva 3D da ASME, ideal para estudantes com vivência em prototipagem e impressão 3D.",
-    "checklist": [
-      "Projeto em CAD 3D",
-      "Proposta de Manufatura Aditiva",
-      "Equipe estudantil"
-    ],
-    "destaque": true,
-    "selo_destaque": "IMERSÃO DE ELITE",
-    "link": "https://efests.asme.org/innovative-additive-manufacturing",
-    "data": "12/12/2026",
-    "verificado": "14/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
     "titulo": "Prêmio Jovem Cientista 2026: inscrições prorrogadas para 14/08",
     "empresa": "CNPq",
     "regiao": "Nacional / Online",
@@ -57,6 +35,62 @@
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-jovem-cientista-2026-inscricoes-foram-prorrogadas-para-14-de-agosto",
     "data": "13/12/2026",
+    "verificado": "14/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "2️⃣ ENGENHARIA DE PRODUÇÃO, MECÂNICA, ELÉTRICA, CONTROLE DE AUTOMAÇÃO - SUPERGASBRAS 🔗 https://tinyurl.com/3ja4jd3r",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://supergasbras.gupy.io/job/eyJqb2JJZCI6MTMwMjY0NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+    "data": "14/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para universitários da América Latina e do Caribe | SEGS...",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 26 de março de 2027",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://www.segs.com.br/eventos/461057-solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-da-america-latina-e-do-caribe",
+    "data": "14/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
+    "empresa": "ASME Competitions",
+    "regiao": "Nacional / Online",
+    "local": "Global / Online",
+    "periodo": "Graduação em Engenharia Mecânica ou afins",
+    "salario": "Prêmio internacional / Visibilidade Lattes",
+    "prazo": "Consultar edital atual",
+    "resumo": "Competição global de manufatura aditiva 3D da ASME, ideal para estudantes com vivência em prototipagem e impressão 3D.",
+    "checklist": [
+      "Projeto em CAD 3D",
+      "Proposta de Manufatura Aditiva",
+      "Equipe estudantil"
+    ],
+    "destaque": false,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://efests.asme.org/innovative-additive-manufacturing",
+    "data": "12/12/2026",
     "verificado": "14/12/2026"
   },
   {
@@ -180,5 +214,22 @@
     "link": "https://abcm.org.br/news/view/1820",
     "data": "13/12/2026",
     "verificado": "14/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "14/12/2026"
   }
 ]
