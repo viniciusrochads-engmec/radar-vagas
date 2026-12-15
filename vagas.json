@@ -20,24 +20,6 @@
     "data": "12/12/2026"
   },
   {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "Prêmio Jovem Cientista 2026: inscrições prorrogadas para 14/08",
-    "empresa": "CNPq",
-    "regiao": "Nacional / Online",
-    "local": "Nacional / Online",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Até 14 de agosto",
-    "resumo": "",
-    "checklist": [],
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-jovem-cientista-2026-inscricoes-foram-prorrogadas-para-14-de-agosto",
-    "data": "13/12/2026",
-    "verificado": "15/12/2026"
-  },
-  {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "2️⃣ ENGENHARIA DE PRODUÇÃO, MECÂNICA, ELÉTRICA, CONTROLE DE AUTOMAÇÃO - SUPERGASBRAS 🔗 https://tinyurl.com/3ja4jd3r",
@@ -71,6 +53,41 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://www.segs.com.br/eventos/461057-solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-da-america-latina-e-do-caribe",
     "data": "14/12/2026",
+    "verificado": "15/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "8️⃣ DESENHO INDUSTRIAL - HSTERN",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://www.vagas.com.br/vagas/v2846902/estagiario-a-desenho-industrial-modelagem-3d-e-prototipagem",
+    "data": "15/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "Prêmio Jovem Cientista 2026: inscrições prorrogadas para 14/08",
+    "empresa": "CNPq",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Online",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 14 de agosto",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-jovem-cientista-2026-inscricoes-foram-prorrogadas-para-14-de-agosto",
+    "data": "13/12/2026",
     "verificado": "15/12/2026"
   },
   {
@@ -234,5 +251,22 @@
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
     "data": "14/12/2026",
     "verificado": "15/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "9️⃣ ENGENHARIA DA COMPUTAÇÃO, CIÊNCIA DE DADOS E AFINS - SHELL 🔗 https://tinyurl.com/mustvw6f",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
+    "data": "15/12/2026"
   }
 ]

@@ -1,23 +1,71 @@
 [
   {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣5️⃣ ENGENHARIA E AFINS - R$ 1.700,00  🔗 https://tinyurl.com/3y2k6v7n",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Zona Norte / Maracanã",
-    "local": "Barra da Tijuca, Rio de Janeiro - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "4º ao 6º período",
-    "salario": "R$ 1.700,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Engenharia na Barra da Tijuca com foco em controle de obra e cronograma.",
-    "checklist": [
-      "Cursando 4º ao 6º período",
-      "Disponibilidade das 08h às 15h"
-    ],
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
     "destaque": false,
-    "selo_destaque": "ENGENHARIA E AFINS",
-    "link": "https://ciee.app/detalhes-vaga/6321908",
-    "data": "11/12/2026"
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "15/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf",
+    "data": "15/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "ABCM | INFORME ESPECIAL – EDITAIS 2027",
+    "empresa": "ABCM",
+    "regiao": "Nacional / Online",
+    "local": "Nacional / Engenharia Mecânica",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 23 de abril de 2027",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://abcm.org.br/news/view/1834",
+    "data": "15/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Centro Brasil-BRICS de Inovação",
+    "empresa": "Parque Tecnológico da UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://parque.ufrj.br/brasil-brics/",
+    "data": "15/12/2026"
   },
   {
     "aba": "estagios",
@@ -78,26 +126,6 @@
     "destaque": false,
     "selo_destaque": "MECÂNICA E CAD",
     "link": "https://www.nube.com.br/detalhes-vaga/395526/vaga-de-estagio-em-engenharia-mecanica-rio-de-janeiro-rj-bolsa-de-1500-mais-beneficios",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "5️⃣ ENGENHARIA - R$ 1.700,00  🔗 https://tinyurl.com/3m2n4yh7",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Zona Sul",
-    "local": "Botafogo - RJ (~60–75 min via Metrô)",
-    "periodo": "Cursando a partir do 5º período em Engenharia",
-    "salario": "R$ 1.700,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em engenharia na região de Botafogo (RJ) com bolsa de R$ 1.700,00.",
-    "checklist": [
-      "Cursando a partir do 5º período",
-      "Disponibilidade para 6 horas diárias"
-    ],
-    "destaque": false,
-    "selo_destaque": "ENGENHARIA MECÂNICA",
-    "link": "https://ciee.app/detalhes-vaga/6322134",
     "data": "10/12/2026"
   },
   {
@@ -246,7 +274,10 @@
     "destaque": false,
     "selo_destaque": "MECÂNICA INDUSTRIAL",
     "link": "https://tinyurl.com/5pd5e9rd",
-    "data": "11/12/2026"
+    "data": "11/12/2026",
+    "alerta": [
+      "link encurtado (esconde o destino)"
+    ]
   },
   {
     "aba": "estagios",
@@ -312,44 +343,6 @@
   {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "XIII Prêmio Crea-RJ de Trabalhos Científicos e Tecnológicos (2025)",
-    "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "Pesquisa de referência",
-    "salario": "Consultar",
-    "prazo": "Consulta de acervo",
-    "resumo": "Histórico de trabalhos premiados pelo Crea-RJ em edições anteriores, destacando alunos do CEFET-RJ.",
-    "checklist": [
-      "Consulta de edições anteriores"
-    ],
-    "destaque": false,
-    "selo_destaque": "ACERVO CREA-RJ",
-    "link": "https://www.crea-rj.org.br/wp-content/uploads/2026/08/TRABALHOS-PREMIADOS-XIII-PREMIO-CREA-RJ-TCT-2025-FINAL-PORTAL-planilhao-5.pdf",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "V Prêmio Crea-RJ de Trabalhos Científicos e Tecnológicos (2016)",
-    "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "Pesquisa de referência",
-    "salario": "Consultar",
-    "prazo": "Consulta de acervo",
-    "resumo": "Listagem de premiados de edições passadas do Prêmio Crea-RJ de Trabalhos Científicos.",
-    "checklist": [
-      "Consulta de edições anteriores"
-    ],
-    "destaque": false,
-    "selo_destaque": "ACERVO CREA-RJ",
-    "link": "https://www.crea-rj.org.br/wp-content/uploads/2025/09/Autores-Premiados.pdf",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
     "titulo": "INFORMATIVO ABCM Nº 41/2026",
     "empresa": "ABCM",
     "regiao": "Remoto",
@@ -383,64 +376,6 @@
     "selo_destaque": "MULTINACIONAL ÓLEO E GÁS",
     "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85753",
     "data": "14/12/2026"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "Mobilidade & Subsistência Exterior",
-    "titulo": "Edital Interno nº 08/2025 - Intercâmbio Estudantil",
-    "empresa": "CEFET/RJ (UFCIRJ) — Editais & Transferência/SRI",
-    "regiao": "Nacional / Online",
-    "local": "Portugal / CEFET-RJ",
-    "periodo": "CRA >= 7.0 e períodos avançados",
-    "salario": "R$ 2.500,00 / mês",
-    "prazo": "Encerrado",
-    "resumo": "Intercâmbio estudantil para institutos portugueses com bolsas do CEFET/RJ. Exige CRA mínimo de 7,0 (atual do aluno é 5,25).",
-    "checklist": [
-      "Nacionalidade brasileira",
-      "Matriculado em Engenharia Mecânica",
-      "CRA igual ou superior a 7,0"
-    ],
-    "destaque": false,
-    "selo_destaque": "MOBILIDADE INT.",
-    "link": "https://www.cefet-rj.br/attachments/article/236/Edital%208.2025%20-%20SRI.DIPPG.CEFET-RJ.pdf",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Indústria & Engenharia",
-    "titulo": "Braskem abre inscrições para Programa de Estágio 2027 com mais de 100 vagas em cinco estados",
-    "empresa": "Polo Industrial Caxias / RJ",
-    "regiao": "Baixada Fluminense",
-    "local": "Duque de Caxias - RJ (~15–40 min)",
-    "periodo": "Engenharias a partir do 4º/5º período",
-    "salario": "Compatível com o mercado",
-    "prazo": "Consultar edital",
-    "resumo": "Programa de Estágio Braskem 2027 com vagas em múltiplos estados, exigindo habitualmente períodos mais avançados.",
-    "checklist": [
-      "Cursando Ensino Superior",
-      "Previsão de formatura compatível"
-    ],
-    "destaque": false,
-    "selo_destaque": "INDÚSTRIA PESADA",
-    "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNaU1TTXdsajJOU21pdVRzdGFFWkl6VGUxYzgzMXduYkdkWjhjS0M3aVRteHFvRm9rMXdoaUZ3cDBJRkMzZmRTbmJQbEhqcWlaSERydXRqZVIzR3ZRanFoaDVIWjJQRWJ6TWdlX0tmelpmS2NsOEtLMUhGam4zZU5fejQ1b1gyU2VpdnJJWUFwcF9MVWNSX2VVYnBGVUlkZ01NR2h4WGkyQVlENGhnOXBBdUU3dTRVYTZDRl8wWkppSWNlRy1VTEdPUHBOR0ZTZGZL?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
-    "data": "12/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "9️⃣ ENGENHARIA DA COMPUTAÇÃO, CIÊNCIA DE DADOS E AFINS - SHELL 🔗 https://tinyurl.com/mustvw6f",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
-    "link": "https://vagas.bettha.com/programa-estagio-shell-2027",
-    "data": "15/12/2026"
   },
   {
     "aba": "estagios",
