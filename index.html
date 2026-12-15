@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR.MEC">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;padding-bottom:96px}
-.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
 .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:24px;height:24px}
 .logo-grid span{border-radius:3px;display:block}
@@ -179,7 +179,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 15/12/2026 13:30</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 15/12/2026 13:40</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
     <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, resumo diário por e-mail, bolsas P&amp;D, imersões universitárias, <b>competições 2027 (Dyson Award, Schneider Go Green, NASA Space Apps, ASME IAM3D, CNPq, ABCM)</b> e laboratórios IC.</p>
     <div class="hero-btns">
@@ -367,17 +367,17 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div id="modal-saude" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
     <div class="m-top"><h3>🩺 Saúde das Fontes</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc">Diagnóstico da última execução automática (15/12/2026 13:30):</p>
+    <p class="m-desc">Diagnóstico da última execução automática (15/12/2026 13:40):</p>
     <div><div class="saude-row"><div><b>Gupy Portal (API + RSS)</b><br><small style="color:#a1a1aa">0/17 consultas ok + 2/2 RSS (API:404×17) | funil: 8 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (8)</span></div>
 <div class="saude-row"><div><b>Gupy — portais próprios</b><br><small style="color:#a1a1aa">9/9 portais responderam; 25 em quarentena (revisar slugs: engiebrasil, tag, edpbrasil, enel, edf-renewables, elecnordobrasil, mdcenergia, statkraft…)</small></div><span class="saude-ok">OK (9)</span></div>
-<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">16 com imagem | funil: 15 coletados → 5 à IA → 2 aprovados, 2 futuro</small></div><span class="saude-ok">OK (16)</span></div>
-<div class="saude-row"><div><b>E-mail Alertas (IMAP)</b><br><small style="color:#a1a1aa">0 e-mails lidos | funil: 2 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-ok">OK (0)</span></div>
+<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">16 com imagem | funil: 14 coletados → 6 à IA → 0 aprovados, 6 pendentes</small></div><span class="saude-ok">OK (16)</span></div>
+<div class="saude-row"><div><b>E-mail Alertas (IMAP)</b><br><small style="color:#a1a1aa">0 e-mails lidos</small></div><span class="saude-ok">OK (0)</span></div>
 <div class="saude-row"><div><b>Nube Mecânica</b><br><small style="color:#a1a1aa">página abriu, mas sem links /detalhes-vaga/ (layout mudou?)</small></div><span class="saude-warn">Parcial (0)</span></div>
 <div class="saude-row"><div><b>Órgãos Públicos &amp; Estatais</b><br><small style="color:#a1a1aa">12/24 portais ativos | funil: 7 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (7)</span></div>
-<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6/6 portais ativos | funil: 4 coletados → 2 à IA → 0 aprovados, 2 futuro</small></div><span class="saude-ok">OK (4)</span></div>
-<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">8/9 hubs ativos | funil: 20 coletados → 1 à IA → 0 aprovados, 1 futuro</small></div><span class="saude-ok">OK (21)</span></div>
+<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6/6 portais ativos | funil: 4 coletados → 3 à IA → 0 aprovados, 1 futuro, 2 pendentes</small></div><span class="saude-ok">OK (4)</span></div>
+<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">8/9 hubs ativos | funil: 20 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-ok">OK (21)</span></div>
 <div class="saude-row"><div><b>Monitor de páginas de estágio</b><br><small style="color:#a1a1aa">2/10 páginas verificadas; 0 com mudança</small></div><span class="saude-warn">Parcial (0)</span></div>
-<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 76/76 links resolvidos | funil: 83 coletados → 3 à IA → 1 aprovados, 1 futuro</small></div><span class="saude-warn">Parcial (87)</span></div></div>
+<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 76/76 links resolvidos | funil: 82 coletados → 2 à IA → 1 aprovados</small></div><span class="saude-warn">Parcial (87)</span></div></div>
   </div>
 </div>
 
@@ -385,8 +385,8 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <div class="modal">
     <div class="m-top"><h3>⏳ Radar Futuro (4º/5º+ &amp; Pós-TCC)</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
     <p class="m-desc">Vagas avançadas e prêmios que exigem TCC concluído (como CREA-RJ e ABCM/Embraer) ficam catalogados aqui para as próximas etapas da graduação:</p>
-    <div><div class="saude-row"><div><b>Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (I</b><br><small style="color:#a1a1aa">FAPERJ — Editais IC &amp; Inovação (ITI) • Ver requisitos • </small></div><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
-<div class="saude-row"><div><b>Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC</b><br><small style="color:#a1a1aa">FAPERJ — Editais IC &amp; Inovação (ITI) • Ver requisitos • </small></div><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+    <div><div class="saude-row"><div><b>Edital FAPERJ Nº 36/2026 – Bolsa de Iniciação Científica (IC</b><br><small style="color:#a1a1aa">FAPERJ — Editais IC &amp; Inovação (ITI) • Ver requisitos • </small></div><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_36_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Cient%C3%ADfica_(IC).pdf" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+<div class="saude-row"><div><b>Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (I</b><br><small style="color:#a1a1aa">FAPERJ — Editais IC &amp; Inovação (ITI) • Ver requisitos • </small></div><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>ABCM | INFORME ESPECIAL – EDITAIS 2027</b><br><small style="color:#a1a1aa">ABCM • Ver requisitos • </small></div><a href="https://abcm.org.br/news/view/1834" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>Centro Brasil-BRICS de Inovação</b><br><small style="color:#a1a1aa">Parque Tecnológico da UFRJ • Ver requisitos • </small></div><a href="https://parque.ufrj.br/brasil-brics/" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>1️⃣4️⃣ ENGENHARIA AMBIENTAL, GESTÃO AMBIENTAL E AFINS - OCYA</b><br><small style="color:#a1a1aa">VETRio (Telegram) • A partir do 4º período • Estágio em ESG na Ocyan (óleo e gás). Excelente empresa-alvo para o fu</small></div><a href="https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDUyNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
