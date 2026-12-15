@@ -43,24 +43,22 @@ def agora():
 HOJE_STR = agora().strftime("%d/%m/%Y")
 
 PERFIL_PADRAO = {
-    "nome": "Vinicius Rocha da Silva",
-    "instituicao": "UFCIRJ / CEFET-RJ (Campus Nova Iguaçu -> previsão Maracanã)",
-    "cidade_base": "Duque de Caxias - RJ",
-    "periodo_atual": "2º período oficial (concluindo em 23/12/2026 e entrando no 3º período em janeiro/2027)",
-    "cr_geral": "5.25",
-    "disponibilidade": "Turno da manhã livre (aulas seg-sex das 12h50 às 19h55; férias livres entre dez e fev)",
+    "nome": "Estudante de Engenharia Mecânica",
+    "instituicao": "UFCIRJ / CEFET-RJ",
+    "cidade_base": "Baixada Fluminense - RJ",
+    "periodo_atual": "3º período de Engenharia Mecânica",
+    "cr_geral": "5.0",
+    "disponibilidade": "Turno da manhã livre",
     "competencias": [
-        "Extensão em Laboratório Didático de Energia Eólica (aerodinâmica, perfis NACA, manufatura aditiva/impressão 3D)",
-        "CAD 3D / Desenho Mecânico / Expressão Gráfica",
-        "Programação (Python, lógica, Cálculo Numérico)",
-        "Metrologia e Ciência dos Materiais",
-        "Formação técnica prévia em Segurança do Trabalho"
+        "Extensão em Energia Eólica (aerodinâmica, CAD 3D, impressão 3D)",
+        "Programação em Python e Cálculo Numérico",
+        "Metrologia e Ciência dos Materiais"
     ],
     "objetivos": [
         "Estágio em Engenharia Mecânica, Energias Renováveis (Solar/Eólica), O&M, Termofluidos ou Manutenção",
         "Iniciação Científica (PIBIC / FAPERJ / CNPq) e publicações (JIPP, CREEM, COBEM, CBENS)",
         "Competições e Prêmios de Engenharia/Inovação em 2027 (Dyson Award, Schneider Go Green, NASA Space Apps, ASME IAM3D)",
-        "Dupla Diplomação em Portugal / Mobilidade Internacional"
+        "Mobilidade Internacional / Dupla Diplomação"
     ]
 }
 
@@ -325,6 +323,8 @@ def classificar_regiao_e_tempo(texto_local):
     norm = normalizar(texto_local)
     if "remoto" in norm or "home office" in norm:
         return "Remoto", "Remoto (0 min deslocamento)"
+    if any(w in norm for w in ("barra da tijuca", "jacarepagua", "recreio", "freguesia")):
+        return "Rio de Janeiro (Geral)", f"{texto_local} (~65–90 min / Zona Oeste)"
     if any(b in norm for b in LOCAIS_BAIXADA):
         cidade = formatar_cidade(texto_local)
         return "Baixada Fluminense", f"{cidade} (~15–40 min)"
@@ -593,8 +593,9 @@ def buscar_emails_imap():
         _, dados = mail.search(None, "UNSEEN")
         ids = dados[0].split()[-25:]
 
+        modo_fetch = "(BODY.PEEK[])" if DRY_RUN else "(RFC822)"
         for num in ids:
-            _, msg_data = mail.fetch(num, "(RFC822)")
+            _, msg_data = mail.fetch(num, modo_fetch)
             if not msg_data or not msg_data[0]:
                 continue
             msg = email.message_from_bytes(msg_data[0][1])
@@ -634,7 +635,7 @@ def buscar_emails_imap():
                     href = a["href"].strip()
                     txt_a = a.get_text(" ", strip=True)
                     if href.startswith("http") and not any(ig in normalizar(f"{href} {txt_a}") for ig in IGNORAR_LINKS):
-                        if any(dom in normalizar(href) for dom in ["linkedin.com/comm/jobs", "linkedin.com/jobs", "indeed.com", "glassdoor.com", "infojobs.com.br", "catho.com.br", "gupy.io", "ciee.org.br", "nube.com.br", "vagas.com.br", "solides"]):
+                        if any(dom in normalizar(href) for dom in ["linkedin.com/comm/jobs", "linkedin.com/jobs", "indeed.com", "glassdoor.com", "infojobs.com.br", "catho.com.br", "gupy.io", "ciee.org.br", "nube.com.br", "vagas.com.br", "solides", "bettha.com", "ciadetalentos.com.br", "atsglobe.com", "eureca.me", "99jobs.com", "taqe.com.br"]):
                             links_validos.append((txt_a or assunto, href))
 
             if not links_validos:
@@ -645,8 +646,8 @@ def buscar_emails_imap():
 
             origem = "Alerta E-mail"
             rem_norm = normalizar(remetente)
-            for marca in ["LinkedIn", "Indeed", "Glassdoor", "InfoJobs", "Catho", "CIEE", "Nube", "Gupy"]:
-                if marca.lower() in rem_norm:
+            for marca in ["LinkedIn", "Indeed", "Glassdoor", "InfoJobs", "Catho", "CIEE", "Nube", "Gupy", "Bettha", "Cia de Talentos", "ATS Globe", "Eureca", "99jobs"]:
+                if normalizar(marca) in rem_norm or normalizar(marca).replace(" ", "") in rem_norm:
                     origem = f"{marca} (E-mail)"
                     break
 
@@ -1000,8 +1001,8 @@ def auditar_lote_com_ia(candidatos, feedback, perfil, cache_rep, antigas, antiga
 
     links_rejeitados = {i.get("link", "") for i in feedback.get("disliked", [])}
     links_ja_futuros = {v.get("link", "") for v in antigas_fut}
-    # Reaudita vagas já ativas apenas a cada 3 dias para poupar cota do Gemini
-    links_ativos_recentes = {v.get("link", "") for v in antigas if dias_desde(v.get("data", "")) < 3}
+    # Vagas já ativas são conferidas sem IA por revalidar_ativas(); evita reauditar e zerar o contador de 21d
+    links_ativos_recentes = {v.get("link", "") for v in antigas if v.get("link")}
 
     bloco_aprendizado = montar_bloco_aprendizado(feedback)
     prompt_cab = montar_prompt_ia(perfil, bloco_aprendizado)
@@ -1134,7 +1135,7 @@ def auditar_lote_com_ia(candidatos, feedback, perfil, cache_rep, antigas, antiga
             print(f"[VÁLVULA ANTI-503] Lote salvo como não verificado ({code}) para tentar na próxima rodada.")
             _mandar_para_valvula(lote, nao_verificados, f"HTTP {code}")
 
-        time.sleep(3)
+        time.sleep(5)
 
     aprovados.sort(key=lambda x: not x.get("destaque", False))
     return aprovados, futuras, reprovados_links, nao_verificados
@@ -1200,7 +1201,11 @@ def mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback, histor
         lnk = v.get("link", "")
         cd = chave_dedup(v.get("titulo", ""), v.get("empresa", ""))
         if lnk and lnk not in links_rejeitados and not prazo_expirou(v.get("prazo", "")):
-            if lnk not in mapa and cd in chaves_vistas:
+            if "#mudanca-" in lnk:
+                base_url = lnk.split("#mudanca-")[0]
+                for old_k in [k for k in list(mapa.keys()) if k.startswith(base_url + "#mudanca-") and k != lnk]:
+                    mapa.pop(old_k, None)
+            elif lnk not in mapa and cd in chaves_vistas:
                 print(f"[DEDUP] Ignorando duplicata de outra fonte: {v.get('titulo', '')[:50]}")
                 continue
             mapa[lnk] = v
@@ -1215,14 +1220,20 @@ def mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback, histor
 def mesclar_futuras(antigas_fut, novas_fut, feedback):
     links_rejeitados = {i.get("link", "") for i in feedback.get("disliked", [])}
     mapa = {}
-    for v in antigas_fut:
+    chaves = set()
+    for v in list(novas_fut) + list(antigas_fut):
         lnk = v.get("link", "")
-        if lnk and lnk not in links_rejeitados and dias_desde(v.get("data", "")) <= 60:
-            mapa[lnk] = v
-    for v in novas_fut:
-        lnk = v.get("link", "")
-        if lnk and lnk not in links_rejeitados:
-            mapa[lnk] = v
+        if not lnk or lnk in links_rejeitados:
+            continue
+        if dias_desde(v.get("data", "")) > 60 or prazo_expirou(v.get("prazo", "")):
+            continue
+        if not eh_valido_basico(v.get("titulo", ""), lnk):
+            continue
+        cd = chave_dedup(v.get("titulo", ""), v.get("empresa", ""))
+        if lnk in mapa or cd in chaves:
+            continue
+        mapa[lnk] = v
+        chaves.add(cd)
     return list(mapa.values())
 
 
@@ -1431,6 +1442,9 @@ def montar_html_email_glassdoor(novas, urgentes, falhas_saude, avisos_saude=None
             badge_txt = f"✨ {v.get('selo_destaque', 'GRANDE CHANCE')}" if eh_dest else v["categoria"]
             resumo_v = html.escape(v.get("resumo") or "")
             bloco_res = f"<div style='font-size:13px;color:#334155;line-height:1.45;margin:6px 0 8px'>{resumo_v}</div>" if resumo_v else ""
+            if v.get("alerta"):
+                bloco_res += ("<div style='font-size:12.5px;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 9px;margin:6px 0'>"
+                              "⚠️ Confira se é oficial antes de enviar dados: " + html.escape("; ".join(v["alerta"][:2])) + "</div>")
 
             cards_html.append(
                 f"<div style='background:#ffffff;border:1.5px solid {borda};border-radius:12px;padding:16px 18px;margin-bottom:12px'>"
@@ -1597,7 +1611,11 @@ CONSULTAS_GUPY_API = [
 
 CONSULTAS_GUPY_PAGINADAS = CONSULTAS_GUPY_API[:3]  # pedem também a 2ª página (offset 40)
 
-JOB_HOSTS = ["gupy.io", "nube.com.br", "vagas.com.br", "ciee.org.br", "infojobs", "catho.com.br", "solides", "kenoby"]
+JOB_HOSTS = [
+    "gupy.io", "nube.com.br", "vagas.com.br", "ciee.org.br", "infojobs",
+    "catho.com.br", "solides", "kenoby", "bettha.com", "ciadetalentos.com.br",
+    "atsglobe.com", "eureca.me", "99jobs.com", "taqe.com.br"
+]
 
 HOSTS_NAO_REVALIDAR = ["t.me", "instagram.com", "linkedin.com", "facebook.com", "wa.me", "whatsapp.com"]
 
@@ -1653,6 +1671,8 @@ CONSULTAS_RSS = [
     ('("Elecnor" OR "Equinor" OR "TotalEnergies" OR "Vallourec" OR "NUCLEP") ("estágio" OR "estagiário") ("engenharia" OR "mecânica" OR "manutenção") ("Rio de Janeiro" OR "Itaguaí" OR "Nova Iguaçu") when:14d', "estagios", "Indústria & Engenharia", "Polo Industrial Caxias / RJ", "Duque de Caxias / RJ", True),
     ('("estágio" OR "estagiário") "engenharia mecânica" ("Rio de Janeiro" OR "Duque de Caxias" OR "Nova Iguaçu") when:7d', "estagios", "Indústria & Engenharia", "Radar Engenharia Mecânica RJ", "Rio de Janeiro / Baixada", True),
     ('("estágio" OR "estagiário") ("manutenção" OR "PCM" OR "inspeção" OR "refrigeração") ("Rio de Janeiro" OR "Duque de Caxias") when:7d', "estagios", "Indústria & Engenharia", "Radar Manutenção RJ", "Rio de Janeiro / Baixada", True),
+    ('(site:bettha.com OR site:ciadetalentos.com.br OR site:eureca.me) ("estágio" OR "programa de estágio") ("engenharia" OR "mecânica" OR "energia") ("Rio de Janeiro" OR "remoto" OR "Brasil") when:21d', "estagios", "Indústria & Engenharia", "Bettha / Cia de Talentos / Eureca", "Rio de Janeiro / Remoto", False),
+    ('("Shell" OR "Coca-Cola" OR "Petrobras" OR "Vale" OR "Ambev" OR "Michelin" OR "Gerdau" OR "SLB" OR "Baker Hughes" OR "MODEC" OR "SBM Offshore") ("programa de estágio" OR "estágio 2027") ("engenharia" OR "Rio de Janeiro" OR "inscrições abertas") when:21d', "estagios", "Indústria & Engenharia", "Grandes Programas Corporativos", "Rio de Janeiro / Remoto", False),
     ('("Santander Open Academy" OR "IAESTE" OR "BRAFITEC") "graduação" ("inscrições abertas" OR "edital" OR "chamada") when:21d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Exterior", False),
     ('("DAAD RISE" OR "Mitacs Globalink" OR "intercâmbio") "graduação" ("inscrições abertas" OR "edital" OR "chamada") when:21d', "bolsas", "Mobilidade & Subsistência Exterior", "Fomento Externo / Mobilidade", "Brasil / Exterior", False),
     ('("Parque Tecnológico da UFRJ" OR "Escola de Inovação" OR "COPPE" OR "TechnipFMC") ("imersão" OR "deep dive" OR "escola de verão" OR "curso de férias" OR "desafio" OR "prêmio") ("inscrições abertas" OR "edital") when:21d', "desafios", "Imersões & Escolas Universitárias", "Imersão / Hub Universitário RJ", "Ilha do Fundão / RJ", False),
@@ -2051,6 +2071,175 @@ def previsoes_proximo_mes(historico, limite=5):
     return [h for _, h in achados][:limite]
 
 
+# ============================ ANTIFRAUDE ============================
+# Heurísticas de golpe/site falso. Não é prova: bloqueia só o risco ALTO e marca o resto com aviso.
+DOMINIOS_CONFIAVEIS = [
+    "gov.br", "edu.br", "jus.br", "leg.br", "mil.br", "mp.br", "def.br",
+    "gupy.io", "nube.com.br", "ciee.org.br", "iel.org.br", "mudes.org.br", "linkedin.com",
+    "vagas.com.br", "infojobs.com.br", "catho.com.br", "indeed.com", "glassdoor.com", "t.me",
+    "cefet-rj.br", "ufrj.br", "uerj.br", "uff.br", "cnpq.br", "faperj.br", "capes.gov.br",
+    "petrobras.com.br", "bndes.gov.br", "siemens.com", "schneider-electric.com", "se.com",
+    "wegnet.com.br", "weg.net", "vale.com", "shell.com", "ambev.com.br", "senai.br", "sebrae.com.br",
+    "jamesdysonaward.org", "spaceappschallenge.org", "asme.org", "coppetec.coppe.ufrj.br",
+    "linktr.ee", "google.com", "news.google.com",
+    "bettha.com", "ciadetalentos.com.br", "atsglobe.com", "eureca.me", "99jobs.com", "taqe.com.br",
+    "cepel.br", "firjan.com.br", "abcm.org.br", "puc-rio.br", "usp.br", "unicamp.br", "ita.br",
+]
+MARCAS_OFICIAIS = {
+    "cefet": ["cefet-rj.br"], "ufrj": ["ufrj.br"], "uerj": ["uerj.br"], "faperj": ["faperj.br"],
+    "cnpq": ["cnpq.br"], "capes": ["capes.gov.br"], "bndes": ["bndes.gov.br"],
+    "petrobras": ["petrobras.com.br"], "gupy": ["gupy.io"], "ciee": ["ciee.org.br"],
+    "nube": ["nube.com.br"], "senai": ["senai.br"], "sebrae": ["sebrae.com.br"],
+    "caixa": ["caixa.gov.br"], "correios": ["correios.com.br"], "linkedin": ["linkedin.com"],
+}
+TLDS_SUSPEITOS = (".xyz", ".top", ".click", ".shop", ".icu", ".site", ".online", ".buzz", ".vip",
+                  ".work", ".rest", ".cfd", ".sbs", ".live", ".cyou", ".monster", ".tk", ".ml", ".ga", ".cf")
+ENCURTADORES = ("bit.ly", "tinyurl.com", "cutt.ly", "is.gd", "rb.gy", "t.co", "shorturl.at", "ow.ly", "goo.gl")
+SITES_GRATIS = ("wixsite.com", "blogspot.com", "weebly.com", "sites.google.com", "netlify.app",
+                "github.io", "vercel.app", "carrd.co", "000webhostapp.com", "webnode.com", "square.site")
+FRASES_GOLPE_FORTE = [
+    "pague", "taxa de cadastro", "taxa para participar", "pix", "deposito", "investimento inicial",
+    "kit inicial", "compre o", "adiantamento", "envie seu cpf", "envie sua senha", "dados do cartao",
+    "numero do cartao", "senha do banco", "curso obrigatorio pago", "treinamento pago",
+]
+FRASES_GOLPE_FRACA = [
+    "renda extra", "ganhe r$", "ganhos de r$", "sem experiencia", "trabalhe de casa", "home office ganhe",
+    "vagas limitadas hoje", "ultimas vagas", "lucro garantido", "chame no whatsapp", "somente whatsapp",
+    "contato apenas por whatsapp", "resposta imediata",
+]
+REGEX_EMAIL_GRATIS = re.compile(r"[\w.+-]+@(gmail|hotmail|yahoo|outlook|live|bol|uol)\.[a-z.]+", re.I)
+SLD_BR = {"com", "org", "gov", "edu", "net", "mil", "jus", "leg", "mp", "def"}
+
+
+def host_de(link):
+    try:
+        return (urllib.parse.urlparse(link).hostname or "").lower().strip(".")
+    except Exception:
+        return ""
+
+
+def dominio_registravel(host):
+    p = host.split(".")
+    if len(p) >= 3 and p[-1] == "br" and p[-2] in SLD_BR:
+        return ".".join(p[-3:])
+    return ".".join(p[-2:]) if len(p) >= 2 else host
+
+
+def eh_dominio_confiavel(host):
+    return any(host == d or host.endswith("." + d) for d in DOMINIOS_CONFIAVEIS)
+
+
+def _parece_com(a, b):
+    import difflib
+    return a != b and len(a) >= 6 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.83
+
+
+def consultar_idade_dominio(dom, historico, orcamento):
+    """Idade (dias) do domínio via RDAP, com cache de 30 dias. Falha de rede = None (não pune)."""
+    cache = historico.setdefault("_dominios", {})
+    ent = cache.get(dom)
+    if ent and dias_desde(ent.get("checado", "")) < 30:
+        return ent.get("idade")
+    if orcamento["n"] <= 0:
+        return None
+    orcamento["n"] -= 1
+    idade = None
+    try:
+        r = requests.get(f"https://rdap.org/domain/{dom}", timeout=8, headers={"Accept": "application/rdap+json"})
+        if r.status_code == 200:
+            for ev in r.json().get("events", []):
+                if ev.get("eventAction") == "registration":
+                    d = datetime.fromisoformat(ev["eventDate"].replace("Z", "+00:00"))
+                    idade = (datetime.now(timezone.utc) - d).days
+                    break
+    except Exception:
+        idade = None
+    if idade is not None:
+        cache[dom] = {"idade": idade, "checado": HOJE_STR}
+    return idade
+
+
+def avaliar_risco(link, texto="", historico=None, orcamento=None):
+    """Retorna (nivel, motivos): nivel = 'ok' | 'atencao' | 'alto'."""
+    host = host_de(link)
+    pts, motivos = 0, []
+    if not host:
+        return "ok", []
+    confiavel = eh_dominio_confiavel(host)
+    dom = dominio_registravel(host)
+    if not confiavel:
+        if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", host):
+            pts += 3; motivos.append("endereço IP em vez de nome de site")
+        if "xn--" in host:
+            pts += 3; motivos.append("domínio com caracteres disfarçados")
+        if host.endswith(TLDS_SUSPEITOS):
+            pts += 2; motivos.append("terminação de site muito usada em golpes")
+        if any(host == e for e in ENCURTADORES):
+            pts += 2; motivos.append("link encurtado (esconde o destino)")
+        if host.endswith(SITES_GRATIS) or any(host.endswith("." + s) for s in SITES_GRATIS):
+            pts += 1; motivos.append("vaga em site gratuito, não da empresa")
+        if str(link).startswith("http://"):
+            pts += 1; motivos.append("site sem HTTPS")
+        if host.count("-") >= 3:
+            pts += 1; motivos.append("endereço com muitos hífens")
+        sem_pontuacao = dom.split(".")[0]
+        for marca, oficiais in MARCAS_OFICIAIS.items():
+            if marca in sem_pontuacao and dom not in oficiais:
+                exato = marca in re.split(r"[-_0-9]", sem_pontuacao)
+                pts += 3 if exato else 2
+                motivos.append(f"usa o nome '{marca}', mas o site oficial é {oficiais[0]}")
+                break
+        else:
+            for conf in DOMINIOS_CONFIAVEIS:
+                if "." in conf and _parece_com(dom, dominio_registravel(conf)):
+                    pts += 3; motivos.append(f"nome muito parecido com {conf}")
+                    break
+        if historico is not None and orcamento is not None and pts < 3:
+            idade = consultar_idade_dominio(dom, historico, orcamento)
+            if idade is not None and idade < 90:
+                pts += 3; motivos.append(f"site criado há só {idade} dias")
+            elif idade is not None and idade < 365:
+                pts += 1; motivos.append("site com menos de 1 ano")
+    norm = normalizar(texto or "")
+    fortes = [f for f in FRASES_GOLPE_FORTE if re.search(r"\b" + re.escape(f) + r"\b", norm)]
+    fracas = [f for f in FRASES_GOLPE_FRACA if f in norm]
+    if fortes:
+        pts += 2 if not confiavel else 1
+        motivos.append("fala em pagamento/dados pessoais: " + ", ".join(fortes[:2]))
+    if fracas:
+        pts += 1; motivos.append("linguagem típica de golpe: " + ", ".join(fracas[:2]))
+    if REGEX_EMAIL_GRATIS.search(texto or "") and not confiavel:
+        pts += 1; motivos.append("contato por e-mail pessoal (gmail/hotmail)")
+    if confiavel:
+        pts = min(pts, 2)
+    nivel = "alto" if pts >= 3 else ("atencao" if pts >= 1 else "ok")
+    return nivel, motivos
+
+
+def _texto_item(v):
+    return " ".join(str(v.get(k, "")) for k in ("titulo", "empresa", "resumo", "texto_bruto", "resumo_rss"))
+
+
+def filtrar_antifraude(itens, historico, rotulo="candidatos", orcamento=None):
+    """Remove risco ALTO e marca 'alerta' nos de risco médio. Devolve (itens_ok, bloqueados)."""
+    orcamento = orcamento if orcamento is not None else {"n": 15}
+    ok, bloqueados = [], []
+    for v in itens:
+        nivel, motivos = avaliar_risco(v.get("link", ""), _texto_item(v), historico, orcamento)
+        if nivel == "alto":
+            bloqueados.append({"titulo": v.get("titulo", "")[:80], "link": v.get("link", ""), "motivos": motivos})
+            print(f"[ANTIFRAUDE BLOQUEADO] {v.get('titulo', '')[:55]} | {'; '.join(motivos)}")
+            continue
+        if nivel == "atencao":
+            v["alerta"] = motivos
+        else:
+            v.pop("alerta", None)
+        ok.append(v)
+    if bloqueados:
+        print(f"Antifraude ({rotulo}): {len(bloqueados)} bloqueados de {len(itens)}.")
+    return ok, bloqueados
+
+
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2133,6 +2322,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 .card.is-destaque{border:2.5px solid var(--yellow);background:linear-gradient(165deg,#211d0f 0%,#161616 42%,#161616 100%);box-shadow:5px 5px 0 var(--yellow),0 0 22px rgba(255,225,77,.18)}
 .card.is-destaque::before{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,225,77,.12),transparent);pointer-events:none;animation:shimmer 4.5s infinite}
 .badges-top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.warn-banner{width:100%;background:rgba(255,176,32,.12);border:1.5px solid #ffb020;color:#ffb020;border-radius:8px;padding:6px 9px;font-size:.72rem;font-weight:700;line-height:1.35}
 .star-banner{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(90deg,#ffe14d,#fde047,#fef08a);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
 .star-banner .sp{display:inline-block;animation:twinkle 1.8s ease-in-out infinite}
 .urg-banner{display:inline-flex;align-items:center;gap:5px;background:var(--coral);color:var(--ink);font-family:'Space Mono',monospace;font-size:.67rem;font-weight:700;padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);text-transform:uppercase}
@@ -2236,6 +2426,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, resumo diário por e-mail, bolsas P&amp;D, imersões universitárias, <b>competições 2027 (Dyson Award, Schneider Go Green, NASA Space Apps, ASME IAM3D, CNPq, ABCM)</b> e laboratórios IC.</p>
     <div class="hero-btns">
       <button class="cta-main" onclick="abrirConfig()">🧠 Memória IA / GitHub</button>
+      <button class="cta-sec" onclick="abrirExterna()">➕ Inscrição Externa</button>
       <button class="cta-sec" onclick="abrirFuturas()">⏳ Radar Futuro (__FUTURAS_COUNT__)</button>
       <button class="cta-sec" onclick="abrirHistorico()">🗓️ Editais Anuais (__HISTORICO_COUNT__)</button>
       <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank" rel="noopener noreferrer">📲 VETRio</a>
@@ -2409,6 +2600,28 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <div class="m-top"><h3>🗓️ Arquivo de Editais Anuais</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
     <p class="m-desc">Editais encerrados ficam guardados aqui pelo mês da janela para você acompanhar a próxima edição:</p>
     <div>__HISTORICO_HTML__</div>
+  </div>
+</div>
+
+<div id="modal-ext" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
+  <div class="modal">
+    <div class="m-top"><h3>➕ Registrar Inscrição Externa</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
+    <p class="m-desc">Cadastre processos seletivos feitos por fora (ex.: Coca-Cola Fresh Minds na Bettha, Shell 2027 na Cia de Talentos) para acompanhar tudo no mesmo funil:</p>
+    <div class="m-sublbl">Programa / Vaga</div>
+    <input type="text" id="ext-titulo" class="m-input" placeholder="Ex.: Programa de Estágio Shell 2027">
+    <div class="m-sublbl">Empresa / Plataforma</div>
+    <input type="text" id="ext-empresa" class="m-input" placeholder="Ex.: Shell Brasil (Cia de Talentos / ATS Globe)">
+    <div class="m-sublbl">Link de acompanhamento</div>
+    <input type="url" id="ext-link" class="m-input" placeholder="https://candidate.atsglobe.com/ ou https://candidate.bettha.com/">
+    <div class="m-sublbl">Etapa atual (opcional)</div>
+    <input type="text" id="ext-etapa" class="m-input" placeholder="Ex.: Etapa 1/6 — Testes online">
+    <div class="m-sublbl">Status no funil</div>
+    <select id="ext-status" class="m-input">
+      <option value="inscrito">✅ Me inscrevi</option>
+      <option value="entrevista">🎯 Em Entrevista / Prova</option>
+      <option value="aprovado">🏆 Aprovado / Concluído</option>
+    </select>
+    <button class="m-submit" onclick="salvarExterna()">Salvar no meu Funil</button>
   </div>
 </div>
 
@@ -2643,6 +2856,67 @@ function abrirConfig(){
 function abrirSaude(){ document.getElementById('modal-saude').classList.remove('hidden'); }
 function abrirHistorico(){ document.getElementById('modal-hist').classList.remove('hidden'); }
 function abrirFuturas(){ document.getElementById('modal-fut').classList.remove('hidden'); }
+function abrirExterna(){
+  ['ext-titulo','ext-empresa','ext-link','ext-etapa'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('ext-status').value='inscrito';
+  document.getElementById('modal-ext').classList.remove('hidden');
+}
+function salvarExterna(){
+  const titulo = document.getElementById('ext-titulo').value.trim();
+  const empresa = document.getElementById('ext-empresa').value.trim() || 'Inscrição Externa';
+  const link = document.getElementById('ext-link').value.trim();
+  const etapa = document.getElementById('ext-etapa').value.trim();
+  const st = document.getElementById('ext-status').value || 'inscrito';
+  if(!titulo || !link.startsWith('http')){ toast('⚠️ Informe o nome do programa e um link válido (https://...)'); return; }
+  const item = {
+    titulo, empresa, categoria: 'Inscrição Externa', local: etapa || 'Acompanhamento Externo',
+    link, etapa, externa: true, data: new Date().toLocaleDateString('pt-BR')
+  };
+  localFB.funil[link] = {...item, status: st};
+  localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
+  fecharModais();
+  sincronizarGitHub(item, 'funil', st);
+  renderizarExternasLocais();
+  atualizarContadorFunil();
+  filtrar();
+}
+function renderizarExternasLocais(){
+  const grid = document.getElementById('grid-op');
+  const existentes = new Set([...grid.querySelectorAll('.item-din')].map(c=>c.dataset.link));
+  const vz = document.getElementById('vazio-filtro');
+  Object.values(localFB.funil || {}).forEach(it=>{
+    if(!it || !it.externa || !it.link || existentes.has(it.link)) return;
+    const art = document.createElement('article');
+    art.className = 'card item-din is-inscrito';
+    art.dataset.idx = '999'; art.dataset.dias = '999';
+    art.dataset.busca = (it.titulo+' '+it.empresa+' '+(it.etapa||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    art.dataset.funil = it.status || 'inscrito'; art.dataset.destaque = '0';
+    art.dataset.aba = 'estagios'; art.dataset.regiao = 'Rio de Janeiro (Geral)';
+    art.dataset.cat = 'Inscrição Externa'; art.dataset.city = it.local || 'Externo';
+    art.dataset.titulo = it.titulo; art.dataset.empresa = it.empresa; art.dataset.link = it.link;
+    const top = document.createElement('div');
+    const head = document.createElement('div'); head.className = 'c-head';
+    const left = document.createElement('div'); left.className = 'c-left';
+    const tag = document.createElement('span'); tag.className = 'tag t-bol'; tag.textContent = 'INSCRIÇÃO EXTERNA';
+    const dt = document.createElement('span'); dt.className = 'c-date'; dt.textContent = it.data || '';
+    left.append(tag); head.append(left, dt);
+    const h3 = document.createElement('h3'); h3.textContent = it.titulo;
+    const emp = document.createElement('p'); emp.className = 'c-emp'; emp.textContent = it.empresa;
+    top.append(head, h3, emp);
+    if(it.etapa){ const res = document.createElement('p'); res.className = 'c-resumo'; res.textContent = it.etapa; top.append(res); }
+    const foot = document.createElement('div'); foot.className = 'c-foot';
+    const a = document.createElement('a'); a.className = 'btn-open'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.innerHTML = '<span>ACOMPANHAR PROCESSO</span><span>→</span>';
+    const sel = document.createElement('select'); sel.className = 'funil-sel';
+    [['salvo','📌 Remover das Inscrições'],['inscrito','✅ Status: Me inscrevi'],['entrevista','🎯 Status: Em Entrevista / Prova'],['aprovado','🏆 Status: Aprovado / Concluído']].forEach(([val,lbl])=>{
+      const o = document.createElement('option'); o.value = val; o.textContent = lbl; if((it.status||'inscrito')===val) o.selected = true; sel.append(o);
+    });
+    sel.addEventListener('change', ()=>mudarStatusFunil(sel));
+    foot.append(a, sel);
+    art.append(top, foot);
+    if(vz) grid.insertBefore(art, vz); else grid.append(art);
+  });
+}
 function salvarToken(){
   const v = document.getElementById('cfg-token').value.trim();
   if(v) localStorage.setItem('radar_gh_pat', v); else localStorage.removeItem('radar_gh_pat');
@@ -2656,6 +2930,7 @@ function fecharModais(){
   document.getElementById('modal-saude').classList.add('hidden');
   document.getElementById('modal-hist').classList.add('hidden');
   document.getElementById('modal-fut').classList.add('hidden');
+  document.getElementById('modal-ext').classList.add('hidden');
 }
 
 const TITULOS_ABA = {
@@ -2720,6 +2995,7 @@ function setArea(ar,b){
   document.querySelectorAll('#fcur .fpill').forEach(x=>x.classList.remove('active'));b.classList.add('active');
   document.querySelectorAll('.card-cur').forEach(x=>{x.style.display=(ar==='todas'||x.dataset.area===ar)?'flex':'none'});
 }
+renderizarExternasLocais();
 aplicarEstadoLocal();
 </script>
 </body>
@@ -2742,12 +3018,35 @@ def gerar_html(itens, feedback, saude, historico, futuras):
     }
 
     funil = feedback.get("funil", {})
+    links_curtidos_fb = {i.get("link", "") for i in feedback.get("liked", [])}
+    links_itens = {v.get("link", "") for v in itens}
+    extras_funil = []
+    for lnk_f, f_obj in funil.items():
+        if isinstance(f_obj, dict) and f_obj.get("externa") and lnk_f not in links_itens:
+            extras_funil.append({
+                "aba": "estagios",
+                "categoria": "Inscrição Externa",
+                "titulo": f_obj.get("titulo", "Inscrição Externa"),
+                "empresa": f_obj.get("empresa", "Processo Externo"),
+                "regiao": "Rio de Janeiro (Geral)",
+                "local": f_obj.get("local") or f_obj.get("etapa") or "Acompanhamento Externo",
+                "periodo": "Em andamento",
+                "salario": "Consultar",
+                "prazo": "Em andamento",
+                "resumo": f_obj.get("etapa") or "Processo seletivo cadastrado manualmente.",
+                "checklist": [],
+                "destaque": False,
+                "selo_destaque": "EXTERNA",
+                "link": lnk_f,
+                "data": f_obj.get("data", HOJE_STR)
+            })
+    itens_render = list(itens) + extras_funil
     cards_op = []
     qtd_destaques = 0
     qtd_urgentes = 0
     qtd_inscricoes = 0
 
-    for idx, v in enumerate(itens, 1):
+    for idx, v in enumerate(itens_render, 1):
         num = f"{idx:02d}"
         t_esc = html.escape(v["titulo"], quote=True)
         e_esc = html.escape(v["empresa"], quote=True)
@@ -2790,11 +3089,19 @@ def gerar_html(itens, feedback, saude, historico, futuras):
 
         selo_dest = html.escape(limpar_selo(v.get("selo_destaque"), v["categoria"]), quote=True)
         banner_dest = f'<div class="star-banner"><span class="sp">✨</span><span>{selo_dest}</span></div>' if eh_dest else ""
-        badges_html = f'<div class="badges-top">{banner_dest}{banner_urg}</div>' if (banner_dest or banner_urg) else ""
+        alerta = v.get("alerta") or []
+        banner_alerta = ""
+        if alerta:
+            banner_alerta = '<div class="warn-banner">⚠️ Confira se é oficial antes de enviar dados: ' + html.escape("; ".join(alerta[:2])) + '</div>'
+        badges_html = f'<div class="badges-top">{banner_dest}{banner_urg}{banner_alerta}</div>' if (banner_dest or banner_urg or banner_alerta) else ""
 
         tag_cls = cores.get(v["categoria"], "t-eng")
+        eh_curtido = v["link"] in links_curtidos_fb
         cls_dest = " is-destaque" if eh_dest else ""
         cls_ins = " is-inscrito" if st_atual != "salvo" else ""
+        cls_like = " is-liked" if eh_curtido else ""
+        btn_like_cls = "fb-btn fb-like active" if eh_curtido else "fb-btn fb-like"
+        btn_like_txt = "👍 Salvo p/ IA" if eh_curtido else "👍 Interessante"
         bloco_res = f'<p class="c-resumo">{r_esc}</p>' if r_esc else ""
 
         opts = [
@@ -2809,13 +3116,13 @@ def gerar_html(itens, feedback, saude, historico, futuras):
         )
 
         cards_op.append(
-            f'<article class="card item-din{cls_dest}{cls_ins}" data-idx="{idx}" data-dias="{dias_ord}" data-busca="{busca_norm}" data-funil="{st_atual}" data-destaque="{"1" if eh_dest else "0"}" data-aba="{html.escape(v["aba"], quote=True)}" data-regiao="{r_reg}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
+            f'<article class="card item-din{cls_dest}{cls_ins}{cls_like}" data-idx="{idx}" data-dias="{dias_ord}" data-busca="{busca_norm}" data-funil="{st_atual}" data-destaque="{"1" if eh_dest else "0"}" data-aba="{html.escape(v["aba"], quote=True)}" data-regiao="{r_reg}" data-cat="{c_esc}" data-city="{l_esc}" data-titulo="{t_esc}" data-empresa="{e_esc}" data-link="{u_esc}">'
             f'<div>{badges_html}<div class="c-head"><div class="c-left"><span class="c-num">{num}</span><span class="tag {tag_cls}">{c_esc}</span></div><span class="c-date">{html.escape(v["data"])}</span></div>'
             f'<h3>{t_esc}</h3><p class="c-emp">{e_esc}</p>{bloco_res}{chk_html}'
             f'<div class="specs"><div><span>Deslocamento</span><b>{l_esc}</b></div><div><span>Prazo</span><b class="prz">{z_esc}</b></div><div><span>Requisito</span><b>{p_esc}</b></div><div><span>Valor/Prêmio</span><b>{s_esc}</b></div></div></div>'
             f'<div class="c-foot"><div class="open-row"><a href="{u_esc}" target="_blank" rel="noopener noreferrer" class="btn-open"><span>ABRIR OPORTUNIDADE</span><span>→</span></a><button class="btn-copy" onclick="copiarCartaVaga(this)" title="Copiar rascunho de apresentação">📋 Carta</button></div>'
             f'<select class="funil-sel" onchange="mudarStatusFunil(this)">{opts_html}</select>'
-            f'<div class="fb-row"><button class="fb-btn fb-like" onclick="curtirCard(this)">👍 Interessante</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div>'
+            f'<div class="fb-row"><button class="{btn_like_cls}" onclick="curtirCard(this)">{btn_like_txt}</button><button class="fb-btn fb-nope" onclick="abrirRejeitar(this)">👎 Feedback</button></div></div>'
             f'</article>'
         )
 
@@ -2930,6 +3237,8 @@ def main():
 
     candidatos, saude = coletar_candidatos(pendentes, historico)
     print(f"Candidatos totais (incluindo {len(pendentes)} da válvula): {len(candidatos)}")
+    orcamento_rdap = {"n": 15}
+    candidatos, bloq_coleta = filtrar_antifraude(candidatos, historico, "coleta", orcamento_rdap)
 
     if SEM_IA:
         print("MODO --sem-ia: auditoria do Gemini ignorada.")
@@ -2945,6 +3254,13 @@ def main():
         {a.get("link") for a in aprovados}, {f.get("link") for f in novas_futuras})
     futuras_finais = futuras_finais[:FUTURAS_MAX]
 
+    finais, bloq_finais = filtrar_antifraude(finais, historico, "ativas", orcamento_rdap)
+    futuras_finais, bloq_fut = filtrar_antifraude(futuras_finais, historico, "futuras", orcamento_rdap)
+    bloqueados = bloq_coleta + bloq_finais + bloq_fut
+    if bloqueados:
+        hist_bl = historico.get("_bloqueados", [])
+        vistos = {b.get("link") for b in hist_bl}
+        historico["_bloqueados"] = (hist_bl + [dict(b, data=HOJE_STR) for b in bloqueados if b["link"] not in vistos])[-40:]
     finais = revalidar_ativas(finais, feedback, historico)
     links_curtidos = {i.get("link", "") for i in feedback.get("liked", [])}
     limitar_destaques(finais, links_curtidos)
@@ -2963,7 +3279,7 @@ def main():
 
     escrever_json(ARQUIVO_DADOS, finais)
     escrever_json(ARQUIVO_FUTURAS, futuras_finais)
-    escrever_json(ARQUIVO_PENDENTES, nao_verificados[:24])
+    escrever_json(ARQUIVO_PENDENTES, nao_verificados[:40])
     escrever_json(ARQUIVO_HISTORICO, historico)
     escrever_json(ARQUIVO_CACHE_REP, cache_rep)
 
