@@ -2251,7 +2251,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR.MEC">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚙️%3C/text%3E%3C/svg%3E">
@@ -2266,7 +2266,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 }
 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;padding-bottom:96px}
-.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.topbar{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:2px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--white)}
 .logo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:24px;height:24px}
 .logo-grid span{border-radius:3px;display:block}
