@@ -76,24 +76,6 @@
   {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "Prêmio Jovem Cientista 2026: inscrições prorrogadas para 14/08",
-    "empresa": "CNPq",
-    "regiao": "Nacional / Online",
-    "local": "Nacional / Online",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Até 14 de agosto",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.gov.br/cnpq/pt-br/assuntos/noticias/premios/premio-jovem-cientista-2026-inscricoes-foram-prorrogadas-para-14-de-agosto",
-    "data": "13/12/2026",
-    "verificado": "16/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
     "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
     "empresa": "ASME Competitions",
     "regiao": "Nacional / Online",
@@ -133,27 +115,6 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQemFyRGpsbTZuMjlEcFAzcHMtS0M2VHhYWTNRSHUxX2ZISHlPMzVKT3hFNzItTmZINXVLanJDN2FqamQxdFhrdFJ5Y2dDTndmVUdYVHJNUkdvWnJ6UWhnN2RaaEVSYU4tM0xJeGhZQlFCbmxjVEFaSEFVX3BPUFIyTmNEdWpkRFQxMS10a2ZyX2RaeENxR1pZR3JiZFdsbWc5RGRuVFFGYVJ5OUFqUGtpUDJhaEVwaXBnSjk0WG5IR0gtaXI5UVdCNXh3?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026",
-    "verificado": "16/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Prêmios Científicos & Inovação",
-    "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
-    "empresa": "CREA-RJ",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "Estudantes e profissionais",
-    "salario": "Premiação estadual",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Premiação anual do Crea-RJ para valorizar trabalhos científicos, TCCs e pesquisas de estudantes e profissionais do estado.",
-    "checklist": [
-      "Trabalho científico ou TCC",
-      "Vínculo com instituição de ensino do RJ"
-    ],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.crea-rj.org.br/premiocrea/",
-    "data": "11/12/2026",
     "verificado": "16/12/2026"
   },
   {
@@ -201,24 +162,6 @@
   },
   {
     "aba": "desafios",
-    "categoria": "Desafios & Hackathons",
-    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para projetos de edifícios de energia zero",
-    "empresa": "Competição Global / Inovação",
-    "regiao": "Nacional / Online",
-    "local": "Online / RJ / Nacional",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Até 26 de março",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "ENERGIA RENOVÁVEL",
-    "link": "https://engenhariae.com.br/energia/solar-decathlon-brasil-2027-abre-inscricoes-para-projetos-de-edificios-de-energia-zero",
-    "data": "12/12/2026",
-    "verificado": "16/12/2026"
-  },
-  {
-    "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
     "titulo": "COBEF 2027 - Submissões abertas!",
     "empresa": "ABCM",
@@ -251,5 +194,25 @@
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
     "data": "16/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "9️⃣ ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, ENGENHARIA E AFINS - MOOVE",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://tinyurl.com/527ewmpx",
+    "data": "16/12/2026",
+    "alerta": [
+      "link encurtado (esconde o destino)"
+    ]
   }
 ]

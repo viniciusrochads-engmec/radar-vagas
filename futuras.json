@@ -1,6 +1,43 @@
 [
   {
     "aba": "estagios",
+    "categoria": "Energia Solar & Eólica",
+    "titulo": "Página da Vaga | Estágio no Setor de Desenvolvimento, Dados e Portfólio de TI",
+    "empresa": "Gupy (Gupy)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "R$ 150",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://petros.gupy.io/jobs/13037673",
+    "data": "16/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "Mobilidade & Subsistência Exterior",
+    "titulo": "UFERSA integra projeto de intercâmbio em Engenharia com instituições francesas",
+    "empresa": "Fomento Externo / Mobilidade",
+    "regiao": "Nacional / Online",
+    "local": "Brasil / França",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [
+      "Estudante de Engenharia",
+      "Seleção institucional (UFERSA/CAPES)"
+    ],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://agenciasertao.com/educacao/noticias/ufersa-integra-projeto-de-intercambio-em-engenharia-com-instituicoes-francesas/",
+    "data": "16/12/2026"
+  },
+  {
+    "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "1️⃣3️⃣ ENGENHARIAS, CIÊNCIA DA COMPUTAÇÃO E AFINS - SHELL 🔗 https://tinyurl.com/ry7nc4fp",
     "empresa": "VETRio (Telegram)",
