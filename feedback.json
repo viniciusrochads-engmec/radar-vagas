@@ -181,6 +181,16 @@
       "data": "16/12/2026",
       "acao": "ponderar",
       "motivo": "Prazo encerrado"
+    },
+    {
+      "titulo": "CREA-RJ — Prêmio de Trabalhos Científicos e Tecnológicos",
+      "empresa": "CREA-RJ",
+      "categoria": "Prêmios Científicos & Inovação",
+      "local": "Centro - RJ (~45–60 min)",
+      "link": "https://www.crea-rj.org.br/premiocrea/",
+      "data": "16/12/2026",
+      "acao": "ponderar",
+      "motivo": "Período avançado / exige TCC"
     }
   ],
   "funil": {}
