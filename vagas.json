@@ -55,6 +55,28 @@
     "verificado": "17/12/2026"
   },
   {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Graduação ou Técnico em instituições reconhecidas pelo MEC, residência no RJ",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Edital da FAPERJ para bolsa de inovação tecnológica em projetos de P,D&I no RJ.",
+    "checklist": [
+      "Graduação reconhecida pelo MEC",
+      "Residir no Estado do Rio de Janeiro",
+      "Currículo Lattes atualizado",
+      "Cadastro SisFAPERJ atualizado"
+    ],
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "17/12/2026"
+  },
+  {
     "aba": "desafios",
     "categoria": "Prêmios Científicos & Inovação",
     "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
@@ -160,24 +182,6 @@
     "verificado": "17/12/2026"
   },
   {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "16/12/2026",
-    "verificado": "17/12/2026"
-  },
-  {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "9️⃣ ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, ENGENHARIA E AFINS - MOOVE",
@@ -197,22 +201,5 @@
       "link encurtado (esconde o destino)"
     ],
     "verificado": "17/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS AFINS - R$ 2.600,00 🔗 https://tinyurl.com/2jjtz5pp",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "R$ 2.600,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "MERCADO FINANCEIRO",
-    "link": "https://www.portalsinergyrh.com.br/Portal/Vagas/VisualizarVaga?idVaga=1125066",
-    "data": "17/12/2026"
   }
 ]
