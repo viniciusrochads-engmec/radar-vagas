@@ -1,14 +1,6 @@
 {
   "liked": [
     {
-      "titulo": "Programa de Estágios do Cepel",
-      "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
-      "categoria": "Órgãos Públicos & Estatais",
-      "local": "Rio de Janeiro - RJ (Fundão)",
-      "link": "https://estagiocepel.gupy.io/",
-      "data": "03/12/2026"
-    },
-    {
       "titulo": "ABCM | INFORME ESPECIAL – EDITAIS 2027",
       "empresa": "ABCM",
       "categoria": "Prêmios Científicos & Inovação",
@@ -22,6 +14,14 @@
       "categoria": "Agentes (Nube/MUDES/CIEE)",
       "local": "Remoto (0 min deslocamento)",
       "link": "https://supergasbras.gupy.io/job/eyJqb2JJZCI6MTMwMjY0NzAsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
+      "data": "17/12/2026"
+    },
+    {
+      "titulo": "Programa de Estágios do Cepel",
+      "empresa": "CEPEL (Pesquisa de Energia Elétrica)",
+      "categoria": "Órgãos Públicos & Estatais",
+      "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+      "link": "https://estagiocepel.gupy.io/",
       "data": "17/12/2026"
     }
   ],
