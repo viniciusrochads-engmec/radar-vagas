@@ -401,6 +401,26 @@
     "jornaldigitaldaregiaooeste.com.br": {
       "idade": 2410,
       "checado": "18/12/2026"
+    },
+    "ufmg.br": {
+      "idade": 11309,
+      "checado": "18/12/2026"
+    },
+    "ufsc.br": {
+      "idade": 11309,
+      "checado": "18/12/2026"
+    },
+    "rbtv.com.br": {
+      "idade": 7317,
+      "checado": "18/12/2026"
+    },
+    "prensamercosur.org": {
+      "idade": 1801,
+      "checado": "18/12/2026"
+    },
+    "ciadeestagios.com.br": {
+      "idade": 7589,
+      "checado": "18/12/2026"
     }
   },
   "_bloqueados": [
@@ -496,6 +516,23 @@
     {
       "titulo": "Grandes empresas abrem vagas de estágio, trainee e aprendizagem para 2027 com bo",
       "link": "https://www.bra1.com.br/economia/id-748221/grandes_empresas_abrem_vagas_de_estagio_trainee_e_aprendizagem_para_2027_com_bolsas_de_ate_r_2_2_mil",
+      "motivos": [
+        "nome muito parecido com sebrae.com.br"
+      ],
+      "data": "18/12/2026"
+    },
+    {
+      "titulo": "UFU abre inscrições para Escola de Verão de Pós-Graduação 2027",
+      "link": "http://comunica.ufu.br/noticias/2026/12/ufu-abre-inscricoes-para-escola-de-verao-de-pos-graduacao-2027",
+      "motivos": [
+        "site sem HTTPS",
+        "nome muito parecido com uff.br"
+      ],
+      "data": "18/12/2026"
+    },
+    {
+      "titulo": "USP premia egressos que se destacam na ciência, cultura, economia e inovação",
+      "link": "https://www.bra1.com.br/geral/id-752541/usp_premia_egressos_que_se_destacam_na_ciencia_cultura_economia_e_inovacao",
       "motivos": [
         "nome muito parecido com sebrae.com.br"
       ],

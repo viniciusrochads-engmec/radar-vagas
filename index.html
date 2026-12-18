@@ -171,7 +171,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <span class="brand-name">RADAR.MEC</span>
   </a>
   <div class="top-actions">
-    <button class="pill-status mid" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 5 PARCIAL</button>
+    <button class="pill-status mid" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 6 PARCIAL</button>
     <button class="icon-btn btn-y" onclick="abrirConfig()" title="Memória da IA & GitHub">⚙</button>
     <a class="icon-btn btn-d" href="https://github.com/viniciusrochads-engmec/radar-vagas/actions" target="_blank" rel="noopener noreferrer" title="Abrir GitHub Actions">↗</a>
   </div>
@@ -179,13 +179,13 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 18/12/2026 08:36</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 18/12/2026 18:33</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
     <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, resumo diário por e-mail, bolsas P&amp;D, imersões universitárias, <b>competições 2027 (Dyson Award, Schneider Go Green, NASA Space Apps, ASME IAM3D, CNPq, ABCM)</b> e laboratórios IC.</p>
     <div class="hero-btns">
       <button class="cta-main" onclick="abrirConfig()">🧠 Memória IA / GitHub</button>
       <button class="cta-sec" onclick="abrirExterna()">➕ Inscrição Externa</button>
-      <button class="cta-sec" onclick="abrirFuturas()">⏳ Radar Futuro (24)</button>
+      <button class="cta-sec" onclick="abrirFuturas()">⏳ Radar Futuro (25)</button>
       <button class="cta-sec" onclick="abrirHistorico()">🗓️ Editais Anuais (2)</button>
       <a class="cta-sec" href="https://linktr.ee/vagas.estagio.rio" target="_blank" rel="noopener noreferrer">📲 VETRio</a>
     </div>
@@ -362,17 +362,17 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div id="modal-saude" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
     <div class="m-top"><h3>🩺 Saúde das Fontes</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc">Diagnóstico da última execução automática (18/12/2026 08:36):</p>
-    <div><div class="saude-row"><div><b>Gupy Portal (API + RSS)</b><br><small style="color:#a1a1aa">0/17 consultas ok + 2/2 RSS (API:404×17) | funil: 10 coletados → 2 à IA → 0 aprovados, 2 pendentes</small></div><span class="saude-warn">Parcial (10)</span></div>
+    <p class="m-desc">Diagnóstico da última execução automática (18/12/2026 18:33):</p>
+    <div><div class="saude-row"><div><b>Gupy Portal (API + RSS)</b><br><small style="color:#a1a1aa">0/17 consultas ok + 2/2 RSS (API:404×17) | funil: 11 coletados → 5 à IA → 0 aprovados, 1 pendentes</small></div><span class="saude-warn">Parcial (10)</span></div>
 <div class="saude-row"><div><b>Gupy — portais próprios</b><br><small style="color:#a1a1aa">9/9 portais responderam; 25 em quarentena (revisar slugs: engiebrasil, tag, edpbrasil, enel, edf-renewables, elecnordobrasil, mdcenergia, statkraft…)</small></div><span class="saude-ok">OK (9)</span></div>
-<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">16 com imagem | funil: 16 coletados → 4 à IA → 0 aprovados, 2 futuro</small></div><span class="saude-ok">OK (16)</span></div>
+<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">14 com imagem | funil: 14 coletados → 7 à IA → 0 aprovados, 3 futuro, 3 pendentes</small></div><span class="saude-ok">OK (14)</span></div>
 <div class="saude-row"><div><b>E-mail Alertas (IMAP)</b><br><small style="color:#a1a1aa">0 e-mails lidos</small></div><span class="saude-ok">OK (0)</span></div>
 <div class="saude-row"><div><b>Nube Mecânica</b><br><small style="color:#a1a1aa">página abriu, mas sem links /detalhes-vaga/ (layout mudou?)</small></div><span class="saude-warn">Parcial (0)</span></div>
 <div class="saude-row"><div><b>Órgãos Públicos &amp; Estatais</b><br><small style="color:#a1a1aa">12/24 portais ativos | funil: 7 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (7)</span></div>
-<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6/6 portais ativos | funil: 4 coletados → 2 à IA → 0 aprovados, 2 pendentes</small></div><span class="saude-ok">OK (4)</span></div>
-<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">8/9 hubs ativos | funil: 20 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-ok">OK (21)</span></div>
+<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6/6 portais ativos | funil: 4 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-ok">OK (4)</span></div>
+<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">7/9 hubs ativos | funil: 16 coletados → 1 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (18)</span></div>
 <div class="saude-row"><div><b>Monitor de páginas de estágio</b><br><small style="color:#a1a1aa">2/10 páginas verificadas; 0 com mudança</small></div><span class="saude-warn">Parcial (0)</span></div>
-<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 79/79 links resolvidos | funil: 85 coletados → 4 à IA → 1 aprovados</small></div><span class="saude-warn">Parcial (88)</span></div></div>
+<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 63/63 links resolvidos | funil: 70 coletados → 4 à IA → 0 aprovados, 1 futuro</small></div><span class="saude-warn">Parcial (72)</span></div></div>
   </div>
 </div>
 
@@ -380,7 +380,11 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
   <div class="modal">
     <div class="m-top"><h3>⏳ Radar Futuro (4º/5º+ &amp; Pós-TCC)</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
     <p class="m-desc">Vagas avançadas e prêmios que exigem TCC concluído (como CREA-RJ e ABCM/Embraer) ficam catalogados aqui para as próximas etapas da graduação:</p>
-    <div><div class="saude-row"><div><b>6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS </b><br><small style="color:#a1a1aa">VETRio (Telegram) • Engenharias, Matemática, Economia ou Computação (Formatura pós-2028) • Estágio em Product Management no Bocom BBM com foco em metodologias ág</small></div><a href="https://www.portalsinergyrh.com.br/Portal/Vagas/VisualizarVaga?idVaga=1125066" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+    <div><div class="saude-row"><div><b>1️⃣5️⃣ ENGENHARIA NAVAL, ENGENHARIA MECÂNICA E AFINS - SAAM </b><br><small style="color:#a1a1aa">VETRio (Telegram) • Ver requisitos • </small></div><a href="https://tinyurl.com/4ar97944" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+<div class="saude-row"><div><b>1️⃣1️⃣ ENGENHARIA AMBIENTAL, ENGENHARIA DE PRODUÇÃO, ADMINIS</b><br><small style="color:#a1a1aa">VETRio (Telegram) • Ver requisitos • </small></div><a href="https://www.linkedin.com/jobs/view/4502538221/?alternateChannel=search&amp;eBP=CwEAAAGiiobCwTpc2BYRzAtf6mAiGmpj0XTThuu86LMVESozqCWG9Tq0ws02OTSvTy3jZ2CfUF4MmMVzVtc0ANLRxlEtrWvpqglh-SWzCYihAag2Iw-L9CNTa_goqiX1WeI6UW8zgNG3FOUgjUPQjhq0ha07X1AnoTVPKjd1K-JwyPzscJ_2IipBNzDH-kDzjDZ0jojNsgTWoiGvAT9XRoJptvdAnN5W617A96a0EDoFUd4Er-G51GZiaS8w1P4QPfZdchvj44GIemkU80GUDn0oW4HbEklJoYEbABTWHge9uDeNiLexRI8OVuGkhDBM_D3ZeiRHjmzDeu365XFGsHbAemOJjOhY4xM6PjGnR0vPilPGJs76tUqcKN4_OCa_MzjznAO_GDevs3UYbhInYUrLMnY0XEc&amp;refId=UG9CZyRj%2FZEcmLcLrOJ4qA%3D%3D&amp;trackingId=dKwwn6GOJfcPCIk0iLyt5A%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+<div class="saude-row"><div><b>9️⃣ ECONOMIA, ADMINISTRAÇÃO, ENGENHARIA DE PRODUÇÃO E AFINS </b><br><small style="color:#a1a1aa">VETRio (Telegram) • Ver requisitos • </small></div><a href="https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+<div class="saude-row"><div><b>Edital Aberto para bolsa de intercâmbio Stipendium Hungaricu</b><br><small style="color:#a1a1aa">Fomento Externo / Mobilidade • Ver requisitos • </small></div><a href="https://www.ufmg.br/dri/noticia/edital-aberto-para-bolsa-de-intercambio-stipendium-hungaricum-na-hungria/" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
+<div class="saude-row"><div><b>6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS </b><br><small style="color:#a1a1aa">VETRio (Telegram) • Engenharias, Matemática, Economia ou Computação (Formatura pós-2028) • Estágio em Product Management no Bocom BBM com foco em metodologias ág</small></div><a href="https://www.portalsinergyrh.com.br/Portal/Vagas/VisualizarVaga?idVaga=1125066" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>Página da Vaga | #1 Programa de Estágio Foresea 2027 (Escrit</b><br><small style="color:#a1a1aa">Gupy (Gupy) • A partir do 4º período • </small></div><a href="https://foresea.gupy.io/jobs/12955486?jobBoardSource=gupy_public_page" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (I</b><br><small style="color:#a1a1aa">FAPERJ — Editais IC &amp; Inovação (ITI) • Ver requisitos • </small></div><a href="https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>Página da Vaga | Estágio no Setor de Desenvolvimento, Dados </b><br><small style="color:#a1a1aa">Gupy (Gupy) • Ver requisitos • </small></div><a href="https://petros.gupy.io/jobs/13037673" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
@@ -400,10 +404,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div class="saude-row"><div><b>Programa Capes-Brafagri abre edital para intercâmbio na Fran</b><br><small style="color:#a1a1aa">Fomento Externo / Mobilidade • Engenharia (período avançado) • Intercâmbio na França para engenharias. Costuma exigir período mais av</small></div><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQczlKYldicWlyUEdMVE9tTi0zY2o2YjlPaWc3dUtPWUNmbjg3TEVRR3NpSG1wMm95QWRFOXVtSF9mWWIzYVl0MWIwZndYa0IwVzNqNnAzaEZEamVURzRIUEpsaGZ4R1hKLUJfVll4Z1ZobTVIc0p2S1o3TmxVU2VCRGw1bEF0Rzcwd3QzYnRpcDFZS0hSclQyRVBlU044djA?oc=5&amp;hl=pt-BR&amp;gl=BR&amp;ceid=BR:pt-419" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>7️⃣ ENG. CIVIL, ENG. ELÉTRICA, ENG. INDUSTRIAL OU ENG. MECÂN</b><br><small style="color:#a1a1aa">VETRio (Telegram) • Início do 4º ano • Estágio na Flowserve em manutenção predial e industrial, voltado para </small></div><a href="https://tinyurl.com/5pd5e9rd" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
 <div class="saude-row"><div><b>• Estagiários</b><br><small style="color:#a1a1aa">INB (Indústrias Nucleares do Brasil) • Ensino Superior • Página institucional de estagiários da INB (Indústrias Nucleares do Br</small></div><a href="https://www.inb.gov.br/Acesso-a-Informacao/Servidores/Estagiarios" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
-<div class="saude-row"><div><b>Salas de Inovação</b><br><small style="color:#a1a1aa">Parque Tecnológico da UFRJ • Empresas e Startups • Salas de Inovação no Parque Tecnológico da UFRJ voltadas para startups</small></div><a href="https://parque.ufrj.br/hub/salas-inovacao/" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
-<div class="saude-row"><div><b>Braskem abre inscrições para Programa de Estágio 2027 com ma</b><br><small style="color:#a1a1aa">Polo Industrial Caxias / RJ • Ensino Superior (período avançado) • Programa de Estágio Braskem 2027 em múltiplos estados. Excelente empre</small></div><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxOZnZjMGVzWU93Y0RIRFF5WkFJaDVOR0RzTTBxWFF1NU9KQW0zbDg4MXEwRUx6T2g0S2FYZDM4a3c5X1pNVUdjTUpEMzJUbXprZnZrZ3YwNnFPUkJOdDRxanBReEdBTVY3RWlPUEl4WnFCQnpoY0F5QUN6S1RkZnJxcVNRc1NZTm9pcVVGREN1MWhuQkM2YUltQk1XektpRFBIY0xQcEtSbG9fMlc1X0FKVm41SHhnUFdfeEstWUZfbDFUOGVQMzFjVWNYc3Fydw?oc=5&amp;hl=pt-BR&amp;gl=BR&amp;ceid=BR:pt-419" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
-<div class="saude-row"><div><b>INFORMATIVO ABCM Nº 41/2026</b><br><small style="color:#a1a1aa">ABCM • Graduados ou concluintes de graduação • Informativo da ABCM com editais de Mestrado em Engenharia Mecânica par</small></div><a href="https://abcm.org.br/news/view/1835" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div>
-<div class="saude-row"><div><b>1️⃣1️⃣ ADM., COMÉRCIO EXTERIOR, ENGENHARIA DE PRODUÇÃO, RI -</b><br><small style="color:#a1a1aa">VETRio (Telegram) • 4º ao 6º período • </small></div><a href="https://mudes.org.br/descricao-vaga/?codigoOferta=85753" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div></div>
+<div class="saude-row"><div><b>Salas de Inovação</b><br><small style="color:#a1a1aa">Parque Tecnológico da UFRJ • Empresas e Startups • Salas de Inovação no Parque Tecnológico da UFRJ voltadas para startups</small></div><a href="https://parque.ufrj.br/hub/salas-inovacao/" target="_blank" rel="noopener noreferrer" class="btn-mini" style="text-decoration:none">Ver</a></div></div>
   </div>
 </div>
 
