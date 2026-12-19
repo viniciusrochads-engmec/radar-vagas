@@ -43,21 +43,15 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Graduação ou Técnico em instituições reconhecidas pelo MEC, residência no RJ",
-    "salario": "Consultar",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
     "prazo": "Prazo não confirmado",
-    "resumo": "Edital da FAPERJ para bolsa de inovação tecnológica em projetos de P,D&I no RJ.",
-    "checklist": [
-      "Graduação reconhecida pelo MEC",
-      "Residir no Estado do Rio de Janeiro",
-      "Currículo Lattes atualizado",
-      "Cadastro SisFAPERJ atualizado"
-    ],
+    "resumo": "",
+    "checklist": [],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "17/12/2026",
-    "verificado": "18/12/2026"
+    "data": "19/12/2026"
   },
   {
     "aba": "desafios",
@@ -74,7 +68,8 @@
     "destaque": true,
     "selo_destaque": "ENERGIA RENOVÁVELX",
     "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
-    "data": "18/12/2026"
+    "data": "18/12/2026",
+    "verificado": "19/12/2026"
   },
   {
     "aba": "desafios",
@@ -92,7 +87,7 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://www.segs.com.br/eventos/461057-solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-da-america-latina-e-do-caribe",
     "data": "14/12/2026",
-    "verificado": "18/12/2026"
+    "verificado": "19/12/2026"
   },
   {
     "aba": "desafios",
@@ -114,7 +109,7 @@
     "selo_destaque": "IMERSÃO DE ELITE",
     "link": "https://efests.asme.org/innovative-additive-manufacturing",
     "data": "12/12/2026",
-    "verificado": "18/12/2026"
+    "verificado": "19/12/2026"
   },
   {
     "aba": "desafios",
@@ -135,7 +130,7 @@
     "selo_destaque": "ENERGIA RENOVÁVEL",
     "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOd1lOcXNmOGYtNVNXQkszNGtrMVc3ZExRWk5RSWw1TnctZGFMVWNTOEpnRXItUXNfZEVFSkJwLXdXNHlKM3V3YXJQUE5La3JvSnhvc0JwMjZ4Q0o5UEpyeXk2a2paUEEyX3RRbFZIUk9rWlRQV2Z0M3lhQXYyUG5lcGFEMGxvay1LVFBiMV9ianFQMXM?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026",
-    "verificado": "18/12/2026"
+    "verificado": "19/12/2026"
   },
   {
     "aba": "desafios",
@@ -153,7 +148,7 @@
     "selo_destaque": "OURO NO LATTES",
     "link": "https://abcm.org.br/news/view/1820",
     "data": "13/12/2026",
-    "verificado": "18/12/2026"
+    "verificado": "19/12/2026"
   },
   {
     "aba": "estagios",
@@ -174,6 +169,23 @@
     "alerta": [
       "link encurtado (esconde o destino)"
     ],
-    "verificado": "18/12/2026"
+    "verificado": "19/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para desafio internacional de arquitetura e eficiência energética",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 26 de março de 2027",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://fna.org.br/solar-decathlon-brasil-2027-abre-inscricoes-para-desafio-internacional-de-arquitetura-e-eficiencia-energetica/",
+    "data": "19/12/2026"
   }
 ]
