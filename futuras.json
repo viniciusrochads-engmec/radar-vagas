@@ -2,15 +2,40 @@
   {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Técnico ou Graduado",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Edital FAPERJ Bolsa de Inovação Tecnológica (INT) para projetos de P&D em empresas e ambientes de inovação.",
+    "checklist": [
+      "Ensino Médio Técnico ou Graduação",
+      "Residir no Estado do RJ",
+      "Currículo Lattes e SisFAPERJ atualizados"
+    ],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "19/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
+    "periodo": "A partir do 3º período de graduação",
+    "salario": "Consultar",
     "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
+    "resumo": "Edital FAPERJ de Bolsa de Iniciação Tecnológica (IT) para estudantes de graduação em projetos de inovação.",
+    "checklist": [
+      "Matriculado em graduação no RJ",
+      "Estar cursando a partir do 3º período",
+      "Currículo Lattes atualizado"
+    ],
     "destaque": false,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
@@ -461,26 +486,5 @@
     "selo_destaque": "SETOR NUCLEAR",
     "link": "https://www.inb.gov.br/Acesso-a-Informacao/Servidores/Estagiarios",
     "data": "09/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Imersões & Escolas Universitárias",
-    "titulo": "Salas de Inovação",
-    "empresa": "Parque Tecnológico da UFRJ",
-    "regiao": "Zona Norte / Maracanã",
-    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Empresas e Startups",
-    "salario": "Consultar",
-    "prazo": "Edital contínuo",
-    "resumo": "Salas de Inovação no Parque Tecnológico da UFRJ voltadas para startups e empresas consolidadas/pós-incubadas.",
-    "checklist": [
-      "Empresa legalmente constituída no Brasil",
-      "Proposta técnica de inovação",
-      "Documentação fiscal e jurídica"
-    ],
-    "destaque": false,
-    "selo_destaque": "ECOSSISTEMA UFRJ",
-    "link": "https://parque.ufrj.br/hub/salas-inovacao/",
-    "data": "10/12/2026"
   }
 ]

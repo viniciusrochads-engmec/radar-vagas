@@ -37,23 +37,6 @@
     "data": "17/12/2026"
   },
   {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": true,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "19/12/2026"
-  },
-  {
     "aba": "desafios",
     "categoria": "Desafios & Hackathons",
     "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
@@ -186,6 +169,44 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://fna.org.br/solar-decathlon-brasil-2027-abre-inscricoes-para-desafio-internacional-de-arquitetura-e-eficiencia-energetica/",
+    "data": "19/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "8️⃣ ENGENHARIA DE PRODUÇÃO E AFINS - DTX AEROSPACE",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://www.linkedin.com/jobs/view/4502537352/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=UG9CZyRj%2FZEcmLcLrOJ4qA%3D%3D&trackingId=%2B%2BhCGsGJ1d%2FwkGxVopUwVg%3D%3D",
+    "data": "19/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Energia Solar & Eólica",
+    "titulo": "Página da Vaga | Estágio no Setor Gestão de Ativos Ilíquidos",
+    "empresa": "Gupy (Gupy)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Estudante de Engenharia / Economia / Administração",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Estágio no setor de Gestão de Ativos Ilíquidos na Petros, com foco analítico e desejável conhecimento em Python.",
+    "checklist": [
+      "Pacote Office (Excel)",
+      "Conhecimento em Python e VBA (Desejável)",
+      "Perfil analítico"
+    ],
+    "destaque": false,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://petros.gupy.io/jobs/13033049",
     "data": "19/12/2026"
   }
 ]
