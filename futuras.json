@@ -1,24 +1,65 @@
 [
   {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "9️⃣ ECONOMIA, ADMINISTRAÇÃO, ENGENHARIA DE PRODUÇÃO E AFINS - R$2.000,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Economia, Administração, Eng. de Produção e afins (conclusão em 2028-2029)",
+    "salario": "R$ 2.000,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Estágio em finanças/planejamento na Companhia de Estágios exigindo inglês avançado e período de formatura mais distante.",
+    "checklist": [
+      "Previsão de conclusão entre dez/2028 e dez/20",
+      "Excel e inglês avançado"
+    ],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198",
+    "data": "20/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "6️⃣ ECONOMIA, MATEMÁTICA, MARKETING, ENGENHARIAS E AFINS - NIELSENIQ",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Economia, Engenharias e afins (desejável 3º ano)",
+    "salario": "R$ 1.400,00 a R$ 1.800,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Estágio em Inteligência de Mercado na NielsenIQ no RJ com modelo híbrido e foco em análise de dados.",
+    "checklist": [
+      "Ensino superior em andamento (desejável 3º an",
+      "Excel intermediário",
+      "Inglês intermediário"
+    ],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://www.linkedin.com/jobs/view/4502480233/?alternateChannel=search&eBP=CwEAAAGiipOSfm_OUNgCoVedcU8DpJ4eU8O7xJoyzQZARhLI8FBDGpY9ZR4yOCXT2veo9BAVvoO-rqIK4ZpLoWxOos38b6Qu-rTApI5V2jxcKTcKDXDPoO_sSFBTMLuakO003vJ017c1p0nSpWmyPYncHV-yksPUYRnFo09giJgWXX_I6fqatyaxZntcfevRJyLcxX_A1qv0qzK-DZyigBt6iFsdrEufcW_o5U4RzwDEwSn-7aGPDIlJDOpqs7xfmK9nS2EiWhqopDXrbBGFWiXwJF3iUkjbYYT1VaZcBGzW-BsvBvxPnRsB2JG3iHDOwwyO-3XLqtdoqajJaaO2HxSIuL0nVWMmdM2XZJAbSCoYix0MLolcvo__BuzxNm--vXHaMBd2lC_c1qth5883x8k&refId=gySdWTLC3Tt6zPnxd%2B9WnA%3D%3D&trackingId=AMc%2BKlK%2BfHeLXyeQVOv%2BNg%3D%3D",
+    "data": "20/12/2026"
+  },
+  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Técnico ou Graduado",
+    "periodo": "Profissional técnico, graduado ou pós-graduado",
     "salario": "Consultar",
     "prazo": "Prazo não confirmado",
-    "resumo": "Edital FAPERJ Bolsa de Inovação Tecnológica (INT) para projetos de P&D em empresas e ambientes de inovação.",
+    "resumo": "Edital FAPERJ de Bolsa de Inovação Tecnológica (INT) para projetos de P,D&I em empresas e ambientes de inovação.",
     "checklist": [
-      "Ensino Médio Técnico ou Graduação",
-      "Residir no Estado do RJ",
+      "Ensino médio técnico ou graduação",
+      "Residir no RJ",
       "Currículo Lattes e SisFAPERJ atualizados"
     ],
     "destaque": false,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "19/12/2026"
+    "data": "20/12/2026"
   },
   {
     "aba": "bolsas",
@@ -30,16 +71,33 @@
     "periodo": "A partir do 3º período de graduação",
     "salario": "Consultar",
     "prazo": "Prazo não confirmado",
-    "resumo": "Edital FAPERJ de Bolsa de Iniciação Tecnológica (IT) para estudantes de graduação em projetos de inovação.",
+    "resumo": "Edital FAPERJ de Bolsa de Iniciação Tecnológica (IT) para estudantes atuarem em projetos de inovação e pesquisa.",
     "checklist": [
       "Matriculado em graduação no RJ",
-      "Estar cursando a partir do 3º período",
+      "A partir do terceiro período no ato da indica",
       "Currículo Lattes atualizado"
     ],
     "destaque": false,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "19/12/2026"
+    "data": "20/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para universitários e impulsiona projetos de energia quase zero no setor público",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://brasilinovador.com.br/solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-e-impulsiona-projetos-de-energia-quase-zero-no-setor-publico/",
+    "data": "20/12/2026"
   },
   {
     "aba": "estagios",
@@ -76,23 +134,6 @@
     "destaque": false,
     "selo_destaque": "SEGURANÇA E MEIO AMBIENTE",
     "link": "https://www.linkedin.com/jobs/view/4502538221/?alternateChannel=search&eBP=CwEAAAGiiobCwTpc2BYRzAtf6mAiGmpj0XTThuu86LMVESozqCWG9Tq0ws02OTSvTy3jZ2CfUF4MmMVzVtc0ANLRxlEtrWvpqglh-SWzCYihAag2Iw-L9CNTa_goqiX1WeI6UW8zgNG3FOUgjUPQjhq0ha07X1AnoTVPKjd1K-JwyPzscJ_2IipBNzDH-kDzjDZ0jojNsgTWoiGvAT9XRoJptvdAnN5W617A96a0EDoFUd4Er-G51GZiaS8w1P4QPfZdchvj44GIemkU80GUDn0oW4HbEklJoYEbABTWHge9uDeNiLexRI8OVuGkhDBM_D3ZeiRHjmzDeu365XFGsHbAemOJjOhY4xM6PjGnR0vPilPGJs76tUqcKN4_OCa_MzjznAO_GDevs3UYbhInYUrLMnY0XEc&refId=UG9CZyRj%2FZEcmLcLrOJ4qA%3D%3D&trackingId=dKwwn6GOJfcPCIk0iLyt5A%3D%3D",
-    "data": "18/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "9️⃣ ECONOMIA, ADMINISTRAÇÃO, ENGENHARIA DE PRODUÇÃO E AFINS - R$2.000,00",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "R$2.000,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "ESTÁGIO CORPORATIVO",
-    "link": "https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198",
     "data": "18/12/2026"
   },
   {
@@ -442,49 +483,5 @@
     "selo_destaque": "FUTURO EDITAL",
     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQczlKYldicWlyUEdMVE9tTi0zY2o2YjlPaWc3dUtPWUNmbjg3TEVRR3NpSG1wMm95QWRFOXVtSF9mWWIzYVl0MWIwZndYa0IwVzNqNnAzaEZEamVURzRIUEpsaGZ4R1hKLUJfVll4Z1ZobTVIc0p2S1o3TmxVU2VCRGw1bEF0Rzcwd3QzYnRpcDFZS0hSclQyRVBlU044djA?oc=5&hl=pt-BR&gl=BR&ceid=BR:pt-419",
     "data": "12/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "7️⃣ ENG. CIVIL, ENG. ELÉTRICA, ENG. INDUSTRIAL OU ENG. MECÂNICA - FLOWSERVE 🔗 https://tinyurl.com/5pd5e9rd",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Início do 4º ano",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio na Flowserve em manutenção predial e industrial, voltado para engenharias. Exige períodos mais avançados.",
-    "checklist": [
-      "Cursando a partir do 4º ano",
-      "Engenharia Civil, Elétrica, Industrial ou Mec",
-      "Excel intermediário"
-    ],
-    "destaque": false,
-    "selo_destaque": "MECÂNICA INDUSTRIAL",
-    "link": "https://tinyurl.com/5pd5e9rd",
-    "data": "11/12/2026",
-    "alerta": [
-      "link encurtado (esconde o destino)"
-    ]
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Órgãos Públicos & Estatais",
-    "titulo": "• Estagiários",
-    "empresa": "INB (Indústrias Nucleares do Brasil)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ensino Superior",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Página institucional de estagiários da INB (Indústrias Nucleares do Brasil), mapeando futuras oportunidades.",
-    "checklist": [
-      "Acompanhar editais futuros de estágio",
-      "Matrícula ativa em curso superior"
-    ],
-    "destaque": false,
-    "selo_destaque": "SETOR NUCLEAR",
-    "link": "https://www.inb.gov.br/Acesso-a-Informacao/Servidores/Estagiarios",
-    "data": "09/12/2026"
   }
 ]
