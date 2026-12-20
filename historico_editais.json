@@ -465,6 +465,18 @@
     "alagoas24horas.com.br": {
       "idade": 7886,
       "checado": "20/12/2026"
+    },
+    "maringapost.com.br": {
+      "idade": 3418,
+      "checado": "20/12/2026"
+    },
+    "emrondonia.com": {
+      "idade": 5751,
+      "checado": "20/12/2026"
+    },
+    "portaldolobao.com.br": {
+      "idade": 4723,
+      "checado": "20/12/2026"
     }
   },
   "_bloqueados": [
