@@ -149,11 +149,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "20/12/2026"
+      "visto": "21/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "20/12/2026"
+      "visto": "21/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -477,6 +477,22 @@
     "portaldolobao.com.br": {
       "idade": 4723,
       "checado": "20/12/2026"
+    },
+    "omaranhense.com": {
+      "idade": 3961,
+      "checado": "21/12/2026"
+    },
+    "paranaurgente.com.br": {
+      "idade": 3923,
+      "checado": "21/12/2026"
+    },
+    "agenciasebrae.com.br": {
+      "idade": 6681,
+      "checado": "21/12/2026"
+    },
+    "folhadosulonline.com.br": {
+      "idade": 6762,
+      "checado": "21/12/2026"
     }
   },
   "_bloqueados": [
@@ -593,6 +609,63 @@
         "nome muito parecido com sebrae.com.br"
       ],
       "data": "18/12/2026"
+    },
+    {
+      "titulo": "Jobbol 4.4 ★ ESTÁGIO EM ENGENHARIA MECÂNICA - Sem experiência (Metalock Brasil) ",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a299376b5882d7cfa57294cf6a&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_6ee4d4f7&cb=1797866926710&jobListingId=1010356401848&jrtk=5-yul1-0-1kacjgc3ck8hr801-e257ab612117ef03--UxE0Y-CtUf9lIBw0oybiWtCvUX5pGfB8QQJKA7n8km0azDk-TUBeuHYWTILhCH9WMtvD96ntbJX-RaSpez3vPhBiWDF31ApmQ1I_6n_Riw1Bq236dKADyk2fgXjpotecpDCp3KJjWh-lqJmc_RpowxuERkhDx3KgqdWzXKxoZTZJumUhI8vS9imeKMszZBHLoNlyoYICz6vZ1Qjwjq5-Ow%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos1-age4d-1010356401848&utm_term=jasublinelenvar&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
+    },
+    {
+      "titulo": "Jobbol 4.4 ★ ESTAGIÁRIO NA ÁREA DE ENGENHARIA MECÂNICA - Bangu - Sem experiência",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=224&guid=000001a299376b5882d7cfa57294cf6a&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_4c30093b&cb=1797866926710&jobListingId=1010347628986&jrtk=5-yul1-0-1kacjgc3ck8hr801-10331c397f518311--UxE0Y-CtUf9lIBw0oybiWtCvUX5pGfB8QQJKA7n8km1UFx7dJmBBTP7laUjE47J14H6Odf23N5KQe4NBi0z6nle0tTARIU6xta2h9rON2K96wpeKWfHjEVTc49gd1Jnh1_aixPAqkRIgs7S2NpXntTFs9odVQWV_4Z4LGk5wc_GLIoseMK_rHm-wqT7ASkhMdqKuQWIn_UgHwmDZSrwDxA%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos2-age13d-1010347628986&utm_term=jasublinelenvar&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
+    },
+    {
+      "titulo": "Engenha Rio Estagiário(a) de Engenharia - Gestão e Acompanhamento de Obras Jacar",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=103&ao=1136043&s=224&guid=000001a299376b5882d7cfa57294cf6a&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&ea=1&cs=1_7453753b&cb=1797866926710&jobListingId=1010354265636&jrtk=5-yul1-0-1kacjgc3ck8hr801-a653263fa7de2f5d--UxE0Y-CtUf9lIBw0oybiWtCvUX5pGfB8QQJKA7n8km2moRfv1gm-uPTEqAf15fF-ko6ODX51HW4FA_Hyc4skg4kufAtOwPyd4Ve_F2KxckMqMaON4gt2EIbbuVVIxBxjYLzL6D86vD1pxVG2FEpvLDrzrgIQu_WaMevBwyXO-CJ36IIBfyiqM2eQpLXIgBs_JqcnOIr5eMZo9P0gAIoCfQ%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos3-age6d-1010354265636&utm_term=jasublinelenvar&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
+    },
+    {
+      "titulo": "Enel 3.6 ★ Eletricista Pleno (Linha Viva) - São Gonçalo São Gonçalo, Rio de Jane",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a299376c63bd148c3054f4a7b6&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_1e9af29d&cb=1797866954709&jobListingId=1010354282740&jrtk=5-yul1-0-1kacjh7e62o8e000-d7161279b80d0b24--3rdIrwvt87nwFS1AgsWX2YM4MPkHADGiEJjzETtpdwFfEnnt2cik81XoOyBB_kxkKrPbUXJ6gs7sG_4qNlEuxpDUilogmkECDmGRUv90og-YAC5-XFnX8AcYnHqPfZcHqhNMRsS5u50ADXb56hjRAKNgKrt_P6ARBoaqqc5EycDl8IgRNCDxD3hUDqEwzYOXrdIKTruSGJ5JY6fNWZ9-uQ%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos1-age6d-1010354282740&utm_term=jasublinelenvar&ja=441571778",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
+    },
+    {
+      "titulo": "Ver mais vagas",
+      "link": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-energia-eolica-vagas-SRCH_IL.0,14_IC2402386_KO15,29.htm?ja=441571778&uvk=oakkPmor:NmKsW01MjtDPwHBLcxRTlQ&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-ja-alljobs-JACTABOTTOM&utm_term=jasublinelenvar",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
+    },
+    {
+      "titulo": "Novas vagas: Rio de Janeiro. Candidate-se agora!",
+      "link": "https://www.glassdoor.com.br/job-listing/api/rjtRedirect?loc=Rio de Janeiro&userValidationKey=oakkPmor:NmKsW01MjtDPwHBLcxRTlQ&keywords=energia eólica&JAK=2ViDDUeTLnQu6QKnMXdbdQ:E-cC5wr5FH0LJ0cnj2tnR7QB5LwbXRhaFG9EI9nrAGWHA17tezHqn5A4TGooDtSV:Obnd-BLGaZ93YmFzle4FXe8jZ1zbhsQ7XYt2LEono5Q&source=RELATED_EMAIL_JOB_ALERT&key=oAaoihPr:8W8SovzfvhvXXOF6eYjZOw&oneClick=true&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-related-jobs-1&utm_term=jasublinelenvar",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "21/12/2026"
     }
   ]
 }
