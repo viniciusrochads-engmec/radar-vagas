@@ -297,6 +297,16 @@
       "data": "22/12/2026",
       "acao": "bloquear",
       "motivo": "Fora do perfil"
+    },
+    {
+      "titulo": "Página da Vaga | Estágio no Setor Gestão de Ativos Ilíquidos",
+      "empresa": "Gupy (Gupy)",
+      "categoria": "Energia Solar & Eólica",
+      "local": "Remoto (0 min deslocamento)",
+      "link": "https://petros.gupy.io/jobs/13033049",
+      "data": "22/12/2026",
+      "acao": "bloquear",
+      "motivo": "Fora do perfil"
     }
   ],
   "funil": {}
