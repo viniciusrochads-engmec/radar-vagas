@@ -279,6 +279,16 @@
       "data": "21/12/2026",
       "acao": "futuro",
       "motivo": "Período distante — considerar no futuro"
+    },
+    {
+      "titulo": "IAM3D (Innovative Additive Manufacturing 3D Competition)",
+      "empresa": "ASME Competitions",
+      "categoria": "Prêmios Científicos & Inovação",
+      "local": "Global / Online",
+      "link": "https://efests.asme.org/innovative-additive-manufacturing",
+      "data": "22/12/2026",
+      "acao": "bloquear",
+      "motivo": "Fora do perfil"
     }
   ],
   "funil": {}
