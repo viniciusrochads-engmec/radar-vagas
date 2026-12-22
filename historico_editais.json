@@ -149,11 +149,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "21/12/2026"
+      "visto": "22/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "21/12/2026"
+      "visto": "22/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -501,6 +501,22 @@
     "portalunico.com": {
       "idade": 2840,
       "checado": "21/12/2026"
+    },
+    "gazetadasemana.com.br": {
+      "idade": 5611,
+      "checado": "22/12/2026"
+    },
+    "tribunadepetropolis.com.br": {
+      "idade": 3644,
+      "checado": "22/12/2026"
+    },
+    "jornalpontagrossa.com.br": {
+      "idade": 3259,
+      "checado": "22/12/2026"
+    },
+    "imprensa24h.com.br": {
+      "idade": 3674,
+      "checado": "22/12/2026"
     }
   },
   "_bloqueados": [
@@ -674,6 +690,30 @@
         "contato por e-mail pessoal (gmail/hotmail)"
       ],
       "data": "21/12/2026"
+    },
+    {
+      "titulo": "Hydro 4.0 ★ Analista de Operações Jurídicas Júnior Rio de Janeiro, Rio de Janeir",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a29b93c8c1835836b3980ccdb5&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_d3be298e&cb=1797907790386&jobListingId=1010355230388&jrtk=5-yul1-0-1kadqfec0g35u800-bf4985ddeda327f4--Et8ue1TnvtOAGDs7WZHvcL1n89lgAERxCFXPi-52HVjxCkB1lVJaf6uvZhwsWaBQI_Ul-8boTiuOfGaPcEyjX6uMRninDpROZC7jCjB1qdLcBC5mbqljNIn16P4upOvk_cc-57Gf6QBXE03putJijyvb5z7SKORhZCnjIIQ2ZhD2pk0ub9TmVw5lKj5ERPl_FzJcc4OJsU1Bo97j2If1WQ%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos1-age6d-1010355230388&utm_term=jasublinelenvar&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "22/12/2026"
+    },
+    {
+      "titulo": "Elecnor 3.6 ★ Auxiliar Administrativo (Exclusiva para Pessoas com Deficiência) -",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=224&guid=000001a29b93c8c1835836b3980ccdb5&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_f1458b49&cb=1797907790385&jobListingId=1010349928483&jrtk=5-yul1-0-1kadqfec0g35u800-9550c63357e3f75c--Et8ue1TnvtOAGDs7WZHvcL1n89lgAERxCFXPi-52HVhMLK9DK3JK0Cf3nkEVslY6NpexnFPg-kSxB_y1agXdpL_s9TtdMy3AvVlao_YllirNXKzwpp9bqcMaNvdc8lGpnH8ZDKMt-n3c52eS75HK0VV09sAKQtNPBouFkPquCbMIU8fON1paqEUnAMnRGJSi3kq0UNWZultg8ySLWWbrkQ%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos2-age12d-1010349928483&utm_term=jasublinelenvar&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "22/12/2026"
+    },
+    {
+      "titulo": "Axia Energia 4.1 ★ Analista de Gestão Operacional I Rio de Janeiro, Rio de Janei",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=103&ao=1136043&s=224&guid=000001a29b93c8c1835836b3980ccdb5&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_81514497&cb=1797907790386&jobListingId=1010358565821&jrtk=5-yul1-0-1kadqfec0g35u800-2389bfc346b64ded--Et8ue1TnvtOAGDs7WZHvcL1n89lgAERxCFXPi-52HVjiy-PWsezRD3yMtwI0LT6d6MjsxAXMKG4UYJmGyPgErGGXbCt1adPt24ctx4XjUWYTeEwlS9hyXt_7Re9EYDXhc9LuIcIh4GF0UPxj8apii52KhH7uhXHYlUP8yMpRICkkY268Pcz5YqWsJtT1SgnTPuCrbLnxRRvWjpu-Ze1Lgg%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos3-age3d-1010358565821&utm_term=jasublinelenvar&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "22/12/2026"
     }
   ]
 }

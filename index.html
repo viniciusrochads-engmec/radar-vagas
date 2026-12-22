@@ -171,7 +171,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
     <span class="brand-name">RADAR.MEC</span>
   </a>
   <div class="top-actions">
-    <button class="pill-status mid" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 7 PARCIAL</button>
+    <button class="pill-status mid" onclick="abrirSaude()" title="Ver Saúde das Fontes">🩺 5 PARCIAL</button>
     <button class="icon-btn btn-y" onclick="abrirConfig()" title="Memória da IA & GitHub">⚙</button>
     <a class="icon-btn btn-d" href="https://github.com/viniciusrochads-engmec/radar-vagas/actions" target="_blank" rel="noopener noreferrer" title="Abrir GitHub Actions">↗</a>
   </div>
@@ -179,7 +179,7 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 
 <main class="wrap">
   <section>
-    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 21/12/2026 23:39</div>
+    <div class="eyebrow"><b></b> UFCIRJ (CEFET/RJ) • BAIXADA &amp; EIXO MARACANÃ • ATUALIZADO 22/12/2026 14:57</div>
     <h1>TUDO QUE VOCÊ PRECISA.<br>DIRETO NO SEU<br><span class="mark-y">RADAR.</span></h1>
     <p class="hero-desc">Estágios na <b>Baixada Fluminense, Zona Norte (Maracanã/Fundão), Centro e Zona Sul</b>, resumo diário por e-mail, bolsas P&amp;D, imersões universitárias, <b>competições 2027 (Dyson Award, Schneider Go Green, NASA Space Apps, ASME IAM3D, CNPq, ABCM)</b> e laboratórios IC.</p>
     <div class="hero-btns">
@@ -362,17 +362,17 @@ h1{font-family:'Archivo Black',sans-serif;font-size:clamp(2.1rem,6vw,3.6rem);lin
 <div id="modal-saude" class="modal-bg hidden" onclick="if(event.target===this)fecharModais()">
   <div class="modal">
     <div class="m-top"><h3>🩺 Saúde das Fontes</h3><button class="m-close" onclick="fecharModais()">✕</button></div>
-    <p class="m-desc">Diagnóstico da última execução automática (21/12/2026 23:39):</p>
-    <div><div class="saude-row"><div><b>Gupy Portal (API + RSS)</b><br><small style="color:#a1a1aa">0/17 consultas ok + 2/2 RSS (API:404×17) | funil: 11 coletados → 2 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (11)</span></div>
+    <p class="m-desc">Diagnóstico da última execução automática (22/12/2026 14:57):</p>
+    <div><div class="saude-row"><div><b>Gupy Portal (API + RSS)</b><br><small style="color:#a1a1aa">0/17 consultas ok + 2/2 RSS (API:404×17) | funil: 13 coletados → 1 à IA → 0 aprovados, 1 pendentes</small></div><span class="saude-warn">Parcial (13)</span></div>
 <div class="saude-row"><div><b>Gupy — portais próprios</b><br><small style="color:#a1a1aa">9/9 portais responderam; 25 em quarentena (revisar slugs: engiebrasil, tag, edpbrasil, enel, edf-renewables, elecnordobrasil, mdcenergia, statkraft…)</small></div><span class="saude-ok">OK (9)</span></div>
-<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">14 com imagem | funil: 14 coletados → 2 à IA → 2 aprovados</small></div><span class="saude-ok">OK (14)</span></div>
-<div class="saude-row"><div><b>E-mail Alertas (IMAP)</b><br><small style="color:#a1a1aa">0 e-mails lidos</small></div><span class="saude-ok">OK (0)</span></div>
+<div class="saude-row"><div><b>VETRio (Telegram)</b><br><small style="color:#a1a1aa">14 com imagem | funil: 14 coletados → 1 à IA → 0 aprovados, 1 pendentes</small></div><span class="saude-ok">OK (14)</span></div>
+<div class="saude-row"><div><b>E-mail Alertas (IMAP)</b><br><small style="color:#a1a1aa">1 e-mails lidos | funil: 3 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-ok">OK (3)</span></div>
 <div class="saude-row"><div><b>Nube Mecânica</b><br><small style="color:#a1a1aa">página abriu, mas sem links /detalhes-vaga/ (layout mudou?)</small></div><span class="saude-warn">Parcial (0)</span></div>
-<div class="saude-row"><div><b>Órgãos Públicos &amp; Estatais</b><br><small style="color:#a1a1aa">9/24 portais ativos | funil: 7 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (7)</span></div>
-<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">3/6 portais ativos | funil: 4 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (4)</span></div>
-<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">6/9 hubs ativos | funil: 14 coletados → 1 à IA → 0 aprovados, 1 pendentes</small></div><span class="saude-warn">Parcial (15)</span></div>
-<div class="saude-row"><div><b>Monitor de páginas de estágio</b><br><small style="color:#a1a1aa">1/10 páginas verificadas; 0 com mudança</small></div><span class="saude-warn">Parcial (0)</span></div>
-<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 91/91 links resolvidos | funil: 88 coletados → 2 à IA → 0 aprovados, 2 pendentes</small></div><span class="saude-warn">Parcial (96)</span></div></div>
+<div class="saude-row"><div><b>Órgãos Públicos &amp; Estatais</b><br><small style="color:#a1a1aa">12/24 portais ativos | funil: 7 coletados → 0 à IA → 0 aprovados</small></div><span class="saude-warn">Parcial (7)</span></div>
+<div class="saude-row"><div><b>Bolsas &amp; Fomento</b><br><small style="color:#a1a1aa">6/6 portais ativos | funil: 4 coletados → 2 à IA → 0 aprovados, 2 pendentes</small></div><span class="saude-ok">OK (4)</span></div>
+<div class="saude-row"><div><b>Hubs Universitários</b><br><small style="color:#a1a1aa">8/9 hubs ativos | funil: 19 coletados → 1 à IA → 0 aprovados, 1 pendentes</small></div><span class="saude-ok">OK (21)</span></div>
+<div class="saude-row"><div><b>Monitor de páginas de estágio</b><br><small style="color:#a1a1aa">2/10 páginas verificadas; 0 com mudança</small></div><span class="saude-warn">Parcial (0)</span></div>
+<div class="saude-row"><div><b>Prêmios &amp; Competições</b><br><small style="color:#a1a1aa">Dyson, Schneider, GSC, NASA, CNPq, ABCM | Google News: 93/93 links resolvidos | funil: 93 coletados → 4 à IA → 0 aprovados, 3 pendentes</small></div><span class="saude-warn">Parcial (99)</span></div></div>
   </div>
 </div>
 
