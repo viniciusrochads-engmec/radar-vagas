@@ -1563,6 +1563,36 @@ def montar_html_email_glassdoor(novas, urgentes, falhas_saude, avisos_saude=None
 </html>"""
 
 
+FERIADOS_FIXOS = {(1, 1), (21, 4), (1, 5), (7, 9), (12, 10), (2, 11), (15, 11), (20, 11), (25, 12),
+                  (20, 1), (23, 4)}  # os dois últimos: São Sebastião (cidade do Rio) e São Jorge (RJ)
+
+def _pascoa(ano):
+    a, b, c = ano % 19, ano // 100, ano % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    mes = (h + l - 7 * m + 114) // 31
+    dia = (h + l - 7 * m + 114) % 31 + 1
+    return datetime(ano, mes, dia).date()
+
+def eh_feriado(d):
+    """Feriados nacionais + Carnaval, Sexta Santa, Corpus Christi + 20/01 e 23/04 (RJ)."""
+    if (d.day, d.month) in FERIADOS_FIXOS:
+        return True
+    p = _pascoa(d.year)
+    moveis = {p - timedelta(days=48), p - timedelta(days=47), p - timedelta(days=2), p + timedelta(days=60)}
+    return d in moveis
+
+def dia_sem_email(d=None):
+    """Sábado, domingo ou feriado: sem e-mail (as novidades acumulam para o próximo dia útil)."""
+    d = d or agora().date()
+    return d.weekday() >= 5 or eh_feriado(d)
+
+
 def enviar_email_diario(finais, urgentes, falhas_saude, historico, avisos_saude=None, previsoes=None):
     """1 resumo por dia (manhã de Brasília ou execução manual). Alerta de fonte só quando a falha é NOVA."""
     api_key = (os.environ.get("RESEND_API_KEY") or "").strip()
@@ -1578,6 +1608,9 @@ def enviar_email_diario(finais, urgentes, falhas_saude, historico, avisos_saude=
     eh_manha_brt = agora().hour < 12
     if not eh_manual and not eh_manha_brt:
         print("E-mail diário: rodada da tarde — acumulando novidades para o resumo diário das 08h.")
+        return
+    if not eh_manual and dia_sem_email():
+        print("E-mail diário: fim de semana/feriado — sem envio; as novidades acumulam para o próximo dia útil.")
         return
 
     enviados_set = set(historico.get("_emails_enviados", []))
