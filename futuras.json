@@ -2,6 +2,23 @@
   {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "23/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
@@ -12,7 +29,7 @@
     "resumo": "",
     "checklist": [],
     "destaque": false,
-    "selo_destaque": "OURO NO LATTES N/A",
+    "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "data": "23/12/2026"
   },
@@ -449,28 +466,6 @@
     "destaque": false,
     "selo_destaque": "EMPRESA ALVO",
     "link": "https://trabalheconosco.vagas.com.br/white-martins/oportunidade/estagio-em-analise-de-investimentos-e-aquisicoes-barra-da-tijuca-rj/2846051",
-    "data": "09/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣1️⃣ ADMINISTRAÇÃO, CIÊNCIAS CONTÁBEIS, ECONOMIA, ENGENHARIAS - R$ 2.400,00 🔗 https://tinyurl.com/3jczs6m7",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Centro & Porto",
-    "local": "Flamengo - RJ (~45–60 min)",
-    "periodo": "Engenharias do 4º ao 8º período",
-    "salario": "R$ 2.400,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em custos e finanças na Fundação Mudes (Flamengo). Exige a partir do 4º período para Engenharias.",
-    "checklist": [
-      "Cursando 4º ao 8º período de Engenharia",
-      "Bons conhecimentos em Excel",
-      "Conhecimento em PowerBI",
-      "Inglês desejável"
-    ],
-    "destaque": false,
-    "selo_destaque": "MULTINACIONAL",
-    "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85695",
     "data": "09/12/2026"
   }
 ]
