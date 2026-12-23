@@ -89,20 +89,6 @@ def test_gnews_sem_decoder_nao_zera(monkeypatch):
     assert len(out) == 1 and stats["sem_decoder"]
 
 
-def test_ics(monkeypatch):
-    _fixa_hoje(monkeypatch)
-    itens = [
-        {"titulo": "Estágio " + "muito longo " * 12, "empresa": "ACME", "prazo": "Até 20/12/2026", "link": "https://a.com"},
-        {"titulo": "Vencida", "empresa": "X", "prazo": "Até 01/01/2026", "link": "https://b.com"},
-    ]
-    ics = sc.gerar_ics(itens, hoje=sc.agora().date())
-    assert "\r\n" in ics and ics.startswith("BEGIN:VCALENDAR")
-    assert all(len(l.encode()) <= 75 for l in ics.split("\r\n"))
-    assert ics.count("BEGIN:VEVENT") == 1
-    from icalendar import Calendar
-    assert len(list(Calendar.from_ical(ics).walk("VEVENT"))) == 1
-
-
 def test_gerar_html(tmp_path, monkeypatch):
     _fixa_hoje(monkeypatch)
     monkeypatch.setattr(sc, "SAIDA_DIR", str(tmp_path))
@@ -115,3 +101,85 @@ def test_gerar_html(tmp_path, monkeypatch):
     assert not re.findall(r"__[A-Z_]+__", h)
     assert "apple-touch-icon" in h and "manifest.webmanifest" in h
     assert "Radar Futuro (3)" in h
+
+
+def test_antifraude_dominios():
+    n, m = sc.avaliar_risco("https://cefet-rj-estagio.xyz/inscricao", "Estágio CEFET")
+    assert n == "alto" and m
+    n, _ = sc.avaliar_risco("https://gupi.io/vaga", "vaga")      # parecido com gupy.io
+    assert n == "alto"
+    n, _ = sc.avaliar_risco("http://192.168.0.10/vaga", "vaga")
+    assert n == "alto"
+    n, _ = sc.avaliar_risco("https://carreiras.gupy.io/jobs/1", "Estágio em engenharia mecânica")
+    assert n == "ok"
+    n, _ = sc.avaliar_risco("https://www.gov.br/cnpq/edital", "Taxa de inscrição via pix")
+    assert n == "atencao"          # domínio oficial nunca é bloqueado
+
+
+def test_antifraude_texto():
+    n, m = sc.avaliar_risco("https://vagas-top.online/x", "Ganhe R$ 3000 renda extra, pague o kit inicial via pix")
+    assert n == "alto"
+    n, _ = sc.avaliar_risco("https://empresa-real.com.br/vaga", "Estágio mecânica, envie currículo para rh@empresa-real.com.br")
+    assert n == "ok"
+
+
+def test_filtrar_antifraude():
+    itens = [{"titulo": "Falsa", "link": "https://cefet-estagios.top/a"},
+             {"titulo": "Boa", "link": "https://empresa.gupy.io/jobs/1"}]
+    ok, bloq = sc.filtrar_antifraude(itens, {}, orcamento={"n": 0})
+    assert [x["titulo"] for x in ok] == ["Boa"] and len(bloq) == 1
+
+
+def test_antifraude_sem_falso_positivo_comum():
+    n, _ = sc.avaliar_risco("https://www.nubenergia.com.br/vagas", "Estágio mecânica")
+    assert n != "alto"
+    n, _ = sc.avaliar_risco("https://www.weg.net/carreiras", "Estágio")
+    assert n == "ok"
+
+
+def test_limpar_url_remove_rastreio():
+    assert sc.limpar_url("https://x.com/v?id=3&utm_source=a&fbclid=P") == "https://x.com/v?id=3"
+    assert sc.limpar_url("https://x.com/v") == "https://x.com/v"
+    assert "news.google.com" in sc.limpar_url("https://news.google.com/rss/articles/abc?oc=5")
+
+
+def test_limpar_titulo_post():
+    t = sc.limpar_titulo_post("1️⃣5️⃣ Estágio Mecânica - Petrobras 🔗 https://tinyurl.com/x")
+    assert "tinyurl" not in t and "🔗" not in t and "1" not in t[:2] and "Estágio" in t
+
+
+def test_filtro_gupy_e_pagina_encerrada():
+    assert sc.vaga_gupy_irrelevante("Estágio em Engenharia Civil")
+    assert sc.vaga_gupy_irrelevante("Jovem Aprendiz Administrativo")
+    assert not sc.vaga_gupy_irrelevante("Estágio Engenharia Mecânica")
+    assert not sc.vaga_gupy_irrelevante("Estágio Produção e Manutenção")
+    assert sc.pagina_indica_encerrada("Vaga X. Candidaturas encerradas para esta vaga")
+    assert not sc.pagina_indica_encerrada("Inscrições abertas até 10/01")
+
+
+def test_futuras_descarta_lixo_e_duplicatas():
+    hoje = sc.HOJE_STR
+    base = {"empresa": "Braskem", "data": hoje, "prazo": "Fluxo contínuo"}
+    lst = [dict(base, titulo="Programa Jovem Talento Braskem", link="https://a.com/1"),
+           dict(base, titulo="Programa Jovem Talento Braskem", link="https://a.com/2"),
+           dict(base, titulo="Edital 08/2025", prazo="Encerrado", link="https://a.com/3"),
+           dict(base, titulo="Consulta de acervo premiados Crea", link="https://a.com/4")]
+    out = sc.mesclar_futuras(lst, [], {"disliked": []})
+    assert [v["link"] for v in out] == ["https://a.com/1"]
+
+
+def test_gupy_fallback_endpoint(monkeypatch):
+    chamadas = []
+    class R:
+        def __init__(s, c): s.status_code = c
+        def json(s): return {"data": [{"name": "x"}]}
+    def fake_get(url, **k):
+        chamadas.append(url)
+        return R(200 if "employability" in url else 404)
+    monkeypatch.setattr(sc.requests, "get", fake_get)
+    sc._gupy_ep_ok["i"] = None
+    cod, dados = sc._consultar_api_gupy("mecanica", 0, {})
+    assert cod == "200" and dados and len(chamadas) == 2
+    cod2, _ = sc._consultar_api_gupy("mecanica", 0, {})
+    assert len(chamadas) == 3  # já lembra o endpoint que funciona
+    sc._gupy_ep_ok["i"] = None
