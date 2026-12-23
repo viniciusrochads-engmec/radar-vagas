@@ -446,6 +446,56 @@ def limpar_cache_reprovados(cache_rep):
     return limpo
 
 
+PARAMS_RASTREIO = re.compile(r"^(utm_.*|fbclid|gclid|igshid|mc_(cid|eid)|ref_src|_hsenc|_hsmi|mkt_tok|yclid|msclkid)$", re.I)
+
+def limpar_url(url):
+    """Remove parâmetros de rastreio (utm_*, fbclid...) mantendo o resto do link intacto."""
+    try:
+        if not url or not url.startswith("http") or "news.google.com" in url:
+            return url
+        p = urllib.parse.urlsplit(url)
+        if not p.query:
+            return url
+        q = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if not PARAMS_RASTREIO.match(k)]
+        return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), p.fragment))
+    except Exception:
+        return url
+
+_RE_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u20E3\u200d]+")
+
+def limpar_titulo_post(t):
+    """Tira emojis/keycaps, '🔗 link' e URLs do título de posts do Telegram."""
+    t = re.sub(r"https?://\S+", " ", t or "")
+    t = re.sub(r"^(?:\s*[0-9#*]\uFE0F?\u20E3)+", " ", t)
+    t = _RE_EMOJI.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip(" -–—|:•*_.")
+    return t[:120]
+
+_POS_ENG = ("mecanic", "producao", "manutenc", "industrial", "automac", "qualidade",
+            "metrolog", "petroleo", "naval", "materiais", "eletromecan")
+_NEG_VAGA = ("civil", "contabil", "microbiolog", "marketing", "aprendiz", "juridic", "direito", "administrativ",
+             "financeir", "recursos humanos", "enfermagem", "farmac", "nutri", "psicolog", "pedagog",
+             "vendas", "comercial", "odontolog", "veterin", "arquitet", "moda", "design grafico", "jornalis")
+
+def vaga_gupy_irrelevante(titulo):
+    """Filtro local (antes da IA): título claramente de outra área e sem nada de engenharia mecânica."""
+    n = normalizar(titulo)
+    return any(k in n for k in _NEG_VAGA) and not any(k in n for k in _POS_ENG)
+
+_MARCAS_ENCERRADA = ("candidaturas encerradas", "inscricoes encerradas", "inscricoes foram encerradas",
+                     "vaga encerrada", "vaga nao esta mais disponivel", "processo seletivo encerrado",
+                     "esta vaga foi encerrada", "vaga expirada", "vaga fechada")
+
+def pagina_indica_encerrada(texto):
+    n = normalizar((texto or "")[:2500])
+    return any(m in n for m in _MARCAS_ENCERRADA)
+
+_RE_JUNK_FUTURA = re.compile(r"encerrad|acervo|premiados|consulta de|resultado final", re.I)
+
+def futura_eh_lixo(v):
+    return bool(_RE_JUNK_FUTURA.search(f"{v.get('prazo', '')} {v.get('titulo', '')}"))
+
+
 def eh_valido_basico(titulo, link="", checar_local=False):
     norm_t = normalizar(titulo).strip()
     norm_l = normalizar(link)
@@ -721,10 +771,10 @@ async def _ler_vetrio_async(api_id, api_hash, session_str):
             achados.append({
                 "aba": "estagios",
                 "categoria": "Agentes (Nube/MUDES/CIEE)",
-                "titulo": (primeira or limpo)[:120],
+                "titulo": limpar_titulo_post(primeira or limpo) or (primeira or limpo)[:120],
                 "empresa": "VETRio (Telegram)",
                 "local": "Rio de Janeiro / Remoto",
-                "link": urls[0] if urls else permalink,
+                "link": limpar_url(urls[0].rstrip(".,;")) if urls else permalink,
                 "legenda_extra": f"[postado em {data_post}] {limpo}{extra}",
                 "sem_pagina": not urls,
                 "anexo_b64": img_b64,
@@ -1032,6 +1082,11 @@ def auditar_lote_com_ia(candidatos, feedback, perfil, cache_rep, antigas, antiga
         if url_final in links_rejeitados or url_final in cache_rep:
             poupados_cache += 1
             continue
+        if (not c.get('sem_pagina') and c.get('_fonte') not in ('vetrio', 'mon') and pagina_indica_encerrada(texto_real)):
+            print(f"[ENCERRADA (local)] {c['titulo'][:55]}")
+            cache_rep[lnk] = HOJE_STR
+            reprovados_links.add(lnk)
+            continue
 
         if c.get("legenda_extra"):
             aviso_img = " | [IMAGEM DA VAGA ANEXADA ABAIXO — LEIA LOCAL, SEMESTRE, ATIVIDADES E BENEFÍCIOS NA IMAGEM]" if anexo_b64 else ""
@@ -1146,7 +1201,7 @@ def arquivar_edital_recorrente(historico, item):
         return
     if not eh_valido_basico(item.get("titulo", "")):
         return
-    mes_ref = MESES_PT.get(agora().month, "")
+    mes_ref = ""
     m = re.search(r"\d{1,2}/(\d{1,2})/(\d{4})", item.get("prazo", ""))
     if m:
         mes_ref = MESES_PT.get(int(m.group(1)), mes_ref)
@@ -1227,13 +1282,15 @@ def mesclar_futuras(antigas_fut, novas_fut, feedback):
             continue
         if dias_desde(v.get("data", "")) > 60 or prazo_expirou(v.get("prazo", "")):
             continue
-        if not eh_valido_basico(v.get("titulo", ""), lnk):
+        if not eh_valido_basico(v.get("titulo", ""), lnk) or futura_eh_lixo(v):
             continue
         cd = chave_dedup(v.get("titulo", ""), v.get("empresa", ""))
-        if lnk in mapa or cd in chaves:
+        nt = normalizar(v.get("titulo", ""))
+        if lnk in mapa or cd in chaves or nt in chaves:
             continue
         mapa[lnk] = v
         chaves.add(cd)
+        chaves.add(nt)
     return list(mapa.values())
 
 
@@ -1367,6 +1424,14 @@ def coletar_candidatos(pendentes_anteriores, historico=None):
 
     # Resolve links news.google.com -> link real (descarta os não resolvidos, se o decodificador funciona)
     candidatos, st_gn = resolver_lote_gnews(candidatos)
+    for c in candidatos:
+        c["link"] = limpar_url(c.get("link", ""))
+    antes = len(candidatos)
+    candidatos = [c for c in candidatos
+                  if not ("gupy.io" in c.get("link", "") and c.get("_fonte") not in ("vetrio", "imap")
+                          and vaga_gupy_irrelevante(c.get("titulo", "")))]
+    if antes != len(candidatos):
+        print(f"Filtro local: {antes - len(candidatos)} vagas Gupy de outras áreas descartadas antes da IA.")
     if st_gn["pendentes"]:
         print(f"Google News: {st_gn['resolvidos']}/{st_gn['pendentes']} links resolvidos, {st_gn['descartados']} descartados"
               + (" (pacote googlenewsdecoder ausente)" if st_gn["sem_decoder"] else ""))
@@ -1803,15 +1868,31 @@ def post_vetrio_relevante(texto):
         return False
     return any(k in norm for k in TERMOS_VETRIO_BASE)
 
+GUPY_ENDPOINTS = (
+    "https://portal.api.gupy.io/api/v1/jobs",
+    "https://employability-portal.gupy.io/api/v1/jobs",
+)
+_gupy_ep_ok = {"i": None}
+
 def _consultar_api_gupy(q, offset, headers):
-    url = f"https://employability-portal.gupy.io/api/v1/jobs?jobName={urllib.parse.quote(q)}&limit=40&offset={offset}"
-    try:
-        resp = requests.get(url, headers=headers, timeout=12)
-        if resp.status_code == 200:
-            return "200", resp.json().get("data", []) or []
-        return f"API:{resp.status_code}", []
-    except Exception as e:
-        return f"API:{type(e).__name__}", []
+    """Tenta os endpoints conhecidos; lembra qual funcionou para não repetir o que dá 404."""
+    ordem = list(range(len(GUPY_ENDPOINTS)))
+    if _gupy_ep_ok["i"] is not None:
+        ordem = [_gupy_ep_ok["i"]] + [i for i in ordem if i != _gupy_ep_ok["i"]]
+    ultimo = "API:?"
+    for i in ordem:
+        url = f"{GUPY_ENDPOINTS[i]}?jobName={urllib.parse.quote(q)}&limit=40&offset={offset}"
+        try:
+            resp = requests.get(url, headers=headers, timeout=12)
+            if resp.status_code == 200:
+                _gupy_ep_ok["i"] = i
+                return "200", resp.json().get("data", []) or []
+            ultimo = f"API:{resp.status_code}"
+            if resp.status_code not in (404, 410):
+                break
+        except Exception as e:
+            ultimo = f"API:{type(e).__name__}"
+    return ultimo, []
 
 def normalizar_status(v):
     if not isinstance(v, dict):
@@ -2758,7 +2839,7 @@ async function sincronizarGitHub(item, tipo, statusFunil){
     }
     if(tipo==='funil'){
       if(statusFunil === 'salvo') delete dados.funil[item.link];
-      else dados.funil[item.link] = {...item, status: statusFunil};
+      else dados.funil[item.link] = {...(dados.funil[item.link]||{}), ...item, status: statusFunil};
     } else {
       dados.liked = dados.liked.filter(x=>x.link!==item.link);
       dados.disliked = dados.disliked.filter(x=>x.link!==item.link);
@@ -2795,7 +2876,7 @@ function mudarStatusFunil(sel){
   card.dataset.funil = st;
   card.classList.toggle('is-inscrito', st !== 'salvo');
   if(st === 'salvo') delete localFB.funil[item.link];
-  else localFB.funil[item.link] = {...item, status: st};
+  else localFB.funil[item.link] = {...(localFB.funil[item.link]||{}), ...item, status: st};
   localStorage.setItem('radar_fb_v1', JSON.stringify(localFB));
   atualizarContadorFunil();
   filtrar();
@@ -3188,7 +3269,7 @@ def gerar_html(itens, feedback, saude, historico, futuras):
         hist_linhas.append(
             f'<div class="saude-row"><div><b>{html.escape(h.get("titulo", "")[:65])}</b><br>'
             f'<small style="color:#a1a1aa">{html.escape(h.get("empresa", ""))} • Último prazo: {html.escape(h.get("ultimo_prazo", ""))}</small></div>'
-            f'<span class="saude-ok">Fecha em {html.escape(h.get("mes_janela", "Anual"))}{quando}</span></div>'
+            f'<span class="saude-ok">Fecha em {html.escape(h.get("mes_janela") or "Anual")}{quando}</span></div>'
         )
     hist_html = "\n".join(hist_linhas) if hist_linhas else '<p class="m-desc" style="color:#a1a1aa">Nenhum edital encerrado arquivado ainda.</p>'
 
@@ -3235,6 +3316,14 @@ def main():
     if DRY_RUN:
         print("MODO TESTE (--dry-run): sem e-mail; arquivos gravados em _dryrun/.")
 
+    for lst in (antigas, antigas_fut):
+        for v in lst:
+            v["link"] = limpar_url(v.get("link", ""))
+    for lst in (antigas, antigas_fut):
+        pend_gn = [v for v in lst if "news.google.com" in v.get("link", "")]
+        if pend_gn:
+            _, st_p = resolver_lote_gnews(pend_gn, descartar=False)
+            print(f"Cards antigos com link do Google News: {st_p['resolvidos']}/{st_p['pendentes']} resolvidos.")
     candidatos, saude = coletar_candidatos(pendentes, historico)
     print(f"Candidatos totais (incluindo {len(pendentes)} da válvula): {len(candidatos)}")
     orcamento_rdap = {"n": 15}
@@ -3247,6 +3336,8 @@ def main():
         aprovados, novas_futuras, reprovados_links, nao_verificados = auditar_lote_com_ia(
             candidatos, feedback, perfil, cache_rep, antigas, antigas_fut)
 
+    for it in list(aprovados) + list(novas_futuras):
+        cache_rep.pop(it.get("link", ""), None)
     finais = mesclar_oportunidades(antigas, aprovados, reprovados_links, feedback, historico)
     futuras_finais = mesclar_futuras(antigas_fut, novas_futuras, feedback)
     finais, futuras_finais = sincronizar_listas(
@@ -3262,6 +3353,8 @@ def main():
         vistos = {b.get("link") for b in hist_bl}
         historico["_bloqueados"] = (hist_bl + [dict(b, data=HOJE_STR) for b in bloqueados if b["link"] not in vistos])[-40:]
     finais = revalidar_ativas(finais, feedback, historico)
+    for it in finais:
+        cache_rep.pop(it.get("link", ""), None)
     links_curtidos = {i.get("link", "") for i in feedback.get("liked", [])}
     limitar_destaques(finais, links_curtidos)
     anexar_funil_a_saude(saude)
