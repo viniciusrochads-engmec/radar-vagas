@@ -1,5 +1,82 @@
 [
   {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES N/A",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "23/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Engenharia Biomédica",
+    "empresa": "COPPE / UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Ensino superior concluído",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Programa de mestrado e doutorado em Engenharia Biomédica da COPPE/UFRJ voltado para graduados.",
+    "checklist": [
+      "Graduação completa em área afim",
+      "Processo seletivo de pós-graduação"
+    ],
+    "destaque": false,
+    "selo_destaque": "PÓS-GRADUAÇÃO",
+    "link": "https://coppe.ufrj.br/programas/engenharia-biomedica/",
+    "data": "23/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Engenharia Civil",
+    "empresa": "COPPE / UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Ensino superior concluído",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Programa de pós-graduação em Engenharia Civil da COPPE/UFRJ para graduados.",
+    "checklist": [
+      "Graduação completa",
+      "Seleção de pós-graduação"
+    ],
+    "destaque": false,
+    "selo_destaque": "PÓS-GRADUAÇÃO",
+    "link": "https://coppe.ufrj.br/programas/engenharia-civil/",
+    "data": "23/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Engenharia Elétrica",
+    "empresa": "COPPE / UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Ensino superior concluído",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Programa de pós-graduação em Engenharia Elétrica da COPPE/UFRJ voltado para graduados.",
+    "checklist": [
+      "Graduação completa",
+      "Seleção de pós-graduação"
+    ],
+    "destaque": false,
+    "selo_destaque": "PÓS-GRADUAÇÃO",
+    "link": "https://coppe.ufrj.br/programas/engenharia-eletrica/",
+    "data": "23/12/2026"
+  },
+  {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS AFINS - R$ 2.600,00 🔗 https://tinyurl.com/2jjtz5pp",
@@ -55,40 +132,6 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://www.linkedin.com/jobs/view/4502537352/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=UG9CZyRj%2FZEcmLcLrOJ4qA%3D%3D&trackingId=%2B%2BhCGsGJ1d%2FwkGxVopUwVg%3D%3D",
-    "data": "20/12/2026"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "20/12/2026"
-  },
-  {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "data": "20/12/2026"
   },
   {
@@ -429,46 +472,5 @@
     "selo_destaque": "MULTINACIONAL",
     "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85695",
     "data": "09/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣ ADMINISTRAÇÃO, ENGENHARIAS, GESTÃO DE LOGÍSTICA - R$ 2.200,00 🔗 https://tinyurl.com/mwd6zhua",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "3º ao 6º período de Engenharia",
-    "salario": "R$ 2.200,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio remoto em Supply Chain e Logística, exigindo do 3º ao 6º período.",
-    "checklist": [
-      "Cursando 3º ao 6º período",
-      "Bons conhecimentos em Excel"
-    ],
-    "destaque": false,
-    "selo_destaque": "CADEIA DE SUPRIMENTOS",
-    "link": "https://mudes.org.br/descricao-vaga/?codigoOferta=85723",
-    "data": "09/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Órgãos Públicos & Estatais",
-    "titulo": "Programa de Estágio",
-    "empresa": "CGE-RJ (Controladoria Geral do Estado)",
-    "regiao": "Centro & Porto",
-    "local": "Centro - RJ (~45–60 min)",
-    "periodo": "A partir do 4º período",
-    "salario": "R$ 1.300,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Programa de estágio na CGE-RJ com bolsa de R$ 1.300,00, porém exige a partir do 4º período.",
-    "checklist": [
-      "Cursando a partir do 4º período",
-      "Conhecimento em Word e Excel",
-      "Trabalho em equipe"
-    ],
-    "destaque": false,
-    "selo_destaque": "ESTADO DO RIO",
-    "link": "https://cge.rj.gov.br/programa-de-estagio/",
-    "data": "11/12/2026"
   }
 ]
