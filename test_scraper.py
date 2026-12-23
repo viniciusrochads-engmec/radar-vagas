@@ -183,3 +183,35 @@ def test_gupy_fallback_endpoint(monkeypatch):
     cod2, _ = sc._consultar_api_gupy("mecanica", 0, {})
     assert len(chamadas) == 3  # já lembra o endpoint que funciona
     sc._gupy_ep_ok["i"] = None
+
+
+def test_dia_sem_email_fim_de_semana_e_feriados():
+    from datetime import date
+    assert sc.dia_sem_email(date(2026, 12, 26))      # sábado
+    assert sc.dia_sem_email(date(2026, 12, 27))      # domingo
+    assert sc.dia_sem_email(date(2026, 12, 25))      # Natal (sexta)
+    assert sc.dia_sem_email(date(2026, 2, 17))       # Carnaval (terça)
+    assert sc.dia_sem_email(date(2026, 4, 3))        # Sexta Santa
+    assert sc.dia_sem_email(date(2026, 6, 4))        # Corpus Christi
+    assert sc.dia_sem_email(date(2026, 4, 23))       # São Jorge (RJ)
+    assert not sc.dia_sem_email(date(2026, 12, 23))  # quarta comum
+    assert not sc.dia_sem_email(date(2026, 12, 28))  # segunda comum
+
+
+def test_email_nao_envia_em_fim_de_semana(monkeypatch):
+    from datetime import datetime
+    monkeypatch.setenv("RESEND_API_KEY", "x"); monkeypatch.setenv("EMAIL_TO", "a@b.c")
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)
+    monkeypatch.setattr(sc, "DRY_RUN", False)
+    chamadas = []
+    monkeypatch.setattr(sc.requests, "post", lambda *a, **k: chamadas.append(1))
+    monkeypatch.setattr(sc, "agora", lambda: datetime(2026, 12, 26, 8, 0, tzinfo=sc.TZ_BR))
+    v = {"link": "https://x.com/1", "titulo": "t", "empresa": "e", "categoria": "c", "local": "l",
+         "periodo": "p", "salario": "s", "prazo": "Fluxo contínuo"}
+    sc.enviar_email_diario([v], [], [], {})
+    assert not chamadas
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")  # manual sempre envia
+    class R: status_code = 200; text = ""
+    monkeypatch.setattr(sc.requests, "post", lambda *a, **k: (chamadas.append(1), R())[1])
+    sc.enviar_email_diario([v], [], [], {})
+    assert chamadas
