@@ -554,6 +554,22 @@
     "iphac.org.br": {
       "idade": 3684,
       "checado": "23/12/2026"
+    },
+    "ebc.com.br": {
+      "idade": 7359,
+      "checado": "23/12/2026"
+    },
+    "infomoney.com.br": {
+      "idade": 9809,
+      "checado": "23/12/2026"
+    },
+    "uol.com.br": {
+      "idade": 11200,
+      "checado": "23/12/2026"
+    },
+    "riopress.com.br": {
+      "idade": 1379,
+      "checado": "23/12/2026"
     }
   },
   "_bloqueados": [

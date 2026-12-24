@@ -37,24 +37,6 @@
     "data": "17/12/2026"
   },
   {
-    "aba": "desafios",
-    "categoria": "Desafios & Hackathons",
-    "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
-    "empresa": "Competição Global / Inovação",
-    "regiao": "Nacional / Online",
-    "local": "Online / RJ / Nacional",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Até 26 de março de 2027",
-    "resumo": "",
-    "checklist": [],
-    "destaque": true,
-    "selo_destaque": "ENERGIA RENOVÁVELX",
-    "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
-    "data": "18/12/2026",
-    "verificado": "23/12/2026"
-  },
-  {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS AFINS - R$ 2.600,00 🔗 https://tinyurl.com/2jjtz5pp",
@@ -80,6 +62,23 @@
     "verificado": "23/12/2026"
   },
   {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "23/12/2026"
+  },
+  {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "9️⃣ ADMINISTRAÇÃO, COMÉRCIO EXTERIOR, ENGENHARIA E AFINS - MOOVE",
@@ -99,5 +98,23 @@
       "link encurtado (esconde o destino)"
     ],
     "verificado": "22/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Inscrições abertas: Solar Decathlon Brasil 2027 terá competição de projetos de energia zero",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Até 26 de março de 2027",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ENERGIA RENOVÁVELX",
+    "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
+    "data": "18/12/2026",
+    "verificado": "23/12/2026"
   }
 ]
