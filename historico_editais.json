@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "23/12/2026"
+      "visto": "24/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "23/12/2026"
+      "visto": "24/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -570,6 +570,14 @@
     "riopress.com.br": {
       "idade": 1379,
       "checado": "23/12/2026"
+    },
+    "badevalor.com.br": {
+      "idade": 1954,
+      "checado": "24/12/2026"
+    },
+    "tribunadosertao.com.br": {
+      "idade": 8317,
+      "checado": "24/12/2026"
     }
   },
   "_bloqueados": [
@@ -767,6 +775,14 @@
         "nome muito parecido com glassdoor.com"
       ],
       "data": "22/12/2026"
+    },
+    {
+      "titulo": "As experiências do Samuel no Laboratório de Ideias do CAp/UFU",
+      "link": "https://comunica.ufu.br/noticias/2026/12/experiencias-do-samuel-no-laboratorio-de-ideias-do-capufu",
+      "motivos": [
+        "nome muito parecido com uff.br"
+      ],
+      "data": "24/12/2026"
     }
   ]
 }

@@ -59,7 +59,7 @@
     "alerta": [
       "link encurtado (esconde o destino)"
     ],
-    "verificado": "23/12/2026"
+    "verificado": "24/12/2026"
   },
   {
     "aba": "bolsas",
@@ -76,7 +76,7 @@
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "23/12/2026"
+    "data": "24/12/2026"
   },
   {
     "aba": "estagios",
@@ -115,6 +115,23 @@
     "selo_destaque": "ENERGIA RENOVÁVELX",
     "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
     "data": "18/12/2026",
-    "verificado": "23/12/2026"
+    "verificado": "24/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Hubee leva inovação de Rondônia a dois eventos nacionais",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://g1.globo.com/ro/rondonia/especial-publicitario/cooperativa-educacional-de-vilhena-favoo-divulga-novidades-e-programacao-de-2026/noticia/2026/12/22/hubee-leva-inovacao-de-rondonia-a-dois-eventos-nacionais.ghtml",
+    "data": "24/12/2026"
   }
 ]
