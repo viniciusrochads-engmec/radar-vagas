@@ -59,7 +59,7 @@
     "alerta": [
       "link encurtado (esconde o destino)"
     ],
-    "verificado": "24/12/2026"
+    "verificado": "25/12/2026"
   },
   {
     "aba": "estagios",
@@ -98,7 +98,7 @@
     "selo_destaque": "ENERGIA RENOVÁVELX",
     "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
     "data": "18/12/2026",
-    "verificado": "24/12/2026"
+    "verificado": "25/12/2026"
   },
   {
     "aba": "desafios",
@@ -115,6 +115,24 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://g1.globo.com/ro/rondonia/especial-publicitario/cooperativa-educacional-de-vilhena-favoo-divulga-novidades-e-programacao-de-2026/noticia/2026/12/22/hubee-leva-inovacao-de-rondonia-a-dois-eventos-nacionais.ghtml",
-    "data": "24/12/2026"
+    "data": "24/12/2026",
+    "verificado": "25/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "25/12/2026"
   }
 ]

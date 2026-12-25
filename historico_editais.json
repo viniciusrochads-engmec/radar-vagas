@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "24/12/2026"
+      "visto": "25/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "24/12/2026"
+      "visto": "25/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -578,6 +578,18 @@
     "tribunadosertao.com.br": {
       "idade": 8317,
       "checado": "24/12/2026"
+    },
+    "ofluminense.com.br": {
+      "idade": 10999,
+      "checado": "25/12/2026"
+    },
+    "trbn.com.br": {
+      "idade": 3482,
+      "checado": "25/12/2026"
+    },
+    "soubrasilia.com": {
+      "idade": 2118,
+      "checado": "25/12/2026"
     }
   },
   "_bloqueados": [
