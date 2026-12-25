@@ -12,8 +12,25 @@
     "resumo": "",
     "checklist": [],
     "destaque": false,
-    "selo_destaque": "INICIAÇÃO TECNOLÓGICA",
+    "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "24/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "data": "24/12/2026"
   },
   {
@@ -445,27 +462,5 @@
     "selo_destaque": "PRODUÇÃO E MECÂNICA",
     "link": "https://career.nexans.com/job/ESTAGI%C3%81RIO-DE-PLANEJAMENTO-DE-CONTROLE-DE-PRODU%C3%87%C3%83O/81472-en_US",
     "data": "10/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣3️⃣ ADM, ECONOMIA OU ENGENHARIA – WHITE MARTINS 🔗 https://tinyurl.com/38ze259s",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Zona Norte / Maracanã",
-    "local": "Barra da Tijuca - RJ (~35–50 min / Eixo Maracanã)",
-    "periodo": "Engenharia, Administração ou Economia em período avançado",
-    "salario": "A combinar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Análise de Investimentos na White Martins (Barra da Tijuca). Formação prevista para 2028 (período avançado).",
-    "checklist": [
-      "Formação entre jun/2028 e dez/2028",
-      "Excel intermediário",
-      "Inglês intermediário",
-      "Presencial 30h semanais"
-    ],
-    "destaque": false,
-    "selo_destaque": "EMPRESA ALVO",
-    "link": "https://trabalheconosco.vagas.com.br/white-martins/oportunidade/estagio-em-analise-de-investimentos-e-aquisicoes-barra-da-tijuca-rj/2846051",
-    "data": "09/12/2026"
   }
 ]
