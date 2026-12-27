@@ -59,7 +59,7 @@
     "alerta": [
       "link encurtado (esconde o destino)"
     ],
-    "verificado": "26/12/2026"
+    "verificado": "27/12/2026"
   },
   {
     "aba": "estagios",
@@ -98,7 +98,7 @@
     "selo_destaque": "ENERGIA RENOVÁVELX",
     "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
     "data": "18/12/2026",
-    "verificado": "26/12/2026"
+    "verificado": "27/12/2026"
   },
   {
     "aba": "desafios",
@@ -116,7 +116,7 @@
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://g1.globo.com/ro/rondonia/especial-publicitario/cooperativa-educacional-de-vilhena-favoo-divulga-novidades-e-programacao-de-2026/noticia/2026/12/22/hubee-leva-inovacao-de-rondonia-a-dois-eventos-nacionais.ghtml",
     "data": "24/12/2026",
-    "verificado": "26/12/2026"
+    "verificado": "27/12/2026"
   },
   {
     "aba": "desafios",
@@ -133,6 +133,7 @@
     "destaque": false,
     "selo_destaque": "INOVAÇÃO E TECNOLOGIA",
     "link": "https://g1.globo.com/ce/ceara/especial-publicitario/sebrae-ceara/inovacao-e-negocios/noticia/2025/06/11/desafio-liga-jovem-inscricoes-abertas-para-estudantes-a-partir-do-8o-ano.ghtml",
-    "data": "26/12/2026"
+    "data": "26/12/2026",
+    "verificado": "27/12/2026"
   }
 ]
