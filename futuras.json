@@ -17,6 +17,23 @@
     "data": "26/12/2026"
   },
   {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "OURO NO LATTES",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "26/12/2026"
+  },
+  {
     "aba": "desafios",
     "categoria": "Desafios & Hackathons",
     "titulo": "Em 46 horas, dupla do interior de SP desenvolve jogo sobre missões espaciais em hackathon da Nasa",
@@ -440,27 +457,6 @@
     "destaque": false,
     "selo_destaque": "MECÂNICA E CAD",
     "link": "https://www.nube.com.br/detalhes-vaga/395526/vaga-de-estagio-em-engenharia-mecanica-rio-de-janeiro-rj-bolsa-de-1500-mais-beneficios",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣7️⃣ ENGENHARIA DE PRODUÇÃO E ADMINISTRAÇÃO – NEXANS 🔗 https://tinyurl.com/5c39r9ch",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Nacional / Online",
-    "local": "Pavuna - RJ",
-    "periodo": "Cursando a partir do 5º período em Eng. de Produção ou Adm.",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Planejamento e Controle de Produção na Nexans em Pavuna.",
-    "checklist": [
-      "Cursando a partir do 5º período",
-      "Excel e Power BI intermediários",
-      "Noções de gestão de processos"
-    ],
-    "destaque": false,
-    "selo_destaque": "PRODUÇÃO E MECÂNICA",
-    "link": "https://career.nexans.com/job/ESTAGI%C3%81RIO-DE-PLANEJAMENTO-DE-CONTROLE-DE-PRODU%C3%87%C3%83O/81472-en_US",
     "data": "10/12/2026"
   }
 ]
