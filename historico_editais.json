@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "27/12/2026"
+      "visto": "28/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "27/12/2026"
+      "visto": "28/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -634,6 +634,22 @@
     "antena10fm.com.br": {
       "idade": 1998,
       "checado": "27/12/2026"
+    },
+    "correiodosmunicipios-al.com.br": {
+      "idade": 6094,
+      "checado": "28/12/2026"
+    },
+    "folhadaterradigital.com.br": {
+      "idade": 3730,
+      "checado": "28/12/2026"
+    },
+    "petrosolgas.com.br": {
+      "idade": 3011,
+      "checado": "28/12/2026"
+    },
+    "ufms.br": {
+      "idade": 11319,
+      "checado": "28/12/2026"
     }
   },
   "_bloqueados": [
@@ -847,6 +863,63 @@
         "nome muito parecido com abcm.org.br"
       ],
       "data": "24/12/2026"
+    },
+    {
+      "titulo": "Jobbol 4.4 ★ ESTÁGIO EM ENGENHARIA MECÂNICA - Sem experiência (Metalock Brasil) ",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a2bd440174afe306343da9d757&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_c78c541c&cb=1798471725108&jobListingId=1010356401848&jrtk=5-yul1-0-1kauk9bimgqq3800-e257ab612117ef03--YQm5s41hxnSkZecMQDBA8VI6fIs-fNnK1SkW6clSzGdQJmwHucXJx2W-N3WkFjxD1cSeukpMBIJarkAimJMuttujzGkMcMSePxA-q_FO0pPxQkHXFIh0EhxuQExc4LyW8M-eVnEV3Wv0DOu-JZ_rhrtjkhTmfvHzvvy5RX7BFAgcFqcRiQzdGu5WZOUTR-p7qVRFWdd3ijUI8mU1qe8xdw%3D%3D&tgt=GD_JOB_VIEW&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
+    },
+    {
+      "titulo": "Engenha Rio Estagiário(a) de Engenharia - Gestão e Acompanhamento de Obras Jacar",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=224&guid=000001a2bd440174afe306343da9d757&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&ea=1&cs=1_91136373&cb=1798471725108&jobListingId=1010354265636&jrtk=5-yul1-0-1kauk9bimgqq3800-a653263fa7de2f5d--YQm5s41hxnSkZecMQDBA8VI6fIs-fNnK1SkW6clSzGd9ZnSOOw_05CHjnb4e_dK1wZJR85VVCQx5DJtrAuH-exVz3S_i__1kYQWfGCyeHpGb11tgmuzrmW158E6CrDYB0vwzoITt9AxDDqLuv35tYOG6GmDblfpHLS142QGffab9anxMdXAWHyunnPTz0_4aTmWs6cyC6IhpxODGDb5n2A%3D%3D&tgt=GD_JOB_VIEW&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
+    },
+    {
+      "titulo": "Jobbol 4.4 ★ ESTAGIÁRIO NA ÁREA DE ADMINISTRAÇÃO - Centro - Sem experiência (KFC",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=103&ao=1136043&s=224&guid=000001a2bd440174afe306343da9d757&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_c53cfa6d&cb=1798471725108&jobListingId=1010360055051&jrtk=5-yul1-0-1kauk9bimgqq3800-873ad4d6c3706134--YQm5s41hxnSkZecMQDBA8VI6fIs-fNnK1SkW6clSzGc5TVighPLvD9c3oy1y7Og4L8t8Emx0TFA8DWCbXS5UwcBFiUZvMfJU1S4oIUfL-W3as5_DZyYb3O4MeiM-MerH-zmJwAUsl7LsHUJuCCqtLD2QOPD3rBjFFuIHgUzRVAvh-c1CpNrsHAqxhJyPSJ_IRfFngIQIJnnYCAnY2z0ERA%3D%3D&tgt=GD_JOB_VIEW&ja=441571696",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
+    },
+    {
+      "titulo": "Enel 3.6 ★ Auditor Especialista Rio de Janeiro, Rio de Janeiro Recém-publicado",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a2bd44021c9a1467563477fc95&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_7de969f4&cb=1798471764390&jobListingId=1010364807851&jrtk=5-yul1-0-1kaukahtmh76a800-a0c27b3167cfb410--4f-EK2WkcsQZnX2CDl6uVJEGub9S8p4T17rRxA3g4W9m9G_qe1q7qve5YqiNeh5JSsSfvqxqq_uUuCCIjGgzf_nydYcOHkxQuFcohzK4WD61GunqAxUP3ixctfz3PxGe57HzbTV2kKi7ML2MqaZ3Q0PQdReFJ6Pu-82bFZPgdLbEZqVeIlDE9NN46OMWapbLlCZgbP3yz4U189zWgZqaIw%3D%3D&tgt=GD_JOB_VIEW&ja=441571778",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
+    },
+    {
+      "titulo": "Enel 3.6 ★ Eletricista Pleno (Linha Viva) - São Gonçalo São Gonçalo, Rio de Jane",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=224&guid=000001a2bd44021c9a1467563477fc95&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_bb09a8d8&cb=1798471764390&jobListingId=1010354282740&jrtk=5-yul1-0-1kaukahtmh76a800-d7161279b80d0b24--4f-EK2WkcsQZnX2CDl6uVJEGub9S8p4T17rRxA3g4W-GAvUlOyNZmxop-GfxrWAKV9XuXoNnz2UZsjgq5sDynNHybIEYWbBGMjLKSqfpOpycATZKMGiVfpkQqvdzzRl1cx-Um1ulSW89UPIa13mIQp4QVJXk7KtVrp4QiI2clMf7TJn7aEMuJCimdzE6gv7LJHpBdLs_edr-VSpIQjZYvg%3D%3D&tgt=GD_JOB_VIEW&ja=441571778",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
+    },
+    {
+      "titulo": "Ver mais vagas",
+      "link": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-energia-eolica-vagas-SRCH_IL.0,14_IC2402386_KO15,29.htm?ja=441571778&uvk=oakkPmor%3ANmKsW01MjtDPwHBLcxRTlQ",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "28/12/2026"
     }
   ]
 }

@@ -1,20 +1,20 @@
 [
   {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ENGENHARIA DE PRODUÇÃO - R$ 1.600,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "A partir do 5o período",
+    "salario": "R$ 1.600,00",
     "prazo": "Prazo não confirmado",
     "resumo": "",
     "checklist": [],
     "destaque": false,
-    "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "26/12/2026"
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://www.catho.com.br/vagas/estagio-em-engenharia-de-producao/39717719",
+    "data": "28/12/2026"
   },
   {
     "aba": "bolsas",
@@ -23,6 +23,27 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Cursando a partir do 3º período da graduação",
+    "salario": "Consultar",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Bolsa de Iniciação Tecnológica da FAPERJ para estudantes de graduação atuarem em projetos de inovação.",
+    "checklist": [
+      "Matriculado em graduação no RJ",
+      "A partir do 3º período",
+      "Currículo Lattes"
+    ],
+    "destaque": false,
+    "selo_destaque": "TECNOLOGIA",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "28/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Prêmios Científicos & Inovação",
+    "titulo": "2027 IEEE PES Switchgear Committee Spring Conference",
+    "empresa": "IEEE PES",
+    "regiao": "Nacional / Online",
+    "local": "Global / Online",
     "periodo": "Ver requisitos",
     "salario": "Consultar no edital",
     "prazo": "Prazo não confirmado",
@@ -30,8 +51,8 @@
     "checklist": [],
     "destaque": false,
     "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "26/12/2026"
+    "link": "https://www.ewh.ieee.org/soc/pes/switchgear/index.html",
+    "data": "28/12/2026"
   },
   {
     "aba": "desafios",
@@ -437,26 +458,6 @@
     "destaque": false,
     "selo_destaque": "GESTÃO DE PROCESSOS",
     "link": "https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&entrada_apply=busca-de-vagas",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "7️⃣ ENGENHARIA MECÂNICA - R$ 1.500,00 🔗 https://tinyurl.com/4e9vmt36",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Nacional / Online",
-    "local": "Freguesia (Jacarepaguá) - RJ",
-    "periodo": "4º semestre ao 10º semestre",
-    "salario": "R$ 1.500,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Engenharia Mecânica com foco em CAD/projetos na Freguesia (Jacarepaguá). Exige a partir do 4º período.",
-    "checklist": [
-      "Cursando do 4º ao 10º semestre",
-      "Conhecimento em software CAD"
-    ],
-    "destaque": false,
-    "selo_destaque": "MECÂNICA E CAD",
-    "link": "https://www.nube.com.br/detalhes-vaga/395526/vaga-de-estagio-em-engenharia-mecanica-rio-de-janeiro-rj-bolsa-de-1500-mais-beneficios",
     "data": "10/12/2026"
   }
 ]
