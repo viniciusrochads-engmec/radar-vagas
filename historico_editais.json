@@ -614,6 +614,26 @@
     "crusoe.com.br": {
       "idade": 3238,
       "checado": "26/12/2026"
+    },
+    "seudinheiro.com": {
+      "idade": 3644,
+      "checado": "27/12/2026"
+    },
+    "grandetijuca.com.br": {
+      "idade": 2443,
+      "checado": "27/12/2026"
+    },
+    "orebate.com.br": {
+      "idade": 2672,
+      "checado": "27/12/2026"
+    },
+    "portalviu.com.br": {
+      "idade": 3440,
+      "checado": "27/12/2026"
+    },
+    "antena10fm.com.br": {
+      "idade": 1998,
+      "checado": "27/12/2026"
     }
   },
   "_bloqueados": [
