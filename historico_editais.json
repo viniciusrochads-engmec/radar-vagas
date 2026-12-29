@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "28/12/2026"
+      "visto": "29/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "28/12/2026"
+      "visto": "29/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -650,6 +650,26 @@
     "ufms.br": {
       "idade": 11319,
       "checado": "28/12/2026"
+    },
+    "sbt.com.br": {
+      "idade": 11370,
+      "checado": "29/12/2026"
+    },
+    "cnnbrasil.com.br": {
+      "idade": 8866,
+      "checado": "29/12/2026"
+    },
+    "folhadoabc.com.br": {
+      "idade": 9289,
+      "checado": "29/12/2026"
+    },
+    "muitainformacao.com.br": {
+      "idade": 2832,
+      "checado": "29/12/2026"
+    },
+    "pciconcursos.com.br": {
+      "idade": 9673,
+      "checado": "29/12/2026"
     }
   },
   "_bloqueados": [
@@ -920,6 +940,30 @@
         "contato por e-mail pessoal (gmail/hotmail)"
       ],
       "data": "28/12/2026"
+    },
+    {
+      "titulo": "Raízen 3.8 ★ Operador(a) Duque de Caxias, Rio de Janeiro 6 dia(s)",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a2bfa035f19ccea762aa042691&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_4df8942a&cb=1798512566467&jobListingId=1010360953646&jrtk=5-yul1-0-1kavr7o1jgqq3801-38c8c7008b6f89bf--AP-l4YFT6gcmIpIFnnieI-WTGCyKFPQ9gdMms91J6ZWufbqTygI7XoWv7h20k63WRdumWofk9kzEP6fTJVnqaaPRJNOeshL9w3upW51OFi6woA5NASqBIJx9H_ePIgsPCgkRLZlMOE3VRiJQf-a7cVZFujPvE3VpM1QaZXxrTmmciXmNEY3dRTN1DNlWjXCo79J_bpTIIFoi4CHiMiNsOQ%3D%3D&tgt=GD_JOB_VIEW&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "29/12/2026"
+    },
+    {
+      "titulo": "L8 Group 4.2 ★ Analista de Logística (Rio de Janeiro) Rio de Janeiro, Rio de Jan",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=224&guid=000001a2bfa035f19ccea762aa042691&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_94b4d611&cb=1798512566467&jobListingId=1010361315712&jrtk=5-yul1-0-1kavr7o1jgqq3801-4562b8777e913bd4--AP-l4YFT6gcmIpIFnnieI-WTGCyKFPQ9gdMms91J6ZVA9Yx_NWlDCEPiiKVDa2-hGQ9UMcx9wlIUWE7l-Ox9sfqXXeXRwptjewBRcTkIhwYA4x2_VJ_c-IXtEzfUO963AEcHuwarM-BN7o2pNxeh0OIgZCUuygjfD6Jy7uaHu4ieVMxgctiIpYQGU1DBvXMumdSpc2fXebjGmlQKKX_98Q%3D%3D&tgt=GD_JOB_VIEW&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "29/12/2026"
+    },
+    {
+      "titulo": "Orizon Valorização de Resíduos 2.6 ★ ASSISTENTE DE PROJETOS-OPERAÇÕES São Gonçal",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=103&ao=1136043&s=224&guid=000001a2bfa035f19ccea762aa042691&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_db5915c2&cb=1798512566467&jobListingId=1010365333690&jrtk=5-yul1-0-1kavr7o1jgqq3801-1b08f127f19da060--AP-l4YFT6gcmIpIFnnieI-WTGCyKFPQ9gdMms91J6ZUmHO09SAakZm4Q3CoAP2BTiO4kydwWb7Esj6WinazyBRbNbfP2LZANMdr9yu1H-wUV2TLDwPoyILb-NobvQk4NuzgOXv4XYgbSFW7tqEdujmijLS0BJSPXlv29vXcROB7SrbDsZEwKoL8pYGZTWQWg3ZKxs5IwazjuGL_E_2Ed7w%3D%3D&tgt=GD_JOB_VIEW&ja=440599484",
+      "motivos": [
+        "nome muito parecido com glassdoor.com"
+      ],
+      "data": "29/12/2026"
     }
   ]
 }

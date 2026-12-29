@@ -2,6 +2,27 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ADMINISTRAÇÃO, ENGENHARIA, ECONOMIA E AFINS - R$ 2.300,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "R$ 2.300,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [
+      "Estar de 1 ano e meio a 2 anos para se formar",
+      "Disponibilidade para 30h semanais",
+      "Comunicação assertiva"
+    ],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://v360.inhire.app/vagas/2d8315d5-dfab-4e45-808b-a1a8fb640285/estagio-em-processos-e-projetos?source=linkedin",
+    "data": "29/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "ENGENHARIA DE PRODUÇÃO - R$ 1.600,00",
     "empresa": "VETRio (Telegram)",
     "regiao": "Remoto",
@@ -10,11 +31,15 @@
     "salario": "R$ 1.600,00",
     "prazo": "Prazo não confirmado",
     "resumo": "",
-    "checklist": [],
+    "checklist": [
+      "Cursando a partir do 5º período de Engenharia",
+      "Excel intermediário",
+      "Familiaridade com IA generativa"
+    ],
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://www.catho.com.br/vagas/estagio-em-engenharia-de-producao/39717719",
-    "data": "28/12/2026"
+    "data": "29/12/2026"
   },
   {
     "aba": "bolsas",
@@ -23,19 +48,15 @@
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Cursando a partir do 3º período da graduação",
-    "salario": "Consultar",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
     "prazo": "Prazo não confirmado",
-    "resumo": "Bolsa de Iniciação Tecnológica da FAPERJ para estudantes de graduação atuarem em projetos de inovação.",
-    "checklist": [
-      "Matriculado em graduação no RJ",
-      "A partir do 3º período",
-      "Currículo Lattes"
-    ],
+    "resumo": "",
+    "checklist": [],
     "destaque": false,
-    "selo_destaque": "TECNOLOGIA",
+    "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
-    "data": "28/12/2026"
+    "data": "29/12/2026"
   },
   {
     "aba": "desafios",
@@ -437,27 +458,6 @@
     "destaque": false,
     "selo_destaque": "ESG E ENERGIA",
     "link": "https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDUyNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-    "data": "10/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣2️⃣ ADM., GESTÃO DE PROCESSOS E AFINS - R$ 1.500,00 🔗 https://tinyurl.com/5ddd2b4x",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 3º período",
-    "salario": "R$ 1.500,00",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em Gerenciamento de Processos na Precisão a partir do 3º período. Oportunidade válida para o futuro.",
-    "checklist": [
-      "Cursando a partir do 3º período",
-      "Conhecimento básico em Excel",
-      "Raciocínio lógico"
-    ],
-    "destaque": false,
-    "selo_destaque": "GESTÃO DE PROCESSOS",
-    "link": "https://www.catho.com.br/vagas/estagio-em-gerenciamento-de-processos/39606334?origem_apply=direto&entrada_apply=busca-de-vagas",
     "data": "10/12/2026"
   }
 ]
