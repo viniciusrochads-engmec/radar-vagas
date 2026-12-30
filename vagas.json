@@ -39,48 +39,35 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS AFINS - R$ 2.600,00 🔗 https://tinyurl.com/2jjtz5pp",
+    "titulo": "ADMINISTRAÇÃO, ENGENHARIA, ECONOMIA E AFINS - R$ 2.300,00",
     "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Superior em Engenharias, Computação ou afins",
-    "salario": "R$ 2.600,00",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "R$ 2.300,00",
     "prazo": "Prazo não confirmado",
-    "resumo": "Estágio em banco focado em automação de processos, métricas e Python.",
-    "checklist": [
-      "Cursando Engenharias, Matemática, Computação ",
-      "Conhecimento em Python",
-      "Inglês avançado"
-    ],
+    "resumo": "",
+    "checklist": [],
     "destaque": true,
-    "selo_destaque": "IMERSÃO DE ELITE",
-    "link": "https://tinyurl.com/2jjtz5pp",
-    "data": "21/12/2026",
-    "alerta": [
-      "link encurtado (esconde o destino)"
-    ],
-    "verificado": "29/12/2026"
+    "selo_destaque": "ALTA ADERÊNCIA E R$2300",
+    "link": "https://v360.inhire.app/vagas/2d8315d5-dfab-4e45-808b-a1a8fb640285/estagio-em-processos-e-projetos?source=linkedin",
+    "data": "29/12/2026"
   },
   {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Graduação ou ensino técnico reconhecido pelo MEC",
-    "salario": "Tabela FAPERJ",
-    "prazo": "Até 31/03/2027",
-    "resumo": "Edital FAPERJ de Bolsa de Inovação Tecnológica (INT) para projetos de P,D&I em empresas e ambientes de inovação no RJ.",
-    "checklist": [
-      "Graduação em Instituição reconhecida pelo MEC",
-      "Residir no Estado do Rio de Janeiro",
-      "Currículo Lattes e SisFAPERJ atualizados",
-      "Não receber outra bolsa de subsistência"
-    ],
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "data": "29/12/2026"
   },
   {
@@ -103,6 +90,31 @@
       "link encurtado (esconde o destino)"
     ],
     "verificado": "22/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "6️⃣ ENGENHARIAS, MATEMÁTICA, ECONOMIA, COMPUTAÇÃO OU CURSOS AFINS - R$ 2.600,00 🔗 https://tinyurl.com/2jjtz5pp",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Superior em Engenharias, Computação ou afins",
+    "salario": "R$ 2.600,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "Estágio em banco focado em automação de processos, métricas e Python.",
+    "checklist": [
+      "Cursando Engenharias, Matemática, Computação ",
+      "Conhecimento em Python",
+      "Inglês avançado"
+    ],
+    "destaque": false,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://tinyurl.com/2jjtz5pp",
+    "data": "21/12/2026",
+    "alerta": [
+      "link encurtado (esconde o destino)"
+    ],
+    "verificado": "29/12/2026"
   },
   {
     "aba": "desafios",
@@ -163,20 +175,15 @@
     "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "ENGENHARIA, ESTATÍSTICA E AFINS - OCEANPACT SERVIÇOS MARÍTIMOS",
     "empresa": "VETRio (Telegram)",
-    "regiao": "Centro & Porto",
-    "local": "Glória, Rio de Janeiro/RJ (~45–60 min)",
-    "periodo": "Ensino superior cursando em Engenharia e áreas correlatas",
-    "salario": "Compatível com o mercado",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
     "prazo": "Prazo não confirmado",
-    "resumo": "Estágio em Dados e Analytics na OceanPact Serviços Marítimos no Rio de Janeiro, exigindo Excel, Power BI e lógica de programação.",
-    "checklist": [
-      "Cursando graduação em Engenharia",
-      "Conhecimento avançado em Excel",
-      "Conhecimento intermediário em Power BI",
-      "Noções de lógica de programação"
-    ],
+    "resumo": "",
+    "checklist": [],
     "destaque": false,
-    "selo_destaque": "ANÁLISE DE DADOS",
+    "selo_destaque": "DADOS E ANALYTICS",
     "link": "https://www.linkedin.com/jobs/view/4502181210/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=0nb5sX36JJbg6u3iUpsj8A%3D%3D&trackingId=VleRm1f47We9Jx4WRg%2F0kQ%3D%3D",
     "data": "29/12/2026"
   }

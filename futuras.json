@@ -2,27 +2,6 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "ADMINISTRAÇÃO, ENGENHARIA, ECONOMIA E AFINS - R$ 2.300,00",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "R$ 2.300,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [
-      "Estar de 1 ano e meio a 2 anos para se formar",
-      "Disponibilidade para 30h semanais",
-      "Comunicação assertiva"
-    ],
-    "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://v360.inhire.app/vagas/2d8315d5-dfab-4e45-808b-a1a8fb640285/estagio-em-processos-e-projetos?source=linkedin",
-    "data": "29/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "ENGENHARIA DE PRODUÇÃO - R$ 1.600,00",
     "empresa": "VETRio (Telegram)",
     "regiao": "Remoto",
@@ -31,20 +10,16 @@
     "salario": "R$ 1.600,00",
     "prazo": "Prazo não confirmado",
     "resumo": "",
-    "checklist": [
-      "Cursando a partir do 5º período de Engenharia",
-      "Excel intermediário",
-      "Familiaridade com IA generativa"
-    ],
+    "checklist": [],
     "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
+    "selo_destaque": "PERÍODO DISTANTE",
     "link": "https://www.catho.com.br/vagas/estagio-em-engenharia-de-producao/39717719",
     "data": "29/12/2026"
   },
   {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
     "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
     "regiao": "Rio de Janeiro (Geral)",
     "local": "Rio de Janeiro - RJ (~45–65 min)",
@@ -55,7 +30,24 @@
     "checklist": [],
     "destaque": false,
     "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
+    "data": "29/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Desafios & Hackathons",
+    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para universitários da América Latina e do Caribe",
+    "empresa": "Competição Global / Inovação",
+    "regiao": "Nacional / Online",
+    "local": "Online / RJ / Nacional",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://caubr.gov.br/solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-da-america-latina-e-do-caribe/",
     "data": "29/12/2026"
   },
   {
@@ -245,23 +237,6 @@
     "destaque": false,
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198",
-    "data": "20/12/2026"
-  },
-  {
-    "aba": "desafios",
-    "categoria": "Desafios & Hackathons",
-    "titulo": "Solar Decathlon Brasil 2027 abre inscrições para universitários e impulsiona projetos de energia quase zero no setor público",
-    "empresa": "Competição Global / Inovação",
-    "regiao": "Nacional / Online",
-    "local": "Online / RJ / Nacional",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://brasilinovador.com.br/solar-decathlon-brasil-2027-abre-inscricoes-para-universitarios-e-impulsiona-projetos-de-energia-quase-zero-no-setor-publico/",
     "data": "20/12/2026"
   },
   {
