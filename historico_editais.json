@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "29/12/2026"
+      "visto": "30/12/2026"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "29/12/2026"
+      "visto": "30/12/2026"
     }
   },
   "_ult_falhas": [],
@@ -972,6 +972,36 @@
         "nome muito parecido com glassdoor.com"
       ],
       "data": "29/12/2026"
+    },
+    {
+      "titulo": "busque mais vagas",
+      "link": "https://www.glassdoor.com.br/Vaga/nilópolis-vagas-SRCH_IL.0,9_IC2402362.htm?sc.occupationParam=GERENTE+DE+PLANT%C3%83O+TRAINEE+%7C+NILOPOLIS%2FRJ&uvk=oakkPmor%3ANmKsW01MjtDPwHBLcxRTlQ",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "30/12/2026"
+    },
+    {
+      "titulo": "McDonald's 3.6 ★ GERENTE DE PLANTÃO TRAINEE | NILOPOLIS/RJ Nilópolis R$ 3 mil (e",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1110586&s=362&guid=000001a2c7b736498aa90003ec495ebc&src=GD_JOB_AD&t=REC_JOBS&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&ea=1&cs=1_cac3b878&cb=1798648796783&jobListingId=1010342596392&cpc=3BA4CE39D5B5DEF5&jrtk=5-yul1-1-1kb3t558jj0r0801-81f9fbb0abbc5452---6NYlbfkN0DFyKykyJOGIctcckQe42d-lrtjKDcwasy6jnzivsHd6HVICOL23jl-dgCihUbnhqompjzoo3IH_RwhAc64i4TcUCuyvh0p6taOFhx0vLpPXbk7wRlu3m9A9CFZnYg6DFW3h2RyY2LIENgRKkCajmVYQN0DUgRZ1ULuKSCFMy2yAsz2T0xdpSBLgirpuR3lkXbMj3MQAzKhCy8p45oj7Lj_E5ObLMAnF-jJ482hHlGI5L5G4ge5zgyBlH94U-qfzkOcfvxNLdmBi-tNx6vvpsenTStw5HZtIYpiguVexwwRTiUoPx8l_qckRBsuR3IenUpCQqk_Xgah1OgXZRhuHZcOBeoV3lUkEN_fTbyB47-FzuI5OmPupUzi1sJAyvuBuQNJ2HEp9Raxv07ir0H7IFmW7Ciuh-OEzCaUkeIFcWoZec6WVRw3uU-smpTrM-0jwBUjIpAbmJA6FUdpc1opSCtgCjs8rnpE_x1BTMENn1KP44Cggx0Y-5pftZZPZFGz7zEwwDF-JwEYrZc2EDGzW_Mt94dd7XGaDFZBlNoblRq_R_Eg0lkjlNt2vA_ExWGK6-CZWmunhnVBFPHcp2_Cgabjz4IjyQm6EOs9k21MRIMJjEJ_90fEzHuUknJomT1abQFrylai35Srk3VqMgrSNhhJT4zRWVK-cbtNWF-26021nSFtyPHCUWgoULYVuUnKbTkxZbjvmlQTgL-vD1eCjoS95ENQIxx_lJcrDqd0GpvXHrjkzWtshEpIZ6tpIYiEGOAUDoaxT4tznaotIM24FcSzDYoJbSv9bi7JOymsUzw_JusJLL-wXLkPl39wU7-93RN26f9itvoYiiXSmM0DDblOLbHDyQ3Ut7_nt22jP9QdN6i9UP7TIkQssA4C-loXByE00rNWLN7_MmvvSYh_AH_EEQcF7qSqM0w_MQrqEEeuFMIQnBXd-xLpay5Jal1qwoJpR_wtbpg6Hg%3D%3D&rdforyou=true",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "30/12/2026"
+    },
+    {
+      "titulo": "InPriG - Instituto de Inclusão da Primeira Geração Recém-graduados em Engenharia",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=362&guid=000001a2c7b736498aa90003ec495ebc&src=GD_JOB_AD&t=REC_JOBS&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_ba2c507b&cb=1798648796783&jobListingId=1010229931962&jrtk=5-yul1-1-1kb3t558jj0r0801-515b19746d21624b--QVb-sdyfldynKZjLwFwIeM8wtN4fpP5X4hXBZ0j4zwQg1GGdo6p-eJmuHIVdgiTEiHXPoa5EicYhaRd6f8Nceh8m3con9T_vsJGP2JGEbYegUw8w2HI484yjrQQLGcyZH_CzFcMZgOGcm0OrQodU_hVOWzl-Fn_D8iSOjnvEfgntELAApqzX-dIrmfMdCeNfiuxcMZOn4ebak57ts-HCpxDMdJUwla5lyFWRaGsESXs%3D&rdforyou=true",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "30/12/2026"
     }
   ]
 }
