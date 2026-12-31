@@ -1,5 +1,73 @@
 [
   {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ECONOMIA, ADMINISTRAÇÃO, ENGENHARIA DE PRODUÇÃO E AFINS - R$2.000,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "R$2.000,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198",
+    "data": "31/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ADMINISTRAÇÃO, ENGENHARIA, ECONOMIA E AFINS - R$ 2.300,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "R$ 2.300,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "FUTURO ESTAGIO",
+    "link": "https://v360.inhire.app/vagas/2d8315d5-dfab-4e45-808b-a1a8fb640285/estagio-em-processos-e-projetos?source=linkedin",
+    "data": "31/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ENGENHARIA DE PRODUÇÃO - R$ 1.600,00",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "A partir do 5o período",
+    "salario": "R$ 1.600,00",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "FUTURO ESTAGIO",
+    "link": "https://www.catho.com.br/vagas/estagio-em-engenharia-de-producao/39717719",
+    "data": "31/12/2026"
+  },
+  {
+    "aba": "desafios",
+    "categoria": "Imersões & Escolas Universitárias",
+    "titulo": "Salas de Inovação",
+    "empresa": "Parque Tecnológico da UFRJ",
+    "regiao": "Zona Norte / Maracanã",
+    "local": "Ilha do Fundão - RJ (~35–50 min / Eixo Maracanã)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "IMERSÃO DE ELITE",
+    "link": "https://parque.ufrj.br/hub/salas-inovacao/",
+    "data": "31/12/2026"
+  },
+  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
@@ -15,23 +83,6 @@
     "selo_destaque": "FAPERJ ITI 2026-2027",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
     "data": "30/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "ENGENHARIA DE PRODUÇÃO - R$ 1.600,00",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "A partir do 5o período",
-    "salario": "R$ 1.600,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "PERÍODO DISTANTE",
-    "link": "https://www.catho.com.br/vagas/estagio-em-engenharia-de-producao/39717719",
-    "data": "29/12/2026"
   },
   {
     "aba": "desafios",
@@ -222,26 +273,6 @@
   {
     "aba": "estagios",
     "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "9️⃣ ECONOMIA, ADMINISTRAÇÃO, ENGENHARIA DE PRODUÇÃO E AFINS - R$2.000,00",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "Economia, Administração, Eng. de Produção e afins (conclusão em 2028-2029)",
-    "salario": "R$ 2.000,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "Estágio em finanças/planejamento na Companhia de Estágios exigindo inglês avançado e período de formatura mais distante.",
-    "checklist": [
-      "Previsão de conclusão entre dez/2028 e dez/20",
-      "Excel e inglês avançado"
-    ],
-    "destaque": false,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://carreira.ciadeestagios.com.br/entrar?redirect=%2Fvacancies%2F37198",
-    "data": "20/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
     "titulo": "1️⃣5️⃣ ENGENHARIA NAVAL, ENGENHARIA MECÂNICA E AFINS - SAAM TOWAGE",
     "empresa": "VETRio (Telegram)",
     "regiao": "Remoto",
@@ -414,25 +445,5 @@
     "selo_destaque": "IMERSÃO DE ELITE",
     "link": "https://parque.ufrj.br/brasil-brics/",
     "data": "15/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "1️⃣4️⃣ ENGENHARIA AMBIENTAL, GESTÃO AMBIENTAL E AFINS - OCYAN 🔗 https://tinyurl.com/r8aa32fw",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
-    "periodo": "A partir do 4º período",
-    "salario": "Consultar",
-    "prazo": "Fluxo contínuo",
-    "resumo": "Estágio em ESG na Ocyan (óleo e gás). Excelente empresa-alvo para o futuro, mas exige a partir do 4º período.",
-    "checklist": [
-      "Cursando a partir do 4º período",
-      "Conhecimento em Pacote Office"
-    ],
-    "destaque": false,
-    "selo_destaque": "ESG E ENERGIA",
-    "link": "https://ocyan.gupy.io/job/eyJqb2JJZCI6MTMwMDUyNTcsInNvdXJjZSI6Imd1cHlfcG9ydGFsIn0=?jobBoardSource=gupy_portal",
-    "data": "10/12/2026"
   }
 ]

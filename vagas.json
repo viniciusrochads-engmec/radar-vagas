@@ -37,23 +37,6 @@
     "data": "17/12/2026"
   },
   {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "ADMINISTRAÇÃO, ENGENHARIA, ECONOMIA E AFINS - R$ 2.300,00",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "R$ 2.300,00",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": true,
-    "selo_destaque": "ALTA ADERÊNCIA",
-    "link": "https://v360.inhire.app/vagas/2d8315d5-dfab-4e45-808b-a1a8fb640285/estagio-em-processos-e-projetos?source=linkedin",
-    "data": "30/12/2026"
-  },
-  {
     "aba": "bolsas",
     "categoria": "PIBIC / FAPERJ / CNPq",
     "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
@@ -72,7 +55,8 @@
     "destaque": true,
     "selo_destaque": "OURO NO LATTES",
     "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "30/12/2026"
+    "data": "30/12/2026",
+    "verificado": "31/12/2026"
   },
   {
     "aba": "estagios",
@@ -118,7 +102,7 @@
     "alerta": [
       "link encurtado (esconde o destino)"
     ],
-    "verificado": "30/12/2026"
+    "verificado": "31/12/2026"
   },
   {
     "aba": "desafios",
@@ -136,7 +120,7 @@
     "selo_destaque": "ENERGIA RENOVÁVELX",
     "link": "https://revistaprojeto.com.br/noticias/inscricoes-abertas-solar-decathlon-brasil-2027-tera-competicao-de-projetos-de-energia-zero/",
     "data": "18/12/2026",
-    "verificado": "30/12/2026"
+    "verificado": "31/12/2026"
   },
   {
     "aba": "desafios",
@@ -154,7 +138,7 @@
     "selo_destaque": "ALTA ADERÊNCIA",
     "link": "https://g1.globo.com/ro/rondonia/especial-publicitario/cooperativa-educacional-de-vilhena-favoo-divulga-novidades-e-programacao-de-2026/noticia/2026/12/22/hubee-leva-inovacao-de-rondonia-a-dois-eventos-nacionais.ghtml",
     "data": "24/12/2026",
-    "verificado": "30/12/2026"
+    "verificado": "31/12/2026"
   },
   {
     "aba": "desafios",
@@ -172,7 +156,7 @@
     "selo_destaque": "INOVAÇÃO E TECNOLOGIA",
     "link": "https://g1.globo.com/ce/ceara/especial-publicitario/sebrae-ceara/inovacao-e-negocios/noticia/2025/06/11/desafio-liga-jovem-inscricoes-abertas-para-estudantes-a-partir-do-8o-ano.ghtml",
     "data": "26/12/2026",
-    "verificado": "30/12/2026"
+    "verificado": "31/12/2026"
   },
   {
     "aba": "estagios",
@@ -190,6 +174,23 @@
     "selo_destaque": "DADOS E ANALYTICS",
     "link": "https://www.linkedin.com/jobs/view/4502181210/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=0nb5sX36JJbg6u3iUpsj8A%3D%3D&trackingId=VleRm1f47We9Jx4WRg%2F0kQ%3D%3D",
     "data": "29/12/2026",
-    "verificado": "30/12/2026"
+    "verificado": "31/12/2026"
+  },
+  {
+    "aba": "estagios",
+    "categoria": "Energia Solar & Eólica",
+    "titulo": "Página da Vaga | [Agencia Marítima] Estagio",
+    "empresa": "Adm Financeiro | Rio de Janeiro (Gupy)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": false,
+    "selo_destaque": "ENERGIA RENOVÁVEL",
+    "link": "https://wilsonsons.gupy.io/jobs/13079318",
+    "data": "31/12/2026"
   }
 ]
