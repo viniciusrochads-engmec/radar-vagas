@@ -37,26 +37,43 @@
     "data": "17/12/2026"
   },
   {
-    "aba": "bolsas",
-    "categoria": "PIBIC / FAPERJ / CNPq",
-    "titulo": "Edital FAPERJ Nº 26/2026 – Bolsa de Inovação Tecnológica (INT)",
-    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
-    "regiao": "Rio de Janeiro (Geral)",
-    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "aba": "estagios",
+    "categoria": "Agentes (Nube/MUDES/CIEE)",
+    "titulo": "ENGENHARIA, ESTATÍSTICA E AFINS - OCEANPACT SERVIÇOS MARÍTIMOS",
+    "empresa": "VETRio (Telegram)",
+    "regiao": "Remoto",
+    "local": "Remoto (0 min deslocamento)",
     "periodo": "Ver requisitos",
     "salario": "Consultar",
     "prazo": "Prazo não confirmado",
     "resumo": "",
     "checklist": [
-      "Graduação em andamento em Instituição reconhe",
-      "Residir no Estado do Rio de Janeiro",
-      "Currículo Lattes atualizado"
+      "Ensino superior cursando em engenharia ou afi",
+      "Excel avançado",
+      "Power BI intermediário",
+      "Noções de lógica de programação"
     ],
     "destaque": true,
+    "selo_destaque": "ALTA ADERÊNCIA",
+    "link": "https://www.linkedin.com/jobs/view/4502181210/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=0nb5sX36JJbg6u3iUpsj8A%3D%3D&trackingId=VleRm1f47We9Jx4WRg%2F0kQ%3D%3D",
+    "data": "31/12/2026"
+  },
+  {
+    "aba": "bolsas",
+    "categoria": "PIBIC / FAPERJ / CNPq",
+    "titulo": "Edital FAPERJ Nº 27/2026 – Bolsa de Iniciação Tecnológica (IT)",
+    "empresa": "FAPERJ — Editais IC & Inovação (ITI)",
+    "regiao": "Rio de Janeiro (Geral)",
+    "local": "Rio de Janeiro - RJ (~45–65 min)",
+    "periodo": "Ver requisitos",
+    "salario": "Consultar no edital",
+    "prazo": "Prazo não confirmado",
+    "resumo": "",
+    "checklist": [],
+    "destaque": true,
     "selo_destaque": "OURO NO LATTES",
-    "link": "https://www.faperj.br/rp/downloads/Edital_FAPPERJ_N%C2%BA_26_2026_%E2%80%93_Bolsa_de_Inova%C3%A7%C3%A3o_Tecnol%C3%B3gica_(INT).pdf",
-    "data": "30/12/2026",
-    "verificado": "31/12/2026"
+    "link": "https://www.faperj.br/rp/downloads/Edital_FAPERJ_N%C2%BA_27_2026_%E2%80%93_Bolsa_de_Inicia%C3%A7%C3%A3o_Tecnol%C3%B3gica_(IT).pdf",
+    "data": "31/12/2026"
   },
   {
     "aba": "estagios",
@@ -156,24 +173,6 @@
     "selo_destaque": "INOVAÇÃO E TECNOLOGIA",
     "link": "https://g1.globo.com/ce/ceara/especial-publicitario/sebrae-ceara/inovacao-e-negocios/noticia/2025/06/11/desafio-liga-jovem-inscricoes-abertas-para-estudantes-a-partir-do-8o-ano.ghtml",
     "data": "26/12/2026",
-    "verificado": "31/12/2026"
-  },
-  {
-    "aba": "estagios",
-    "categoria": "Agentes (Nube/MUDES/CIEE)",
-    "titulo": "ENGENHARIA, ESTATÍSTICA E AFINS - OCEANPACT SERVIÇOS MARÍTIMOS",
-    "empresa": "VETRio (Telegram)",
-    "regiao": "Remoto",
-    "local": "Remoto (0 min deslocamento)",
-    "periodo": "Ver requisitos",
-    "salario": "Consultar no edital",
-    "prazo": "Prazo não confirmado",
-    "resumo": "",
-    "checklist": [],
-    "destaque": false,
-    "selo_destaque": "DADOS E ANALYTICS",
-    "link": "https://www.linkedin.com/jobs/view/4502181210/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=0nb5sX36JJbg6u3iUpsj8A%3D%3D&trackingId=VleRm1f47We9Jx4WRg%2F0kQ%3D%3D",
-    "data": "29/12/2026",
     "verificado": "31/12/2026"
   },
   {
