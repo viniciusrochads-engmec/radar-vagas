@@ -150,11 +150,11 @@
   "_monitor": {
     "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/servidores/estagio": {
       "hash": "7ea73e3affef1d73b7ac7abf7af995157b285b73",
-      "visto": "31/12/2026"
+      "visto": "01/01/2027"
     },
     "https://www.cepel.br/trabalhe-conosco/": {
       "hash": "3d89653c2bf515984d0762f7a35d735a41bbb490",
-      "visto": "31/12/2026"
+      "visto": "01/01/2027"
     }
   },
   "_ult_falhas": [],
@@ -694,33 +694,13 @@
     "portalzumm.com.br": {
       "idade": 902,
       "checado": "30/12/2026"
+    },
+    "boqnews.com": {
+      "idade": 6883,
+      "checado": "01/01/2027"
     }
   },
   "_bloqueados": [
-    {
-      "titulo": "Elecnor 3.6 ★ Estagiário(a) de Engenharia || PROCESSOS & INOVAÇÃO Rio de Janeiro",
-      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1136043&s=224&guid=000001a2778752ff9b6067c505ff92f3&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_d44244c0&cb=1797302828459&jobListingId=1010348239444&jrtk=5-yul1-0-1k9rphf8fk3dn800-5c0855f7f8093616--pdSz9a5dA95EsY29_FPoq3oVirAWOY_AQcGWad5L-yoXeXs6dtigMV0kapUTTn0Jemtb6PFNwS_N8hmqzvfCnx8CxMkeEcJ-ixVOJEzKoAqX0R-Ixk4fh-jPQ1DHAIdINW5zhkrvOmWcvvLG4CHE1muX-nJK5j8HZER4JWiXFoqLEXIDCpGi6L8q1Phqt5n3uZ5ee8XQOiVKHasjRunnWA%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos1-age6d-1010348239444&utm_term=jasublinelenvar&ja=440599484",
-      "motivos": [
-        "nome muito parecido com glassdoor.com"
-      ],
-      "data": "15/12/2026"
-    },
-    {
-      "titulo": "Orizon Valorização de Resíduos 2.6 ★ ESTAGIARIO Magé 12 dia(s)",
-      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=103&ao=1136043&s=224&guid=000001a2778752ff9b6067c505ff92f3&src=GD_JOB_AD&t=JA&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_09666344&cb=1797302828459&jobListingId=1010342952202&jrtk=5-yul1-0-1k9rphf8fk3dn800-d290c8cc8488ab53--pdSz9a5dA95EsY29_FPoq3oVirAWOY_AQcGWad5L-ypyW0TTXUwCkUchsFEIZfTB2lf8mztbGqY7drsknsydeT0K_imm4Iqr61GUnUbHQIij-2nVOetnIxT6HjIsll9c8cv-uyrM7ihTUKayYJQdGop3P1o4FBsarGNnEcKltsmLbfc4JKtyQS_dQXzIeWxtuFTAGPfyP4Tmyo3soQod5Q%3D%3D&tgt=GD_JOB_VIEW&utm_medium=email&utm_source=jobalert&utm_campaign=jobAlertAlert&utm_content=ja-jobpos3-age12d-1010342952202&utm_term=jasublinelenvar&ja=440599484",
-      "motivos": [
-        "nome muito parecido com glassdoor.com"
-      ],
-      "data": "15/12/2026"
-    },
-    {
-      "titulo": "3️⃣ ADMINISTRAÇÃO, ENGENHARIA PUBLICIDADE E PROPAGANDA E AFINS - R$ 1.800,00",
-      "link": "https://grupocapacitare.abler.com.br/vagas/valia-administrativo-estagio-976647",
-      "motivos": [
-        "nome muito parecido com ambev.com.br"
-      ],
-      "data": "15/12/2026"
-    },
     {
       "titulo": "1 – Edital de Pregão Eletrônico",
       "link": "https://172.18.3.8/wp-content/uploads/2021/11/1-Edital-de-Pregao-Eletronico.pdf",
@@ -1045,6 +1025,36 @@
         "contato por e-mail pessoal (gmail/hotmail)"
       ],
       "data": "31/12/2026"
+    },
+    {
+      "titulo": "busque mais vagas",
+      "link": "https://www.glassdoor.com.br/Vaga/rio-de-janeiro-rio-de-janeiro-vagas-SRCH_IL.0,29_IC2402386.htm?sc.occupationParam=Est%C3%A1gio+Shell+%C2%B7+Rio+de+Janeiro%2FRJ+%C2%B7+HSE+%28Seguran%C3%A7a+e+Meio+Ambiente%29&uvk=oakkPmor%3ANmKsW01MjtDPwHBLcxRTlQ",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "01/01/2027"
+    },
+    {
+      "titulo": "Cia de Talentos 4.1 ★ Estágio Shell · Rio de Janeiro/RJ · HSE (Segurança e Meio ",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=101&ao=1110586&s=362&guid=000001a2d203ec229e576c4be80858a3&src=GD_JOB_AD&t=REC_JOBS&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_30bdea8b&cb=1798821295404&jobListingId=1010360794201&cpc=32EE424DE2B657EB&jrtk=5-yul1-1-1kb91lcudkup4800-c1c69e5bbe3f07a8---6NYlbfkN0D8f-TnCGvdKaNJJ7Nbs8hgovsOvqB1zPmyI5ZIQg_SYH_hFqRwkptPqzSgW9UFvSn8jB-HCV0mUYm_HhV5mjADc5A_qt-gPr_3kOLk3ysXT6ALdrW66p0bQIOFYQ6YRWbCxkowoXA8r-48eo0F9Nit0BDFAzFBNtUmJTtDLwkKt_tNoVO978O_aLNhj41zcw_Di5-Gt_1VfZXLGxL7esHnqM7uZ-C10fbxDuD4YdqzCG0F9tL0ISDJ1rKeLntN2Ke_ExFVV6Wvy458n0JG_1VF4J5qUI4G-0_jJUVRCHSy468Eytd5sH4v9CpkE11mzUW_3Ab0NJLSmfx7RcCtd_qLlhxz8MuCUA0Fma6nB9aagswJyLl0k0gcEmR0PA8EN8mC2DFA4pjtNj-AQy9GpQabrQc0dag4VikwTOwV8ngSGo9FNgVxD1GcfPNqJTa6bE_uObTSWzywgw9jC2ZJf4Q5z1E-5mzMNNmAJyXSyUxshOrBVZBCUXQPmzP43ijXOxJfRi1iL86Jx4AYrpVRFoz2XVTeTSvHO5qLzbmsLPyK8w6zYWMJkUAS3yXR7WK51T9TeZFaurqrY-B_JTnQYIC6eO3-dKRjqYYfNmmY0xT0FUDWdWiClI89XmZBJJbBzYs6cPuIpLuci8F3fm1UX5QxmOV3XoEGx9ic3566b_53OjkoLdOBlvYUBHRRj0Vw8kUm3m6BVVWeszJ5xyz5RiICyCy8RL2WivsEYtrtMmFznFLpBR5xVcoUqHvnVt23deFJuBx3RlplNklKJ6p4cjhS4aGsSgikFICLnX77v9EI6TnLOVwtHXe5kH1ig7_MRxC5DOipSbA-uqN80P_u6w8k1P6XVq3f1fAXOIrSnKUeMgIDMEuCEU307Jiu5_-godEtcdHrdVIkXNFufJGa-PJEwdMTZ4ildR5KB-UYfiZT2Yx1WEtt384UBDF2Hrt6bT-kugJOGlpcKd5cxLD8XLyWYx08x1ufJHZKNMFKX1wl2w%3D%3D&rdforyou=true",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "01/01/2027"
+    },
+    {
+      "titulo": "Accenture 3.7 ★ Programa de Estágio Accenture Genew 2027.1 Rio de Janeiro, Rio d",
+      "link": "https://www.glassdoor.com.br/partner/jobListing.htm?pos=102&ao=1136043&s=362&guid=000001a2d203ec229e576c4be80858a3&src=GD_JOB_AD&t=REC_JOBS&vt=e&uido=EBFDE8EBF99BF2279C2F0E8BADCB107E&cs=1_59339732&cb=1798821295404&jobListingId=1010288864231&jrtk=5-yul1-1-1kb91lcudkup4800-5bfa7c2f6197caf5--Ro0MAQsy_ha670DCV5LQZxzmz8aCWwYd14yNqAHG5EySwwNcZW2BtejVtZBJ-bKzgCkvvps8HS9xR77AuFEg0IJvC7CHHb2yiDFT365V-WSSIACARMd0sE7hqBMZWfT0MyLxpImh6exDK_onopkdVaYZSifOxF7i4zfPNHn_6Ut8OKLjskEeHRr17Aq7eHg91NAN_CHNHnXMS_yV735s8QF7ur_nKFeA&rdforyou=true",
+      "motivos": [
+        "nome muito parecido com glassdoor.com",
+        "linguagem típica de golpe: sem experiencia",
+        "contato por e-mail pessoal (gmail/hotmail)"
+      ],
+      "data": "01/01/2027"
     }
   ]
 }
